@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# graphify: machine-local pointers (absolute paths of this checkout)
+graphify-out/.graphify_python
+graphify-out/.graphify_root
