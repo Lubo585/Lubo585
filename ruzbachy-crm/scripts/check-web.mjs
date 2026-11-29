@@ -25,14 +25,22 @@ if (!existsSync(dist)) fail('Priečinok dist-web neexistuje – najprv spustite 
 walk(dist)
 
 // Aplikácia s prihlásením a súbory servera.
-const need = ['crm/index.html', 'robots.txt', 'favicon.svg', '.htaccess']
+const need = ['index.html', 'crm/index.html', 'data/apartmany.json', 'robots.txt', 'favicon.svg', '.htaccess']
 for (const f of need) if (!existsSync(join(dist, f))) fail(`Vo výstupe chýba ${f}.`)
 
 const text = (path) => readFileSync(path, 'utf8')
 const textual = files.filter((f) => ['.html', '.js', '.css', '.svg', '.txt', '.json'].includes(extname(f)))
 
 // 1. Adresa a kľúč projektu Supabase musia byť doplnené.
-if (text(join(dist, 'crm/index.html')).includes('%VITE_')) fail('crm/index.html: chýba nastavenie Supabase (súbor .env.web).')
+// Bez nich sa stránka zostaví, ale prihlásenie do CRM ani dopytový formulár nefungujú;
+// pri nasadení (`--strict`) je to chyba.
+const strict = process.argv.includes('--strict')
+const crmPage = text(join(dist, 'crm/index.html'))
+const unset = crmPage.includes('%VITE_') || /connect-src\s+;/.test(crmPage) || /connect-src\s{2,}/.test(crmPage)
+if (unset) {
+  if (strict) fail('Chýba nastavenie Supabase v súbore .env.web – prihlásenie do CRM by nefungovalo.')
+  console.warn('! Supabase nie je nastavený (.env.web): prihlásenie do CRM a dopytový formulár nebudú fungovať.')
+}
 
 // 2. Nič zo súkromných podkladov projektu.
 const privateDir = join(root, 'private')
@@ -66,9 +74,11 @@ if (existsSync(privateDir)) {
 }
 
 // 3. Bezpečnostné pravidlá stránky (CSP) nespustia vložený skript.
-if (/<script(?![^>]*\bsrc=)[^>]*>/.test(text(join(dist, 'crm/index.html')))) {
+const inlineScript = /<script(?![^>]*\bsrc=)[^>]*>/
+if (inlineScript.test(text(join(dist, 'crm/index.html')))) {
   fail('crm/index.html: stránka obsahuje vložený skript – bezpečnostné pravidlá stránky (CSP) ho nespustia.')
 }
 
 const total = files.reduce((sum, f) => sum + statSync(f).size, 0)
-console.log(`✓ Aplikácia je pripravená v dist-web: ${files.length} súborov, ${(total / 1048576).toFixed(1)} MB. Obsah priečinka nahrajte do koreňa webu.`)
+if (inlineScript.test(text(join(dist, 'index.html')))) fail('index.html: stránka obsahuje vložený skript.')
+console.log(`✓ Web je pripravený v dist-web: ${files.length} súborov, ${(total / 1048576).toFixed(1)} MB. Obsah priečinka nahrajte do koreňa webu.`)

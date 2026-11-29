@@ -64,6 +64,24 @@ export interface Rates {
   oneBedArea: number
 }
 
+/** Jedna jednotka zadaná presne (číslo, podlažie, typ a plocha) – napríklad z prekreslených pôdorysov. */
+export interface UnitSeed {
+  no: string
+  floor: number
+  bedrooms: number
+  area: number
+  balcony?: number
+  note?: string
+}
+
+/** Pravidlá cenníka, ak sa majú líšiť od východiskových. */
+export interface PricingParams {
+  floorAdjPct?: number[]
+  roundTo?: number
+  /** Koeficient, ktorým sa do predajnej plochy počíta balkón (0 = cena len z plochy interiéru). */
+  balconyCoef?: number
+}
+
 export type TaskSeed = Omit<Task, 'id' | 'owner' | 'due' | 'status'> & { dueInDays: number }
 export type RiskSeed = Omit<Risk, 'id' | 'owner' | 'status'>
 
@@ -73,6 +91,9 @@ export interface ProjectParams {
   parcels: Omit<Parcel, 'id'>[]
   building: BuildingParams
   floors: FloorParams[]
+  /** Presný zoznam jednotiek; ak je zadaný, nahrádza jednotky odvodené z podlaží. */
+  units?: UnitSeed[]
+  pricing?: PricingParams
   rates: Rates
   /** Predpoklady prevádzky; čo chýba, doplní sa východiskovými hodnotami. */
   hotel?: Partial<HotelAssumptions>
@@ -315,6 +336,31 @@ function floorUnits(f: FloorParams, buildingId: ID, oneBedArea: number): Unit[] 
   return out
 }
 
+function seedUnit(u: UnitSeed, buildingId: ID): Unit {
+  return {
+    id: `u_${u.no}`,
+    buildingId,
+    label: u.no,
+    floor: u.floor,
+    layout: u.bedrooms > 0 ? 'Apartmán so spálňou' : 'Štúdio',
+    bedrooms: u.bedrooms,
+    interior: u.area,
+    coveredTerrace: 0,
+    loggia: u.balcony ?? 0,
+    roofTerrace: 0,
+    garden: 0,
+    parking: 0,
+    orientation: '',
+    status: 'free',
+    priceMode: 'auto',
+    manualPrice: 0,
+    soldPrice: null,
+    saleDate: null,
+    clientId: null,
+    note: u.note ?? '',
+  }
+}
+
 /** Zostaví kompletný projekt z parametrov. */
 export function createProject(p: ProjectParams, today: string): ProjectData {
   const now = new Date().toISOString()
@@ -323,7 +369,7 @@ export function createProject(p: ProjectParams, today: string): ProjectData {
   const landArea = parcels.reduce((a, x) => a + x.area, 0)
 
   const building = { ...p.building, id: `b_${p.building.code}`, startOffset: 0 }
-  const units = p.floors.flatMap((f) => floorUnits(f, building.id, p.rates.oneBedArea))
+  const units = p.units?.length ? p.units.map((u) => seedUnit(u, building.id)) : p.floors.flatMap((f) => floorUnits(f, building.id, p.rates.oneBedArea))
 
   const phases: Phase[] = PHASES.map(({ key, ...rest }) => ({ ...rest, id: phaseId(key), progress: 0 }))
   const keys: PhaseKey[] = ['sanacia', 'envelope', 'mep', 'interior', 'lifts', 'site', 'fitout']
@@ -336,6 +382,9 @@ export function createProject(p: ProjectParams, today: string): ProjectData {
   const hotel = hotelFrom(p.hotel)
   const propertyPerM2 = landArea > 0 ? (landTotal + p.rates.buildingValue) / landArea : 0
   const settings = defaultSettings(p.startMonth, p.rates, hotel, units.length, propertyPerM2, landArea)
+  if (p.pricing?.floorAdjPct) settings.pricing.floorAdjPct = [...p.pricing.floorAdjPct]
+  if (p.pricing?.roundTo) settings.pricing.roundTo = p.pricing.roundTo
+  if (p.pricing?.balconyCoef !== undefined) settings.areaCoef.loggia = p.pricing.balconyCoef
 
   const permits: PermitItem[] = PERMITS.map((x, i) => {
     const o = p.permitStatus?.[x.name]

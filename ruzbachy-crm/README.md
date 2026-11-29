@@ -72,16 +72,15 @@ vo vlastnom prehliadači a prenáša ich exportom a importom JSON. Pozor: ak pri
 existuje `private/*.params.json`, údaje projektu sa pribalia do stránky a uvidí ich každý,
 kto pozná adresu. Na verejný web zostavujte bez priečinka `private/`.
 
-**2. Vlastný web s prihlásením a spoločnou databázou.** Dáta sú v databáze Supabase,
-k aplikácii sa dostane len prihlásený člen projektu.
+**2. Verejný web s CRM po prihlásení.** Prezentačná stránka pre kupujúcich a pod
+adresou `/crm/` aplikácia s prihlásením; dáta sú v databáze Supabase.
 
 ```bash
 npm run build:web
 ```
 
-Predtým treba vytvoriť projekt Supabase, spustiť v ňom `supabase/schema.sql`, nasadiť
-funkciu `supabase/functions/crm-join` a doplniť adresu a verejný kľúč do `.env.web`.
-Výsledok je v `dist-web/`; jeho obsah sa nahrá do koreňa webu, aplikácia beží na `/crm/`.
+Výsledok je v `dist-web/`; jeho obsah sa nahrá do koreňa webu. Podrobnosti sú v časti
+Verejný web nižšie.
 
 **3. Stránka na claude.ai.** Dáta sú v databáze stránky, prístup riadi zdieľanie stránky.
 
@@ -103,3 +102,55 @@ databázy stránky nahrá importom JSON.
 - Súbor na import vznikne zo súkromných parametrov testom `private/export.test.ts`
   (`npx vitest run private`), výstup je `private/*.seed.json`.
 - Zálohu a prenos medzi zariadeniami rieši export / import v časti Nastavenia a dáta.
+
+## Verejný web
+
+`npm run build:web` zostaví do `dist-web` web pre bežný webhosting (stačí statický obsah):
+
+- **`/` – prezentačná stránka** (`web/index.html`, štýly a skript v `web/site/`):
+  úvod s vizualizáciou, interaktívny 3D model, prehliadač apartmánov po podlažiach
+  s pôdorysom, plochou a cenou každej jednotky, lokalita a dopytový formulár.
+  Písmo aj obrázky sú na vlastnej doméne; stránka nepoužíva súbory cookie.
+- **`/crm/` – CRM s prihlásením** (`src/web/`). Vpravo hore na stránke je odkaz
+  Prihlásenie. Účty nevznikajú registráciou, ale jednorazovým prístupovým kódom.
+
+### Apartmány a ceny na webe
+
+Zoznam jednotiek je v `web/public/data/apartmany.json`: číslo, typ, plocha, cena,
+poloha na pôdoryse podlažia a kresba pôdorysu. Cena je plocha interiéru × cena za m²
+vrátane DPH, zaokrúhlená na stovky. CRM počíta cenník tým istým pravidlom
+(Apartmány a cenník); keď sa cena v CRM zmení, treba upraviť aj tento súbor a web
+znova nasadiť. Pôdorysy podlaží sú v `web/public/plans/`.
+
+Jednotky, pri ktorých ešte nie je vyriešený vstup z chodby alebo majú atypický tvar,
+majú na webe poznámku, že sa dispozícia upravuje.
+
+### Databáza a prístup do CRM
+
+1. Vytvorte projekt Supabase pre tento aparthotel a spustite v ňom
+   `supabase/schema.sql`.
+2. Nasaďte funkciu Edge `supabase/functions/crm-join`; overuje prístupové kódy a ako
+   jediná pracuje so servisným kľúčom.
+3. Adresu projektu a verejný kľúč doplňte do `.env.web`
+   (`VITE_SUPABASE_URL`, `VITE_SUPABASE_WS`, `VITE_SUPABASE_KEY`).
+4. Prvý vlastník sa prihlási kódom vlastníka, ďalších ľudí pozýva v časti Nastavenia
+   a dáta. Dáta projektu nahrá importom súboru JSON.
+
+Kým Supabase nie je nastavený, web sa zostaví, ale prihlásenie ani dopytový formulár
+nefungujú; `scripts/check-web.mjs --strict` (používa ho nasadenie) vtedy zostavenie zastaví.
+
+Dopyty z formulára sa ukladajú do tabuľky `inquiries` a v CRM sú v časti Dopyty z webu.
+
+### Kontakt a ochrana údajov
+
+V `.env.web` doplňte `VITE_CONTACT_EMAIL` (zobrazí sa pri formulári) a `VITE_OPERATOR`
+(názov, sídlo a IČO prevádzkovateľa webu v časti Ochrana osobných údajov). Formulár
+zbiera osobné údaje, prevádzkovateľ preto musí byť pred spustením webu uvedený.
+
+### Nasadenie
+
+Workflow `.github/workflows/deploy-ruzbachy.yml` web zostaví a nahrá cez FTP. Spustí sa
+ručne alebo pri zmene v tomto priečinku na vetve `main`; bez údajov hostingu sa preskočí.
+Potrebné GitHub Secrets: `VR_FTP_SERVER`, `VR_FTP_USERNAME`, `VR_FTP_PASSWORD`,
+voliteľne `VR_FTP_DIR` (webový priečinok domény). Na hostingu treba certifikát SSL –
+bez zabezpečeného pripojenia sa CRM neotvorí.

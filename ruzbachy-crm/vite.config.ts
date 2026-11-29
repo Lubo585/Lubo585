@@ -13,8 +13,8 @@ const root = fileURLToPath(new URL('.', import.meta.url))
 // (dist-single/index.html) – dá sa otvoriť priamo z disku alebo poslať e-mailom.
 // `vite build --mode artifact` robí to isté bez súkromných dát; z výsledku potom
 // scripts/build-artifact.mjs pripraví stránku na zverejnenie u hostiteľa.
-// `vite build --mode web` zostaví aplikáciu s vlastným prihlásením nad databázou Supabase
-// do priečinka dist-web/crm – ten sa nahrá na web pod adresu /crm/.
+// `vite build --mode web` zostaví verejný web (dist-web): prezentačnú stránku projektu
+// a pod adresou /crm/ aplikáciu s vlastným prihlásením nad databázou Supabase.
 export default defineConfig(({ mode }) => {
   const test = { environment: 'node' as const, include: ['src/**/*.test.ts', 'private/**/*.test.ts'] }
 
@@ -31,7 +31,7 @@ export default defineConfig(({ mode }) => {
         outDir: resolve(root, 'dist-web'),
         emptyOutDir: true,
         chunkSizeWarningLimit: 900,
-        rollupOptions: { input: { crm: resolve(root, 'web/crm/index.html') } },
+        rollupOptions: { input: { index: resolve(root, 'web/index.html'), crm: resolve(root, 'web/crm/index.html') } },
       },
       server: { fs: { allow: [root] } },
       test,

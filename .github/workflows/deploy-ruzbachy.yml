@@ -1,0 +1,64 @@
+name: Deploy Aparthotel Ružbachy (FTP)
+
+# Zostaví verejný web aparthotela (prezentačná stránka + CRM pod /crm/) a nahrá ho
+# na hosting cez FTP/FTPS. Kým nie sú nastavené údaje hostingu, nasadenie sa preskočí.
+# Potrebné GitHub Secrets (Settings → Secrets and variables → Actions):
+#   VR_FTP_SERVER    – adresa FTP servera od hostingu
+#   VR_FTP_USERNAME  – FTP používateľ
+#   VR_FTP_PASSWORD  – FTP heslo
+#   VR_FTP_DIR       – cieľový priečinok, napr. /web/ alebo /public_html/ (voliteľné, predvolené /)
+# Adresa a verejný kľúč databázy, kontaktný e-mail a prevádzkovateľ sú v ruzbachy-crm/.env.web.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ruzbachy-crm/**']
+
+concurrency:
+  group: ruzbachy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check FTP secrets
+        id: cfg
+        run: |
+          if [ -z "${{ secrets.VR_FTP_SERVER }}" ]; then
+            echo "FTP secrets nie sú nastavené – nasadenie preskočené."; echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.ok == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ruzbachy-crm/package-lock.json
+      - run: npm ci
+        if: steps.cfg.outputs.ok == 'true'
+        working-directory: ruzbachy-crm
+      - run: npm test
+        if: steps.cfg.outputs.ok == 'true'
+        working-directory: ruzbachy-crm
+      - run: npm run build:web
+        if: steps.cfg.outputs.ok == 'true'
+        working-directory: ruzbachy-crm
+      # Bez databázy by na webe nefungovalo prihlásenie ani formulár – taký web sa nenahrá.
+      - run: node scripts/check-web.mjs --strict
+        if: steps.cfg.outputs.ok == 'true'
+        working-directory: ruzbachy-crm
+      - name: Upload via FTP
+        if: steps.cfg.outputs.ok == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.VR_FTP_SERVER }}
+          username: ${{ secrets.VR_FTP_USERNAME }}
+          password: ${{ secrets.VR_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ruzbachy-crm/dist-web/
+          server-dir: ${{ secrets.VR_FTP_DIR || '/' }}

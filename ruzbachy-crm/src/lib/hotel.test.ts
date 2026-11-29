@@ -67,3 +67,25 @@ describe('prevádzkový model aparthotela', () => {
     }
   })
 })
+
+describe('presný zoznam jednotiek a pravidlá cenníka', () => {
+  it('zadané jednotky nahradia odvodené a cena ide len z plochy interiéru', () => {
+    const d = createProject(
+      {
+        ...DEMO_PARAMS,
+        startMonth: '2026-11',
+        units: [
+          { no: '201', floor: 2, bedrooms: 0, area: 28.9, balcony: 4 },
+          { no: '213', floor: 2, bedrooms: 1, area: 42 },
+        ],
+        pricing: { floorAdjPct: [0, 0, 0], roundTo: 100, balconyCoef: 0 },
+        rates: { ...DEMO_PARAMS.rates, basePricePerM2: 4800 },
+      },
+      TODAY,
+    )
+    const r = compute(d, NO_ADJ, { today: TODAY })
+    expect(d.units.map((u) => u.label)).toEqual(['201', '213'])
+    expect(r.units[0].list).toBe(138_700) // 28,9 × 4 800 = 138 720 → na stovky
+    expect(r.units[1].list).toBe(201_600)
+  })
+})
