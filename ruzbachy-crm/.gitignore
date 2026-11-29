@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-single
+dist-web
+*.local
+.DS_Store
+
+# Dôverné dáta projektu (ceny, zmluvné podmienky, klienti) – NIKDY necommitovať.
+# Repozitár je verejný; dáta sa do aplikácie nahrávajú importom JSON.
+private/
+*.seed.json
+dist-artifact
+
+# Vizualizácie a letecké zábery pozemku (podklady investora) – na web idú pri zostavení,
+# v repozitári nie sú. Pozri README, časť Verejný web.
+web/public/vizualizacie/
