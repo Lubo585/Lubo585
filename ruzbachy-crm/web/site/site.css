@@ -606,6 +606,12 @@ h3 {
 .sq-c {
   background: var(--u-common);
 }
+.sq-r {
+  background: #e2d6ec;
+}
+.sq-w {
+  background: #cce8d8;
+}
 .floor-sum {
   font-weight: 600;
   margin-bottom: 14px;

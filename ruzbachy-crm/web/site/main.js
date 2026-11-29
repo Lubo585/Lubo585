@@ -85,7 +85,7 @@ async function apartments() {
       s.className = 'pin-rest'
       s.style.left = `${r[0]}%`
       s.style.top = `${r[1]}%`
-      s.textContent = 'reštaurácia'
+      s.textContent = r[2] || 'reštaurácia'
       plan.appendChild(s)
     }
     box.textContent = ''

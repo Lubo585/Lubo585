@@ -20,7 +20,7 @@ vzhľad, výpočtový model výstavby aj spôsob ukladania.
 | Prevádzka a financovanie | Scenáre obsadenosti a ceny za noc, EBITDA, únosná pôžička podľa úroku a krytia úrokov, hodnota po dokončení podľa výnosovej miery, požadovaná pôžička |
 | Ekonomika výstavby | Rozpočet nákladov (plán / zazmluvnené / uhradené), mesačný cash-flow, financovanie, scenáre a citlivosť; variant predaja apartmánov investorom |
 | Rozpočet stavby | Stavebná cena na m² rozdelená na oddiely, vybavenie spoločných priestorov a vonkajšie úpravy |
-| Apartmány a cenník | 101 apartmánov s plochami, cenník a stav predaja pre variant predaja investorom |
+| Apartmány a cenník | 93 apartmánov s plochami, cenník a stav predaja pre variant predaja investorom |
 | Investori a klienti | Kontakty podľa fázy rokovania, história komunikácie |
 | Harmonogram | Fázy od podpisu financovania po nábeh prevádzky |
 | Dodávatelia a tendre | Tendrové balíky z oddielov rozpočtu, porovnanie ponúk |
