@@ -17,7 +17,7 @@ export function AuthFrame({ children, siteHref }: { children: ReactNode; siteHre
       <div className="auth-top gutter">
         {siteHref ? (
           <a className="auth-back" href={siteHref}>
-            <ArrowLeft size={15} aria-hidden /> Aparthotel Ružbachy
+            <ArrowLeft size={15} aria-hidden /> Rauschenbach
           </a>
         ) : (
           <span />
@@ -250,7 +250,7 @@ export function AuthScreen({ siteHref, onAttempt, onSignedIn }: AuthProps) {
     <AuthFrame siteHref={siteHref}>
       <div className="auth-card">
         <div key={mode} className="auth-pane">
-          <p className="auth-eyebrow">Aparthotel Ružbachy · CRM</p>
+          <p className="auth-eyebrow">Rauschenbach · CRM</p>
           {mode === 'signin' && (
             <>
               <h1 className="auth-title">Prihlásenie</h1>
@@ -337,7 +337,7 @@ export function NewPassword({ onDone, onCancel }: { onDone(): void; onCancel(): 
     <AuthFrame>
       <div className="auth-card">
         <div className="auth-pane">
-          <p className="auth-eyebrow">Aparthotel Ružbachy · CRM</p>
+          <p className="auth-eyebrow">Rauschenbach · CRM</p>
           <h1 className="auth-title">Nové heslo</h1>
           <p className="auth-sub">Zvoľte si nové heslo k svojmu účtu.</p>
           <form className="auth-form" onSubmit={onSubmit}>
@@ -379,7 +379,7 @@ export function NoAccess({ email, siteHref, onRedeemed, onSignOut }: { email: st
     <AuthFrame siteHref={siteHref}>
       <div className="auth-card">
         <div className="auth-pane">
-          <p className="auth-eyebrow">Aparthotel Ružbachy · CRM</p>
+          <p className="auth-eyebrow">Rauschenbach · CRM</p>
           <h1 className="auth-title">Účet nemá prístup</h1>
           <p className="auth-sub">
             Prihlásený účet <strong style={{ color: 'var(--w-ink)', fontWeight: 600 }}>{email}</strong> nie je medzi členmi projektu. Ak ste dostali prístupový kód na tento e-mail, zadajte ho.
@@ -408,7 +408,7 @@ export function Insecure({ siteHref }: { siteHref?: string }) {
     <AuthFrame siteHref={siteHref}>
       <div className="auth-card">
         <div className="auth-pane">
-          <p className="auth-eyebrow">Aparthotel Ružbachy · CRM</p>
+          <p className="auth-eyebrow">Rauschenbach · CRM</p>
           <h1 className="auth-title">Potrebné je zabezpečené pripojenie</h1>
           <p className="auth-sub">Prihlásenie funguje len na adrese, ktorá sa začína na https://. Heslo a dáta projektu tak neprechádzajú cez nechránenú stránku.</p>
           <a className="welcome-cta auth-submit" href={secure}>

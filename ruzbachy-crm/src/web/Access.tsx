@@ -161,7 +161,7 @@ function People({ account }: { account: Account }) {
     }
   }, [load])
 
-  const message = issued ? inviteMessage('Aparthotel Ružbachy', `${window.location.origin}${window.location.pathname}`, issued.email, issued.code) : ''
+  const message = issued ? inviteMessage('Rauschenbach', `${window.location.origin}${window.location.pathname}`, issued.email, issued.code) : ''
 
   const onInvite = async (ev: FormEvent) => {
     ev.preventDefault()
