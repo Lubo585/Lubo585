@@ -70,6 +70,9 @@ import './crm.css'
   };
   var TABS = [['prehlad', 'Prehľad'], ['byty', 'Byty'], ['zaujemcovia', 'Záujemcovia'], ['najomcovia', 'Nájomcovia'], ['investori', 'Investori'], ['dodavatelia', 'Dodávatelia'], ['ulohy', 'Úlohy']];
   var COLS = ['byty', 'zaujemcovia', 'najomcovia', 'investori', 'dodavatelia', 'ulohy'];
+  M.tim = { title: 'Tím', one: 'člen tímu', primary: 'email', fields: [
+    ['email', 'E-mail účtu', 'text', null, true], ['meno', 'Meno', 'text'], ['rola', 'Rola', 'select', ['clen', 'spravca']]],
+    row: function (d) { return { t: d.meno || d.email, d: d.meno ? d.email : '', amt: d.rola === 'spravca' ? 'správca' : 'člen' }; } };
 
   var S = { tab: 'prehlad', data: {}, loaded: {}, db: null, canWrite: true, q: '', f: '', slow: false, dbDown: false };
   COLS.forEach(function (c) { S.data[c] = []; });
@@ -78,6 +81,8 @@ import './crm.css'
   function toast(msg) { var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 2600); }
   function errText(e) {
     var c = e && e.code;
+    if (c === 'P0001' && e.message) return e.message;
+    if (c === '23514') return 'E-mail zadajte malými písmenami.';
     if (c === '42501') return 'Zápis bol odmietnutý. Váš účet nemá právo meniť údaje.';
     if (c === '23503') return 'Záznam sa nedá uložiť, odkazuje na niečo, čo už neexistuje.';
     if (c === 'PGRST301' || (e && e.status === 401)) return 'Prihlásenie vypršalo. Prihláste sa znova.';
@@ -128,6 +133,7 @@ import './crm.css'
   function listView(col) {
     var wait = loading(col); if (wait) return h('div', { class: 'card' }, wait);
     var m = M[col], q = S.q.trim().toLowerCase();
+    var teamNote = col === 'tim' ? h('p', { class: 'note' }, 'Prístup k údajom má len ten, koho e-mail je v tomto zozname. Účet s heslom sa vytvára v Supabase (Authentication → Users); tu určujete, kto smie údaje vidieť. Správca navyše spravuje tento zoznam.') : null;
     var list = S.data[col].filter(function (d) {
       if (S.f && d.stav !== S.f) return false;
       if (!q) return true;
@@ -142,7 +148,7 @@ import './crm.css'
         h('span', { class: 'main' }, h('span', { class: 't' }, r.t || '(bez názvu)'), r.d ? h('span', { class: 'd' }, r.d) : null),
         h('span', { class: 'r' }, d.stav ? h('span', { class: 'pill ' + tone(col, d.stav) }, d.stav) : null, r.amt ? h('span', { class: 'amt' }, r.amt) : null, m.dateKey && col !== 'investori' ? dateEl(d[m.dateKey]) : (d[m.dateKey] ? h('span', { class: 'date' }, dsk(d[m.dateKey])) : null))));
     });
-    return card;
+    return teamNote ? h('div', { style: 'display:flex;flex-direction:column;gap:12px' }, card, teamNote) : card;
   }
 
   function tasksView() {
@@ -288,6 +294,7 @@ import './crm.css'
       if (bad) { err.textContent = 'Pole „' + m.fields.filter(function (f) { return f[0] === bad; })[0][1] + '“ musí byť číslo.'; err.hidden = false; inputs[bad][0].focus(); return; }
       if (!out[m.primary] && out[m.primary] !== 0) { err.textContent = 'Vyplňte pole „' + m.fields.filter(function (f) { return f[0] === m.primary; })[0][1] + '“.'; err.hidden = false; inputs[m.primary][0].focus(); return; }
       out.zmenene = new Date().toISOString(); out.vytvorene = doc && doc.vytvorene ? doc.vytvorene : out.zmenene;
+      if (col === 'tim' && !out.rola) out.rola = 'clen';
       save.disabled = true; if (del) del.disabled = true; err.hidden = true;
       var ref = isNew ? S.db.collection(col).doc() : S.db.collection(col).doc(doc.id);
       ref.set(out).then(function () { closeSheet(); toast('Uložené'); }).catch(function (e2) { save.disabled = false; if (del) del.disabled = false; err.textContent = errText(e2); err.hidden = false; });
@@ -375,7 +382,16 @@ import './crm.css'
           notice('Váš účet zatiaľ nemá prístup k údajom. Požiadajte správcu, aby váš e-mail pridal do tímu.');
           renderTools(); renderView(); return;
         }
-        connect(makeDb(supabase));
+        var db = makeDb(supabase);
+        connect(db);
+        supabase.rpc('je_spravca').then(function (r2) {
+          if (r2.error || r2.data !== true) return;
+          TABS.push(['tim', 'Tím']); S.data.tim = []; renderTabs();
+          db.collection('tim').onSnapshot(function (snap) {
+            S.data.tim = snap.docs.map(function (d) { var o = Object.assign({}, d.data() || {}); o.id = d.id; return o; });
+            S.loaded.tim = true; if (S.tab === 'tim') renderView();
+          }, function () { S.loaded.tim = true; });
+        });
       });
     });
   }

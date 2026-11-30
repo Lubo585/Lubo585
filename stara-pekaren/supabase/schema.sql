@@ -26,6 +26,21 @@ revoke all on function public.je_spravca() from public, anon;
 grant execute on function public.je_clen() to authenticated;
 grant execute on function public.je_spravca() to authenticated;
 
+-- V tíme musí vždy ostať aspoň jeden správca.
+create or replace function public.tim_strazi_spravcu() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if old.rola = 'spravca' and (tg_op = 'DELETE' or new.rola <> 'spravca')
+     and not exists (select 1 from public.tim t where t.rola = 'spravca' and t.email <> old.email) then
+    raise exception 'V tíme musí ostať aspoň jeden správca.';
+  end if;
+  if tg_op = 'DELETE' then return old; end if;
+  return new;
+end;
+$$;
+create trigger tim_strazi_spravcu before update or delete on public.tim
+  for each row execute function public.tim_strazi_spravcu();
+
 -- ---------------------------------------------------------------- tabuľky CRM
 create table public.zaujemcovia (
   id         text primary key default gen_random_uuid()::text,
