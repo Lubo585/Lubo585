@@ -10,7 +10,7 @@ Pracovná štúdia k rokovaniu (november 2026). Nadväzuje na variant A (novosta
 | `Merkury_Market_Stara_Lubovna_wariant_B_modernizacja_dobudowa_PL.pptx / .pdf` | prezentácia v poľštine |
 | `Rozpocet_Merkury_Market_variant_B.xlsx` | položkový odhad nákladov SK/PL so vzorcami (67 položiek, súhrn, porovnanie s novostavbou) |
 | `vykresy/` | súčasný stav, situácia, doprava, pôdorys (SK + PL) |
-| `vizualizacie/` | rendery Blender Cycles |
+| `vizualizacie/` | fotorealistické vizualizácie (Higgsfield, model GPT Image 2.6) vytvorené z 3D renderov; pôvodné rendery Blender Cycles sú v `vizualizacie/3d-model/` |
 | `zdroje/` | skripty: geometria (`layout.py`), výkresy (`draw_b.py`), rozpočet (`cost.py`), prezentácia (`build_deck.py`), 3D scéna (`blender/scene_b.py`) |
 
 ## Hlavné parametre
@@ -29,3 +29,7 @@ Pracovná štúdia k rokovaniu (november 2026). Nadväzuje na variant A (novosta
 - Náklady sanácie závisia od stavebno-technického prieskumu ŽB skeletu, základov a strechy
 - Administratívna budova (súp. č. 345) je mimo rozsahu
 - Referenčné projekty Merkury Market: Olkusz (MOFO Architekci) a Kęty
+
+## Poznámka k vizualizáciám
+
+Fotorealistické zábery vznikli úpravou 3D renderov štúdie v nástroji Higgsfield. Budova, dispozícia areálu a logá zodpovedajú návrhu; okolie, autá, zeleň a drobné detaily sú dotvorené a ilustračné – nejde o fotografie skutočného stavu.

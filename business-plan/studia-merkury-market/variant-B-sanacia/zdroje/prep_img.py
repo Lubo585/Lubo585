@@ -10,3 +10,11 @@ for v in ["aerial_sw", "entrance", "rear", "vydaj", "aerial_ne", "top", "road", 
     im.save(os.path.join(HERE, "img", v + ".jpg"), quality=90); print(v, im.size)
 for l in ("sk", "pl"):
     for n in ("existing", "site", "flows", "plan"): shutil.copy(os.path.join(VB, f"{n}_{l}.png"), os.path.join(HERE, "img", f"{n}_{l}.png"))
+# photorealistic versions generated in Higgsfield (GPT Image 2.6) from the Blender renders – they replace the raw renders in the deck
+HF = os.path.join(HERE, "..", "hf", "dl")
+os.makedirs(os.path.join(HERE, "img_render"), exist_ok=True)
+for v in ["aerial_sw", "entrance", "rear", "vydaj", "aerial_ne", "road", "aerial_se"]:
+    p = os.path.join(HF, v + ".png")
+    if not os.path.exists(p): continue
+    shutil.copy(os.path.join(HERE, "img", v + ".jpg"), os.path.join(HERE, "img_render", v + ".jpg"))
+    im = Image.open(p).convert("RGB"); im.thumbnail((2400, 2400)); im.save(os.path.join(HERE, "img", v + ".jpg"), quality=90); print("photoreal", v, im.size)

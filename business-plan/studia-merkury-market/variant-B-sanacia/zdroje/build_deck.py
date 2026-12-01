@@ -23,6 +23,7 @@ logo_blob = prs.slides[0].shapes[0].image.blob; open(os.path.join(HERE, "logo_wh
 lst = prs.slides._sldIdLst
 for sid in list(lst): prs.part.drop_rel(sid.rId); lst.remove(sid)
 L_DARK = [l for l in prs.slide_layouts if l.name == "DARK"][0]; L_CONT = [l for l in prs.slide_layouts if l.name == "CONTENT"][0]
+VIZ = T("Fotorealistická vizualizácia podľa 3D modelu štúdie; okolie, autá a detaily sú ilustračné.", "Fotorealistyczna wizualizacja na podstawie modelu 3D studium; otoczenie, samochody i detale są ilustracyjne.")
 NOTE = T("Pracovná štúdia na účely rokovania. Rozmery, plochy a náklady sú orientačné, overia sa prieskumom a projektom stavebného zámeru.", "Studium robocze do negocjacji. Wymiary, powierzchnie i koszty są orientacyjne, do weryfikacji w ekspertyzie i projekcie zamierzenia budowlanego.")
 n_slide = [0]; K = [1.0]
 def tb(s, x, y, w, h, paras, size=12, bold=False, color=NAVY, font="Calibri", align=PP_ALIGN.LEFT, bullet=False, anchor=MSO_ANCHOR.TOP, space=4, italic=False):
@@ -168,7 +169,7 @@ s = content(T("Výdaj tovaru: krytý dvor napojený na halu", "Wydawanie towaru:
 pic(s, "vydaj.jpg", 0.4, 1.45, 8.6, 4.85)
 tb(s, 9.2, 1.55, 3.8, 5.3, [T("Krytý výdajný dvor 7,5 × 24 m je pristavaný k severnej stene haly; brána 4 × 4 m vedie priamo z predajne", "Zadaszony plac 7,5 × 24 m przylega do północnej ściany hali; brama 4 × 4 m prowadzi bezpośrednio z sali sprzedaży"), T("Prístrešok presahuje nad 3 výdajné státia – nakladanie vozíkom v suchu", "Wiata wysunięta nad 3 stanowiska – załadunek wózkiem pod dachem"),
     T("Zákazník príde po okruhu, zastaví pri zadnom rohu haly a odchádza priamo von", "Klient przyjeżdża pętlą, staje przy tylnym narożniku hali i wyjeżdża na wprost"), T("Vedľa je vonkajšia zóna a príjem tovaru; kamión stojí v odstavnom pruhu za dvorom", "Obok ogród zewnętrzny i przyjęcie towaru; ciężarówka stoi w zatoce za placem")], size=12, bullet=True)
-tb(s, 0.4, 6.35, 8.6, 0.5, T("Vizualizácia: Blender Cycles, model v mierke; materiály a vybavenie sú ilustračné.", "Wizualizacja: Blender Cycles, model w skali; materiały i wyposażenie są ilustracyjne."), size=9, color=GREY, italic=True)
+tb(s, 0.4, 6.35, 8.6, 0.5, VIZ, size=9, color=GREY, italic=True)
 # ============ 10 outdoor zone ============
 s = content(T("Vonkajšia oplotená zóna na sezónny tovar", "Ogrodzony ogród zewnętrzny na towar sezonowy"), k=1.1)
 pic(s, "aerial_ne.jpg", 0.4, 1.45, 7.4, 4.2)
@@ -197,7 +198,7 @@ for img, ttl, cap in [("rear.jpg", T("Zadný dvor: okruh, zadné parkovisko a sk
                       ("entrance.jpg", T("Vstup: čierny portál s červeným logom", "Wejście: czarny portal z czerwonym logo"), T("Vstupná fasáda podľa štandardu Olkusz: čierny kazetový obklad RAL 9004, presklená stena, červené logo, vlajky. Parkovisko je priamo pred vstupom.", "Elewacja wejściowa w standardzie Olkusz: czarna okładzina kasetonowa RAL 9004, przeszklenie, czerwone logo, flagi. Parking bezpośrednio przed wejściem.")),
                       ("aerial_se.jpg", T("3D pohľad od juhovýchodu: vstup a hlavné parkovisko", "Widok 3D od południowego wschodu: wejście i parking główny"), T("Prístavba so vstupným portálom a sortimentnými tabuľami smerom k parkovisku; státia ZŤP najbližšie k vstupu, vzadu zadný okruh a sklad stavebnín.", "Dobudowa z portalem wejściowym i tablicami asortymentowymi od strony parkingu; miejsca dla niepełnosprawnych najbliżej wejścia, w głębi tylna pętla i skład materiałów.")),
                       ("road.jpg", T("Pohľad z Levočskej: sanovaná hala a severný blok", "Widok z ul. Levočskiej: zmodernizowana hala i blok północny"), T("Pôvodná hala dostane nový plášť RAL 9006 s logom a sortimentnými tabuľami; severný blok nesie logo viditeľné z oboch smerov cesty III/3146.", "Istniejąca hala otrzyma nową elewację RAL 9006 z logo i tablicami asortymentowymi; blok północny niesie logo widoczne z obu kierunków drogi III/3146."))]:
-    s = content(ttl, note=False, k=1.0); pic(s, img, 1.2, 1.4, 10.93, 5.15); tb(s, 1.2, 6.55, 10.93, 0.5, cap, size=11, color=GREY, align=PP_ALIGN.CENTER)
+    s = content(ttl, note=False, k=1.0); pic(s, img, 1.2, 1.4, 10.93, 5.15); tb(s, 1.2, 6.55, 10.93, 0.5, cap, size=11, color=GREY, align=PP_ALIGN.CENTER); tb(s, 0.5, 7.05, 10.6, 0.3, VIZ, size=8, color=GREY, italic=True)
 # ============ 16 areas ============
 s = content(T("Bilancia plôch a súlad s územným plánom", "Bilans powierzchni i zgodność z planem miejscowym"))
 rows = [[T("Ukazovateľ", "Wskaźnik"), T("Návrh", "Projekt"), T("Regulatív ÚPI", "Wymóg planu"), T("Súlad", "Zgodność")], [T("Plocha pozemku", "Powierzchnia działki"), "10 789 m²", "–", "–"],
