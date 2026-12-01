@@ -60,6 +60,9 @@ p { margin: 0 0 14px; max-width: 62ch; }
 .panel.pad { padding: 26px; }
 .panel figcaption, figcaption { padding: 12px 22px 16px; color: var(--muted); font-size: 0.85rem; text-align: left; }
 .situ-wrap { margin-top: 46px; background: var(--bg-2); border-color: transparent; }
+.viz-wrap { margin-top: 46px; border-color: transparent; }
+.viz-wrap img { display: block; width: 100%; height: auto; }
+.viz-wrap + .situ-wrap { margin-top: 22px; }
 .scroll { overflow-x: auto; }
 .situ { display: block; width: 100%; min-width: 720px; height: auto; font-family: var(--font); }
 .p-site { fill: var(--site); } .p-green { fill: var(--green); } .p-paved { fill: var(--paved); } .p-walk { fill: var(--walk); }
