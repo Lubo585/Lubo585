@@ -47,8 +47,8 @@ Prešovský samosprávny kraj.
 | `podklady/foto-okolie/` | satelitné zábery okolia z Google Maps – pracovný podklad, nezverejňovať (pozri README) |
 | `vypocet/` | `vstupy.json`, `kapacita.py`, `kapacita.json` |
 | `skripty/` | geometria, dostupnosť, mapa škôl, výkresy, dáta 3D scény, zostavenie PDF, `kontrola.py`, `vsetko.sh` (celý reťazec) |
-| `studia/` | texty štúdie, mapa, `vykresy/`, výsledné PDF: štúdia, sprievodný list, výkresová príloha A3, príloha s vizualizáciou; `PRED-ODOSLANIM.md` (čo má vlastník doplniť) |
-| `studia/vizualizacia/` | 3D scéna hmôt variantu C, rendery a ilustračný AI obraz (pozri README); zostavujú sa do `studia/Priloha-vizualizacia.pdf` |
+| `studia/` | výsledné PDF: skrátená štúdia (11 strán, s 3D obrazmi variantov A, B, C), sprievodný list, výkresová príloha A3 (7 listov); pracovné texty `01-program.md` a `02-poloha-a-skoly.md`, mapa, `vykresy/`; `PRED-ODOSLANIM.md` (čo má vlastník doplniť) |
+| `studia/vizualizacia/` | 3D scéna hmôt (okolie a varianty A, B, C), rendery a realistické obrazy z generátora (AI), všetky s popisným pásom (pozri README); vkladajú sa priamo do štúdie |
 
 ## Citlivosť
 

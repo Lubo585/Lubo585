@@ -7,13 +7,16 @@ Stav k 3. 12. 2026. Tento zoznam nie je súčasťou ponuky; je to pracovná pom�
 | Č. | Súbor | Rozsah |
 |---|---|---|
 | – | `Sprievodny-list-UKS.pdf` | 1 strana A4 |
-| 1 | `Hmotova-studia-Levocska-11.pdf` | 20 strán A4 na šírku |
-| 2 | `Vykresova-priloha-A3.pdf` | 13 listov A3 |
-| 3 | `Priloha-vizualizacia.pdf` | 4 strany A4 na šírku |
+| 1 | `Hmotova-studia-Levocska-11.pdf` | 11 strán A4 na šírku, s 3D obrazmi variantov A, B a C |
+| 2 | `Vykresova-priloha-A3.pdf` | 7 listov A3: situácie C, A, B, rezy C, etapy C, bilancie, mapa škôl |
 
 Počty strán sú uvedené v liste aj na titulnej strane štúdie a pri zostavení sa
-prepočítajú. Ak niektorú prílohu vynecháte úplne, treba ju vyškrtnúť aj zo zoznamu
-príloh v liste (`skripty/dokumenty.py`).
+prepočítajú. Samostatná príloha s vizualizáciou už nie je – obrazy sú priamo v štúdii.
+
+Štúdia je skrátená na podstatné. Podrobnosti, ktoré v nej už nie sú (tabuľka všetkých škôl,
+scenáre domácností, typy bytov a zákonné limity, program vybavenosti), ostali v pracovných
+textoch `01-program.md` a `02-poloha-a-skoly.md` a vo výkresoch v priečinku `vykresy/`
+(schémy podlaží, axonometrie, typické byty).
 
 ## 1. Polia, ktoré treba doplniť
 
@@ -21,7 +24,7 @@ V dokumentoch sú označené hranatými zátvorkami `[…]`.
 
 | Čo | Kde |
 |---|---|
-| Kúpna cena (bez DPH, alebo s uvedením DPH) | list; štúdia s. 1, 2, 18, 19 |
+| Kúpna cena (bez DPH, alebo s uvedením DPH) | list; štúdia s. 1, 2, 10, 11 |
 | Kto ponuku predkladá – obchodné meno | štúdia s. 1 |
 | Hlavička odosielateľa – obchodné meno, sídlo, IČO, kontaktná osoba, telefón, e-mail | list |
 | Miesto a dátum | list |
@@ -44,25 +47,26 @@ ak platia.
   samosprávneho kraja. Mená v liste nie sú – doplňte ich, ak ich chcete uviesť, a overte
   adresu podateľne.
 - **Znalecký posudok:** list sľubuje jeho odovzdanie. Hodnotu posudku štúdia neuvádza.
-- **Rozsah ponuky:** len predaj, alebo aj príprava projektu (štúdia s. 19 to uvádza ako
+- **Rozsah ponuky:** len predaj, alebo aj príprava projektu (štúdia s. 11 to uvádza ako
   otvorenú otázku na vlastníka).
 
 ## 3. Rozhodnutia o obsahu
 
-- **Obraz z generátora (AI).** Posledná strana prílohy s vizualizáciou je obraz, v ktorom
-  si generátor doplnil fasády, okná, strechy, okolitú zástavbu aj lávku cez tok. Je
-  označený varovaním, ale úradný adresát ho môže čítať ako návrh. Bezpečnejšie je poslať
-  prílohu bez tejto strany: prepínač `AI_OBRAZ = False` v `skripty/dokumenty.py`. Príloha
-  má potom 3 strany a počet sa v liste aj na titulnej strane opraví sám.
+- **Realistické obrazy z generátora (AI).** Na titulnej strane a na stranách 4 až 7 sú
+  obrazy, ktoré generátor vytvoril z renderov 3D modelu. Polohy, pôdorysy, výšky a počty
+  podlaží domov zodpovedajú štúdii; fasády, materiály, zeleň a okolie doplnil generátor.
+  Okolie areálu je na nich zobrazené ako lúky s niekoľkými domami, hoci areál leží
+  v zastavanej časti mesta. Každý obraz nesie pás s upozornením a vedľa neho je render,
+  z ktorého vznikol. Úradný adresát ho napriek tomu môže čítať ako návrh.
+  Ak majú byť v štúdii len rendery 3D modelu: prepínač `REALISTICKE = False`
+  v `skripty/dokumenty.py`.
 - **Názov zdroja „Stará pekáreň – prezentácia pre fond“.** Štúdia ho cituje ako zdroj
   údajov („PDF s. N“). Názov prezrádza, že podklad vznikol pre financujúci fond. Ak to
   adresát nemá vedieť, treba zdroj premenovať, napríklad na „podklad vlastníka“.
-- **Titulná strana s renderom.** Na titulnej strane je render hmôt variantu C. Ak má byť
-  titulná strana bez obrázka: prepínač `TITUL_RENDER = False` v `skripty/dokumenty.py`.
 
 ## 4. Čo štúdia otvorene uvádza ako nevyriešené
 
-Adresát sa na to bude pýtať. Podrobnosti sú v kapitole 8 štúdie.
+Adresát sa na to bude pýtať. Podrobnosti sú v kapitolách 4 a 7 štúdie.
 
 - Regulatív parkovania z územného plánu (2 státia na byt) nespĺňa žiadny variant;
   odporúčaný variant C má 37 miest z 268. Bez dohody s mestom je to prekážka.
@@ -88,9 +92,9 @@ Polia v bode 1 sa dopĺňajú v zdrojoch, nie v PDF:
 
 - list a titulná strana: `skripty/dokumenty.py`,
 - text štúdie: `skripty/obsah.py`,
-- prepínače obsahu z bodu 3: `AI_OBRAZ` a `TITUL_RENDER` na začiatku `skripty/dokumenty.py`.
+- prepínač obsahu z bodu 3: `REALISTICKE` na začiatku `skripty/dokumenty.py`.
 
-Potom spustite celý reťazec. Zostaví všetky štyri PDF a skontroluje čísla:
+Potom spustite celý reťazec. Zostaví všetky tri PDF a skontroluje čísla:
 
 ```bash
 bash skripty/vsetko.sh --offline

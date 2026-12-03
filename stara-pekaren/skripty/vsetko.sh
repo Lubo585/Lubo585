@@ -31,7 +31,7 @@ python3 skripty/mapa_skoly.py
 echo "5/8 Výkresy"
 python3 skripty/vykresy.py
 
-echo "6/8 Dáta 3D scény (ilustračná vizualizácia variantu C)"
+echo "6/8 Dáta 3D scény a označenie 3D obrazov (varianty A, B, C)"
 python3 skripty/vizualizacia_3d.py
 python3 skripty/oznac_vizualizacie.py
 

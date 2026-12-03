@@ -7,7 +7,6 @@ const ULOHY = [
   { html: 'studia/zdroj/Hmotova-studia-Levocska-11.html', pdf: 'studia/Hmotova-studia-Levocska-11.pdf', landscape: true, sel: '.p' },
   { html: 'studia/zdroj/Sprievodny-list-UKS.html', pdf: 'studia/Sprievodny-list-UKS.pdf', landscape: false, sel: '.l' },
   { html: 'studia/zdroj/Vykresova-priloha-A3.html', pdf: 'studia/Vykresova-priloha-A3.pdf', landscape: true, sel: '.a3', okraj: 0 },
-  { html: 'studia/zdroj/Priloha-vizualizacia.html', pdf: 'studia/Priloha-vizualizacia.pdf', landscape: true, sel: '.p' },
 ];
 
 (async () => {

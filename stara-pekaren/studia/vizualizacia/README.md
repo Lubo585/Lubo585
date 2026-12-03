@@ -1,24 +1,25 @@
-# 3D vizualizácia hmôt – variant C
+# 3D vizualizácia hmôt – varianty A, B a C
 
-Ilustračná príloha k hmotovej štúdii; nie je to návrh architekta ani projektová
-dokumentácia. Obrázky sú zostavené do `studia/Priloha-vizualizacia.pdf` (príloha č. 3
-ponuky) a render č. 1 je na titulnej strane štúdie. Obraz z generátora (AI) sa dá z prílohy
-vynechať prepínačom `AI_OBRAZ` v `skripty/dokumenty.py`.
+Ilustračné obrazy k hmotovej štúdii; nie sú návrhom architekta ani projektovou
+dokumentáciou. Obrazy sú priamo v štúdii (`studia/Hmotova-studia-Levocska-11.pdf`): variant C
+na titulnej strane a na stranách 4 a 5, variant A na strane 6, variant B na strane 7.
+Prepínačom `REALISTICKE` v `skripty/dokumenty.py` sa dajú realistické obrazy z generátora
+nahradiť rendermi 3D modelu.
 
 ## Čo je čo
 
 | Súbor | Čo to je | Odkiaľ |
 |---|---|---|
-| `3d-01-nadhlad-juhozapad.jpg` | render hmôt, nadhľad od juhozápadu | 3D scéna z dát štúdie |
-| `3d-02-pohlad-z-urovne-ulice.jpg` | render hmôt, pohľad z úrovne ulice od juhozápadu | 3D scéna z dát štúdie |
-| `3d-03-nadhlad-juhovychod.jpg` | render hmôt, nadhľad od juhovýchodu spoza toku | 3D scéna z dát štúdie |
-| `render-titul.jpg` | render č. 1 bez popisného pásu, len pre titulnú stranu štúdie (popis je pod obrázkom) | `skripty/oznac_vizualizacie.py` |
-| `ai-01-ilustracia-nadhlad.jpg` | **ilustračný obraz vytvorený generátorom (AI)** z renderu č. 1 | Higgsfield, 3D Jutsu |
-| `scena.glb` | 3D model scény (dá sa otvoriť v bežnom prehliadači 3D modelov) | export zo scény |
-| `scena.json` | dáta scény v lokálnych súradniciach (metre) | `skripty/vizualizacia_3d.py` |
-| `scena_bpy_1.py`, `scena_bpy_2.py`, `scena_bpy_render.py` | skripty pre Blender 5.x, ktorými sa scéna postavila a vyrenderovala | `skripty/vizualizacia_3d.py` |
-| `podklad-axonometria-C.png` | axonometria bez popisov | `skripty/vykresy.py` |
-| `surove/` | rendery a AI obraz bez popisného pásu | – |
+| `A-render.jpg`, `B-render.jpg`, `C-render.jpg` | render 3D modelu hmôt variantu, nadhľad od juhozápadu | 3D scéna z dát štúdie |
+| `C-render-vychod.jpg` | render variantu C od juhovýchodu, spoza toku | 3D scéna z dát štúdie |
+| `*-render-maly.jpg` | ten istý render s jedným riadkom pásu väčším písmom (malé náhľady v štúdii) | `skripty/oznac_vizualizacie.py` |
+| `A-realisticky.jpg`, `B-realisticky.jpg`, `C-realisticky.jpg`, `C-realisticky-vychod.jpg` | **realistický obraz vytvorený generátorom (AI)** z príslušného renderu | Higgsfield, 3D Jutsu |
+| `scena.glb` | 3D model scény s variantom C (dá sa otvoriť v bežnom prehliadači 3D modelov) | export zo scény |
+| `scena.json` | dáta scény v lokálnych súradniciach (metre): okolie a všetky tri varianty | `skripty/vizualizacia_3d.py` |
+| `scena_bpy_1.py` | skript pre Blender 5.x: terén, okolie, kamery, svetlá | `skripty/vizualizacia_3d.py` |
+| `scena_bpy_2_A.py`, `scena_bpy_2_B.py`, `scena_bpy_2_C.py` | skript pre Blender 5.x: jeden variant návrhu (nahradí predošlý) | `skripty/vizualizacia_3d.py` |
+| `scena_bpy_render.py` | nastavenie a spustenie renderu | ručne |
+| `surove/` | rendery a obrazy z generátora bez popisného pásu (nie sú v repozitári) | – |
 
 Každý obrázok nesie na spodnom okraji pás s označením. Pás dopĺňa
 `skripty/oznac_vizualizacie.py`; obrázky zo `surove/` bez neho ďalej nešír.
@@ -26,30 +27,34 @@ Každý obrázok nesie na spodnom okraji pás s označením. Pás dopĺňa
 ## Čo zodpovedá štúdii a čo nie
 
 **Zo štúdie [výpočet – `vypocet/kapacita.json`, `vypocet/vstupy.json`]:** poloha, pôdorys,
-počet podlaží a výška ôsmich hmôt variantu C (dva jestvujúce bytové domy, dve haly,
-štyri novostavby), komunikácie, parkoviská, ihriská, záhrada MŠ, dvory a stojiská odpadu.
+počet podlaží a výška hmôt každého variantu, komunikácie, parkoviská a počet státí,
+ihriská, záhrada materskej školy, dvory a stojiská odpadu.
 
-**Orientačné alebo ilustračné:**
+**Ilustračné už v 3D modeli:**
 
-- hranica areálu – orientačná, do dodania exportu z katastra (`podklady/otvorene-otazky.md`),
-- okolité budovy, cesty a tok – pôdorysy z OpenStreetMap (© prispievatelia OpenStreetMap, ODbL),
-- výšky okolitých budov – **odhad** (počet podlaží z OpenStreetMap × 3 m, inak 6 m),
-- stromy – ilustračné, rozmiestnené náhodne v zeleni; nejde o návrh sadových úprav,
+- okná, balkóny, vstupy a farby fasád – pravidelný raster podľa počtu podlaží, nie návrh fasád,
+- hranica areálu – orientačná, do dodania exportu z katastra,
+- okolité budovy, cesty a tok – pôdorysy z OpenStreetMap (© prispievatelia OpenStreetMap, ODbL);
+  zobrazené sú len budovy v blízkom okolí,
+- výšky a strechy okolitých budov – **odhad** (počet podlaží z OpenStreetMap × 3 m, inak 6 m;
+  malé budovy so šikmou strechou),
+- stromy a vozidlá – ilustračné; nejde o návrh sadových úprav,
 - terén – zobrazený ako rovina; skutočný sklon územia nie je zohľadnený.
 
-**Na AI obraze navyše:** generátor zachoval polohu a približný tvar hmôt, ale fasády, okná,
-balkóny, strechy, počet podlaží nižších domov a hál, okolitú zástavbu, lávku cez tok,
-vozidlá a zeleň si doplnil sám. Tieto detaily nezodpovedajú skutočnosti ani návrhu. Obraz
-slúži len na predstavu o mierke zástavby.
+**Na realistických obrazoch navyše:** generátor zachoval polohy, pôdorysy, výšky a počty
+podlaží domov, cesty a plochy v areáli (porovnané s rendermi). Fasády, okná, balkóny,
+materiály striech, zeleň, vozidlá a okolie si doplnil sám. Okolie areálu vyzerá na obrazoch
+ako lúky s niekoľkými domami, hoci areál leží v zastavanej časti mesta; tok Jakubianka je
+na niektorých obrazoch užší než v modeli. Tieto detaily nezodpovedajú skutočnosti ani návrhu.
 
 ## Ako to vzniklo
 
 1. `skripty/vizualizacia_3d.py` pripraví `scena.json` a skripty pre Blender.
 2. Scéna bola postavená a vyrenderovaná v hostovanej službe Higgsfield 3D Jutsu
    (Blender v cloude). Do služby išla len geometria v lokálnych súradniciach, bez adresy,
-   mien a údajov o projekte.
-3. Ilustračný obraz vznikol jedným generovaním z renderu č. 1 (spotreba 2,5 kreditu
-   účtu Higgsfield, stav 3. 12. 2026).
+   mien a údajov o projekte. Varianty sa stavali postupne (A, B, C); v scéne ostal variant C.
+3. Realistické obrazy vznikli piatimi generovaniami z renderov (štyri použité, jedno
+   opakované pre variant A; spolu 12,5 kreditu účtu Higgsfield, stav 3. 12. 2026).
 
 Skripty `scena_bpy_*.py` sa dajú spustiť aj v bežnom Blenderi 5.x – v `scena_bpy_render.py`
 treba riadok s `artifacts.file(...)` nahradiť cestou k výstupnému PNG.

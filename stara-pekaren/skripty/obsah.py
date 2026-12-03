@@ -79,7 +79,7 @@ def zhrnutie():
             f"Sústredenie všetkých približne {c(CIEL['osoby'])} ľudí na jednom areáli ({c(C['hustota_osob_na_ha'])} osôb na hektár) je z hľadiska zásad desegregácie hlavná "
             "otvorená otázka. Štúdia preto ukazuje aj čiastočné riešenie a zmiešané obsadenie (kapitola 4).",
             "Podklady nie sú úplné: hranica pozemku je orientačná (kataster nebol dostupný), územné rozhodnutie nebolo predložené, statický posudok a kapacity škôl "
-            "chýbajú (kapitola 8).",
+            "chýbajú (kapitola 7).",
         ]),
     ]
 
@@ -157,6 +157,22 @@ def poloha_doprava():
             "[[predpis – vyhláška č. 69/2024 Z. z.]]).",
             "**Dôsledok polohy:** rodiny ostávajú v dosahu pôvodnej obce, školy a príbuzných; práca, úrady a zdravotná starostlivosť sú dostupné pešo.",
         ]),
+    ]
+
+
+def poloha_strucne():
+    """Kľúčové vzdialenosti na jednu stranu (podrobná tabuľka je v studia/02-poloha-a-skoly.md)."""
+    return [
+        ("ul", [
+            f"**Školy:** obvodná základná škola na Levočskej ulici – {tr('zs-levocska')}; obvodná materská škola na Tatranskej ulici – {tr('ms-tatranska')}, "
+            f"jej pracovisko Za vodou – {tr('ms-zavodou')} [[výpočet]].",
+            f"**Zdravie a úrady:** poliklinika s detskými ambulanciami {tr('sl-poliklinika')}, nemocnica {tr('sl-nemocnica')}, mestský úrad {tr('sl-msu')}, "
+            f"centrum mesta {tr('sl-namestie')}, úrad práce, sociálnych vecí a rodiny {tr('sl-upsvar')} [[výpočet]].",
+            f"**Doprava:** najbližšia zastávka {tr('sl-zastavka')}, autobusová stanica {tr('sl-bus')}, železničná stanica {tr('sl-vlak')} [[výpočet]].",
+            poloha_doprava()[0][1][0],
+        ]),
+        ("p", f"Vzdialenosti sú pešie trasy po sieti ciest a chodníkov, nie vzdušné čiary [[výpočet – OSRM nad OpenStreetMap]]; čas pri rýchlosti chôdze "
+              f"{c(D['rychlost_chodze_kmh']['hodnota'], 1)} km/h [[odhad – deti a rodičia s kočíkom]]."),
     ]
 
 
@@ -322,6 +338,13 @@ def tab_varianty(strucna=False):
         riadky = [x for i, x in enumerate(riadky) if i in (0, 3, 5, 8, 9, 11, 13, 15, 16)]
     r = [[nazov] + [f(v) for v in (A, B, C)] for nazov, f in riadky]
     return ("t", ["Ukazovateľ", "Variant A", "Variant B", "Variant C (odporúčaný)"], r, "tvar")
+
+
+def tab_variant(kod):
+    """Ukazovatele jedného variantu (rovnaké riadky ako v porovnávacej tabuľke)."""
+    t = tab_varianty()
+    i = "ABC".index(kod) + 1
+    return ("t", ["Ukazovateľ", f"Variant {kod}"], [[r[0], r[i]] for r in t[2]], "t2v")
 
 
 def varianty_popis():
@@ -496,7 +519,7 @@ def financovanie():
 
 
 # ================================================================ 8 RIZIKÁ
-def rizika():
+def rizika(hlavne=False):
     r = [
         ["Stanovisko štátu k miestu riešenia", "štát uviedol, že obyvateľov nechce presídľovať mimo územia obce (2. 12. 2026)", "ponuku predkladať ako alternatívu alebo doplnok; rozhoduje štát s obcou a obyvateľmi"],
         ["Parkovanie", "záväzný regulatív 2 státia na byt nie je splnený v žiadnom variante", "dohoda s mestom o postupe ešte pred kúpou; inak nižšia kapacita alebo hromadná garáž"],
@@ -516,6 +539,11 @@ def rizika():
         ["Súbeh stavby a bývania v moduloch", "požiarna bezpečnosť, odstupy, zimná prevádzka", "plán organizácie výstavby; oddelené vjazdy"],
         ["Prijatie zámeru v meste", "zámer mení zaťaženie škôl a služieb v štvrti", "včasné rokovanie s mestom a informovanie obyvateľov okolia"],
     ]
+    if hlavne:       # skrátená štúdia: riziká, ktoré rozhodujú o kúpe; ostatné overí projekt
+        vynechat = ("Hluk z Levočskej ulice", "Preslnenie a odstupy", "Veľké domácnosti a limit 80 m²", "Čas", "Súbeh stavby a bývania v moduloch")
+        return [("t", ["Riziko", "Stav", "Čo s tým"], [x for x in r if x[0] not in vynechat], "t3r"),
+                ("p", "Čísla v tabuľke: hustota a parkovanie [[výpočet]]; horný odhad nákladov [[odhad]]; pobrežné pozemky [[predpis – § 49 zákona č. 364/2004 Z. z.]]. "
+                      "Ďalšie riziká – hluk z Levočskej ulice, preslnenie a odstupy, veľké domácnosti, lehoty a súbeh stavby s bývaním v moduloch – overí projekt.")]
     return [("t", ["Riziko", "Stav", "Čo s tým"], r, "t3r"),
             ("p", "Čísla v tabuľke: hustota, parkovanie, odstupy a časy [[výpočet]]; horný odhad nákladov a lehota na projekt [[odhad]]; limit plochy bytu a pobrežné pozemky "
                   "[[predpis – § 22 zákona č. 443/2010 Z. z.; § 49 zákona č. 364/2004 Z. z.]].")]

@@ -5,6 +5,7 @@ Výstupy:
   studia/01-program.md, studia/02-poloha-a-skoly.md
   studia/zdroj/Hmotova-studia-Levocska-11.html  → studia/Hmotova-studia-Levocska-11.pdf (skripty/pdf.cjs)
   studia/zdroj/Sprievodny-list-UKS.html         → studia/Sprievodny-list-UKS.pdf
+  studia/zdroj/Vykresova-priloha-A3.html        → studia/Vykresova-priloha-A3.pdf
   studia/zdroj/odvodene.json
 """
 import os
@@ -24,21 +25,16 @@ C = V["C"]
 VYKRESY_A3 = [("../vykresy/01-situacia-C.svg", "Výkres č. 1 – situácia, variant C"),
               ("../vykresy/01a-situacia-A.svg", "Výkres č. 1.a – situácia, variant A"),
               ("../vykresy/01b-situacia-B.svg", "Výkres č. 1.b – situácia, variant B"),
-              ("../vykresy/02-schema-podlazi-C.svg", "Výkres č. 2 – schéma podlaží, variant C"),
-              ("../vykresy/02a-schema-podlazi-A.svg", "Výkres č. 2.a – schéma podlaží, variant A"),
-              ("../vykresy/02b-schema-podlazi-B.svg", "Výkres č. 2.b – schéma podlaží, variant B"),
               ("../vykresy/03-rezy-C.svg", "Výkres č. 3 – rezy, variant C"),
-              ("../vykresy/04-axonometria-C.svg", "Výkres č. 4 – axonometria, variant C"),
-              ("../vykresy/04a-axonometria-A-B.svg", "Výkres č. 4.a – axonometria, varianty A a B"),
-              ("../vykresy/05-typicke-byty.svg", "Výkres č. 5 – typické pôdorysy bytov"),
               ("../vykresy/06-etapy-C.svg", "Výkres č. 6 – etapy, variant C"),
               ("../vykresy/07-bilancie.svg", "Výkres č. 7 – bilancie"),
               ("../mapa-skoly.svg", "Mapa škôl a dostupnosti")]
 N_LISTOV = len(VYKRESY_A3)
-# Prepínače obsahu – vlastník ich môže zmeniť pred odoslaním (pozri studia/PRED-ODOSLANIM.md).
-AI_OBRAZ = True        # posledná strana prílohy s vizualizáciou: ilustračný obraz z generátora (AI)
-TITUL_RENDER = True    # render hmôt variantu C na titulnej strane štúdie
-N_VIZ = 4 if AI_OBRAZ else 3
+# Prepínač obsahu – vlastník ho môže zmeniť pred odoslaním (pozri studia/PRED-ODOSLANIM.md).
+REALISTICKE = True     # True: realistické obrazy z generátora (AI); False: len rendery 3D modelu hmôt z dát štúdie
+POPIS_3D = ("Realistický obraz vytvoril generátor obrazu (AI) z renderu 3D modelu hmôt. Zo štúdie sú prevzaté polohy, pôdorysy, výšky a počty podlaží domov, "
+            "cesty a plochy v areáli; fasády, materiály, zeleň a okolie sú ilustračné a okolitá zástavba je zobrazená len čiastočne." if REALISTICKE else
+            "Render 3D modelu hmôt z dát štúdie. Hranica areálu je orientačná, výšky okolitých budov sú odhad, stromy a vozidlá sú ilustračné.")
 
 
 def zapis(cesta, text):
@@ -145,8 +141,17 @@ figure { margin: 0; } figcaption { font-size: 7pt; color: #555; margin-top: 1mm;
 .obsah td { border: none; padding: 0.7mm 1.6mm; background: none !important; }
 table.tvek td:nth-child(2), table.tvek th:nth-child(2) { text-align: right; width: 16%; }
 table.tvek td:nth-child(1) { white-space: nowrap; width: 20%; }
-.titg { display: grid; grid-template-columns: 1fr 118mm; gap: 9mm; align-items: center; }
-.titg figure img { width: 118mm; height: auto; display: block; border: 0.2mm solid #bbb; }
+.titg { display: grid; grid-template-columns: 1fr 134mm; gap: 8mm; align-items: center; }
+.titg figure img { width: 134mm; height: auto; display: block; border: 0.2mm solid #bbb; }
+.titg h1 { font-size: 26pt; }
+.gv { display: grid; grid-template-columns: 160mm 1fr; gap: 6mm; }
+.gv > div:last-child .ob img { width: 88mm; }
+.gv > div, .gd > div { min-width: 0; }
+.gd { display: grid; grid-template-columns: 1fr 72mm; gap: 5mm; margin-top: 2mm; }
+.ob img { width: 100%; height: auto; display: block; border: 0.2mm solid #bbb; }
+.ob { margin-bottom: 2mm; }
+.g46 .gn { width: 58mm; }
+.uz { font-size: 7.2pt; } .uz table { font-size: 6.9pt; } .uz li { margin-bottom: 0.6mm; }
 .pvy img { width: 236mm; height: auto; border: 0.2mm solid #bbb; display: block; }
 .pvy { display: flex; flex-direction: column; align-items: center; }
 """
@@ -162,69 +167,86 @@ def vykres(subor, popis, trieda="vy", sirka=None):
     return f'<div class="{trieda}"><figure><img src="../vykresy/{subor}"{st} alt="{popis}"><figcaption>{popis}</figcaption></figure></div>'
 
 
+def obraz(kod, pohlad=""):
+    """Súbor s 3D obrazom variantu: realistický obraz z generátora, alebo render 3D modelu (prepínač REALISTICKE)."""
+    return f"{kod}-{'realisticky' if REALISTICKE else 'render'}{pohlad}.jpg"
+
+
+def fig_3d(kod, pohlad="", popis=""):
+    return (f'<figure class="ob"><img src="../vizualizacia/{obraz(kod, pohlad)}" alt="3D obraz variantu {kod}">'
+            f'<figcaption>{popis} {POPIS_3D}</figcaption></figure>')
+
+
+def strana_variant(kap, kod, nadpis, dole):
+    """Strana variantu: veľký 3D obraz, pod ním text; vpravo ukazovatele a render 3D modelu, z ktorého obraz vznikol."""
+    H = do_html
+    zdroj = ("p", "Hodnoty v tabuľke: [[výpočet – vypocet/kapacita.json]]; náklady a časy sú [[odhad]] z jednotkových cien a lehôt vlastníka [[PDF s. 8, 12, 13]].")
+    maly = (f'<figure class="ob"><img src="../vizualizacia/{kod}-render-maly.jpg" alt="Render 3D modelu variantu {kod}">'
+            f'<figcaption>Podklad obrazu: render 3D modelu hmôt z dát štúdie, rovnaký pohľad.</figcaption></figure>') if REALISTICKE else ""
+    return strana(kap, nadpis, f'<div class="gv"><div>{fig_3d(kod, "", "Nadhľad od juhozápadu.")}{dole}</div>'
+                               f'<div>{H([O.tab_variant(kod), zdroj])}{maly}</div></div>', "mal")
+
+
 def html_studia():
-    TITUL_FIG = ('<figure><img src="../vizualizacia/render-titul.jpg" alt="Render hmôt variantu C"><figcaption>Hmoty odporúčaného variantu C, nadhľad od juhozápadu – ilustračný render z dát štúdie. Hranica areálu je orientačná, výšky okolitých budov sú odhad, stromy sú ilustračné.</figcaption></figure>') if TITUL_RENDER else ''
-    TITUL_TRIEDA = 'titg' if TITUL_RENDER else ''
     H = do_html
     s = []
     # --- titul
     s.append(f'''<section class="p"><div class="tit">
 <div><div class="ozn">{OZN}</div></div>
-<div class="{TITUL_TRIEDA}"><div><h1>Sociálne nájomné bývanie<br>Levočská 11, Stará Ľubovňa</h1>
+<div class="titg"><div><h1>Sociálne nájomné bývanie<br>Levočská 11, Stará Ľubovňa</h1>
 <div class="pod">Hmotová štúdia využitia areálu bývalej pekárne pre približne {c(K['ciel']['osoby'])} obyvateľov evakuovanej osady v obci Kolačkov. Príloha ponuky na odkúpenie areálu.</div></div>
-{TITUL_FIG}</div>
+<figure><img src="../vizualizacia/{obraz("C")}" alt="3D obraz variantu C"><figcaption>Odporúčaný variant C, nadhľad od juhozápadu. {POPIS_3D}</figcaption></figure></div>
 <div><table class="obsah">
 <tr><td>Adresáti</td><td>Ústredný krízový štáb / Ministerstvo vnútra SR · splnomocnenec vlády SR pre rómske komunity · Prešovský samosprávny kraj</td></tr>
 <tr><td>Predkladá</td><td>vlastník areálu – [doplní vlastník]</td></tr>
 <tr><td>Kúpna cena</td><td>[doplní vlastník]</td></tr>
 <tr><td>Stav podkladov</td><td>{DATUM}; sumy bez DPH; každé číslo má uvedený zdroj, odhady sú označené</td></tr>
-<tr><td>Prílohy štúdie</td><td>výkresová príloha vo formáte A3 ({N_LISTOV} listov) · ilustračná vizualizácia hmôt ({N_VIZ} strany)</td></tr>
-<tr><td>Obsah</td><td>1 Zhrnutie · 2 Areál a právny stav · 3 Poloha a dostupnosť · 4 Program a varianty · 5 Výkresy · 6 Etapy a harmonogram · 7 Náklady a zdroje financovania · 8 Riziká a otvorené otázky · 9 Zdroje</td></tr>
+<tr><td>Prílohy štúdie</td><td>výkresová príloha vo formáte A3 ({N_LISTOV} listov)</td></tr>
+<tr><td>Obsah</td><td>1 Zhrnutie · 2 Areál a poloha · 3 Varianty A, B, C · 4 Regulatívy a desegregácia · 5 Deti, školy a etapy · 6 Náklady a financovanie · 7 Riziká, otvorené otázky a zdroje</td></tr>
 </table></div></div></section>''')
     # --- 1 zhrnutie
     zh = O.zhrnutie()
     s.append(strana("1", "Zhrnutie", H(zh[:2]) + '<div class="box">' + H(zh[2:]) + "</div>"))
-    # --- 2 areál
+    # --- 2 areál a poloha
     ar = O.areal()
-    s.append(strana("2", "Areál a právny stav", '<div class="g46"><div>' + H(ar[:1]) + H(O.areal_poznamky()) + "</div><div>" + H(ar[1:]) + "</div></div>", "mal"))
-    # --- 3 poloha
-    s.append(strana("3", "Poloha a dostupnosť", '<div class="g46"><div>' + H(O.poloha_uvod()) + H(O.poloha_doprava()) + H([("h3", "Služby a doprava – pešie trasy z areálu"), O.tab_sluzby()])
-                    + "</div><div>" + H([("h3", "Školy a školské zariadenia – pešie trasy z areálu"), O.tab_skoly()]) + "</div></div>", "mal"))
-    s.append(strana("3", "Poloha a dostupnosť – mapa škôl",
-                    f'<div class="vy"><figure><img src="../mapa-skoly.png" style="width:236mm" alt="Mapa škôl"><figcaption>Školy podľa typu, pešie trasy a izochróny 5 / 10 / 15 minút. '
-                    f'Podklad © prispievatelia OpenStreetMap. Mapa vo formáte A3 je vo výkresovej prílohe.</figcaption></figure></div>'))
-    sk = O.skoly_kapacity()
-    s.append(strana("3", "Poloha a dostupnosť – deti a kapacity škôl", '<div class="g46"><div>' + H(sk[:2]) + H(O.skoly_overenie()) + "</div><div>" + H(sk[2:]) + "</div></div>"))
-    # --- 4 program
-    s.append(strana("4", "Program – domácnosti, byty, vybavenosť",
-                    '<div class="g2"><div>' + H([("h3", "Domácnosti a potreba bytov")] + O.program_domacnosti()) + H(O.program_limity()[2:])
-                    + "</div><div>" + H(O.program_limity()[:2]) + H([("h3", "Občianska vybavenosť – program")] + O.program_vybavenost(strucne=True)) + "</div></div>", "mal"))
-    s.append(strana("4", "Varianty A, B, C a odporúčanie",
-                    '<div class="g64"><div>' + H(O.varianty_popis()) + H([O.tab_varianty(), ("p", "Hodnoty v tabuľke: [[výpočet – vypocet/kapacita.json]]; náklady a časy sú [[odhad]] z jednotkových cien a lehôt vlastníka [[PDF s. 8, 12, 13]].")]) + "</div><div>" + H([("h3", "Odporúčanie")] + O.odporucanie()) + "</div></div>", "mal"))
+    vynechat = ("Vlastník podľa podkladu", "Pôdorys domov", "Územný plán")
+    ar_tab = ("t", ar[0][1], [r for r in ar[0][2] if r[0] not in vynechat], "t3")
+    s.append(strana("2", "Areál a poloha",
+                    '<div class="g46"><div>' + H([("h3", "Areál a právny stav"), ar_tab, ar[2]]) + H([("ul", O.areal_poznamky()[1][1][:1])])
+                    + '</div><div><figure class="ob"><img src="../mapa-skoly.png" alt="Mapa škôl a dostupnosti"><figcaption>Školy, pešie trasy a izochróny 5 / 10 / 15 minút chôdze. '
+                      'Podklad © prispievatelia OpenStreetMap. Mapa vo formáte A3 je vo výkresovej prílohe.</figcaption></figure>'
+                    + H([("h3", "Dostupnosť z areálu – pešie trasy")] + O.poloha_strucne()) + "</div></div>", "mal"))
+    # --- 3 varianty
+    vp = O.varianty_popis()[0][1]          # odrážky A, B, C
+    sit = lambda subor, popis: f'<figure class="ob"><img src="../vykresy/{subor}" alt="{popis}"><figcaption>{popis}</figcaption></figure>'
+    s.append(strana_variant("3", "C", "Variant C – odporúčaný: etapy bez sťahovania mimo areál",
+                            H([("ul", [vp[2]]), O.program_vybavenost(strucne=True)[1]])))
+    s.append(strana("3", "Variant C – pohľad od toku, situácia a porovnanie variantov",
+                    '<div class="g2"><div>' + fig_3d("C", "-vychod", "Nadhľad od juhovýchodu, spoza toku Jakubianka.") + "</div><div>"
+                    + sit("01-situacia-C.png", "Výkres č. 1 – situácia variantu C (zmenšené; v mierke 1 : 500 vo výkresovej prílohe A3). Hranica areálu je orientačná.") + "</div></div>"
+                    + '<div class="g64"><div>' + H([("h3", "Porovnanie hlavných ukazovateľov"), O.tab_varianty(strucna=True),
+                                                     ("p", "Hodnoty v tabuľke: [[výpočet – vypocet/kapacita.json]]; náklady a časy sú [[odhad]] z jednotkových cien a lehôt vlastníka [[PDF s. 8, 12, 13]].")])
+                    + "</div><div>" + H([("h3", "Odporúčanie")] + O.odporucanie()) + "</div></div>", "mal"))
+    dole = lambda kod, txt, subor, cislo: ('<div class="gd"><div>' + H([("ul", [txt])]) + "</div><div>"
+                                           + sit(subor, f"Výkres č. {cislo} – situácia variantu {kod} (zmenšené; vo výkresovej prílohe A3).") + "</div></div>")
+    s.append(strana_variant("3", "A", "Variant A – nadstavba na 8 podlaží, haly ostávajú na obchod", dole("A", vp[0], "01a-situacia-A.png", "1.a")))
+    s.append(strana_variant("3", "B", "Variant B – haly nahradené nižšími domami", dole("B", vp[1], "01b-situacia-B.png", "1.b")))
+    # --- 4 regulatívy a desegregácia
     s.append(strana("4", "Regulatívy mesta a zásady desegregácie",
                     '<div class="g2"><div>' + H([("h3", "Kontrola voči regulatívom územného plánu")] + O.regulativy_a_parkovanie()) + "</div><div>"
                     + H([("h3", "Posúdenie podľa zásad desegregácie a inklúzie")] + O.desegregacia()) + "</div></div>"))
-    # --- 5 výkresy
-    pozn = "Výkresy vychádzajú z orientačnej geometrie parciel. Preslnenie, denné osvetlenie, odstupy, požiarnu bezpečnosť, hluk, statiku a siete overí až projekt."
-    s.append(strana("5", "Výkresy – situácia odporúčaného variantu C", vykres("01-situacia-C.png", "Výkres č. 1 – situácia 1 : 500 (na formáte A3; tu zmenšené). " + pozn)))
-    s.append(strana("5", "Výkresy – schéma podlaží", vykres("02-schema-podlazi-C.png", "Výkres č. 2 – skladba podlaží a bytov po objektoch.")))
-    s.append(strana("5", "Výkresy – rezy", vykres("03-rezy-C.png", "Výkres č. 3 – rezy A–A' a B–B'. Tieň na poludnie v deň rovnodennosti je orientačná pomôcka, nenahrádza posúdenie preslnenia podľa STN 73 4301.")))
-    s.append(strana("5", "Výkresy – axonometria", vykres("04-axonometria-C.png", "Výkres č. 4 – axonometria: biele hmoty sú novostavby, tónované existujúce budovy.")))
-    s.append(strana("5", "Výkresy – typické pôdorysy bytov", vykres("05-typicke-byty.png", "Výkres č. 5 – 2-, 3- a 4-izbový byt v module skeletu s plochami miestností (schémy, nie dispozičné riešenie).")))
-    s.append(strana("5", "Výkresy – varianty A a B (zjednodušene)",
-                    '<div class="g2 vy2">' + vykres("01a-situacia-A.png", "Výkres č. 1.a – situácia variantu A.", "") + vykres("01b-situacia-B.png", "Výkres č. 1.b – situácia variantu B.", "") + "</div>"
-                    + H([("h3", "Porovnanie hlavných ukazovateľov"), O.tab_varianty(strucna=True), ("p", "Hodnoty v tabuľke: [[výpočet – vypocet/kapacita.json]]; náklady a časy sú [[odhad]] z jednotkových cien a lehôt vlastníka [[PDF s. 8, 12, 13]]."),
-                         ("p", "Ďalšie výkresy sú vo výkresovej prílohe vo formáte A3: schémy podlaží variantov A a B (č. 2.a, 2.b), axonometria variantov A a B (č. 4.a), tabuľka bilancií (č. 7) a mapa škôl.")]), "mal"))
-    # --- 6 etapy
-    s.append(strana("6", "Etapy – schéma", vykres("06-etapy-C.png", "Výkres č. 6 – stav areálu na konci každej etapy; dočasné moduly sú v areáli, nikto sa nesťahuje mimo neho.")))
-    s.append(strana("6", "Etapy a harmonogram", H([O.gantt_html()]) + H(O.etapy_text())))
-    # --- 7 náklady
-    s.append(strana("7", "Náklady a zdroje financovania",
+    # --- 5 deti, školy a etapy
+    sk = O.skoly_kapacity()
+    s.append(strana("5", "Deti, školy a etapy",
+                    '<div class="g46"><div>' + H([("h3", "Deti a kapacity škôl"), sk[0], sk[1], ("ul", sk[3][1][:2]), ("h3", "Navrhované riešenia"),
+                                                 ("ul", [sk[5][1][0], sk[5][1][1], sk[5][1][3]])])
+                    + "</div><div>" + H([("h3", "Etapy odporúčaného variantu C"), O.gantt_html()]) + H(O.etapy_text()) + "</div></div>", "mal"))
+    # --- 6 náklady
+    s.append(strana("6", "Náklady a zdroje financovania",
                     '<div class="g2"><div>' + H([("h3", "Náklady – odhad")] + O.naklady_text()) + "</div><div>" + H([("h3", "Zdroje financovania")] + O.financovanie()) + "</div></div>", "mal"))
-    # --- 8 riziká
-    s.append(strana("8", "Riziká a otvorené otázky", H(O.rizika()) + H(O.otazky()), "mal"))
-    # --- 9 zdroje
-    s.append(strana("9", "Zdroje", H(O.zdroje())))
+    # --- 7 riziká, otázky, zdroje
+    s.append(strana("7", "Riziká, otvorené otázky a zdroje",
+                    '<div class="g64"><div>' + H(O.rizika(hlavne=True)) + H(O.otazky()) + "</div><div>" + H(O.zdroje()) + "</div></div>", "mal uz"))
     n = len(s)
     telo = "\n".join(x.replace("@@S@@", str(i + 1)).replace("@@N@@", str(n)) for i, x in enumerate(s))
     return f'<!DOCTYPE html><html lang="sk"><head><meta charset="utf-8"><title>Hmotová štúdia – Levočská 11, Stará Ľubovňa</title><style>{CSS}</style></head><body>{telo}</body></html>', n
@@ -259,7 +281,7 @@ def html_list(n_stran):
 bývalej pekárne na Levočskej 11 v Starej Ľubovni (pozemky C KN 775/1 až 775/5, list vlastníctva č. {e('pdf_dlznika.lv')}, výmera {m2(K['areal']['vymera_m2'])}).</p>
 <p>O spôsobe a mieste riešenia rozhoduje štát spolu s obcou a jej obyvateľmi. Ponuku predkladáme ako jednu z možností – pre prípad, že sa budú zvažovať aj lokality mimo
 ohrozeného územia, alebo ako riešenie pre časť domácností.</p>
-<p>K ponuke prikladáme hmotovú štúdiu s výkresmi. Jej hlavné výsledky:</p>
+<p>K ponuke prikladáme hmotovú štúdiu s realistickými 3D obrazmi troch variantov a s výkresmi. Jej hlavné výsledky:</p>
 <ul>
 <li>{C['bytov']} nájomných bytov pre {c(C['kapacita_osob'])} osôb v domoch s najviac {C['max_np']} podlažiami, materská škola, komunitné centrum, ambulancia a ihriská;</li>
 <li>dočasné modulové bývanie možno umiestniť priamo v areáli; prvých {ET[1]['bytov_hotovych']} trvalých bytov v {C['cas']['byty_od_mes']}. mesiaci, všetky v {ET[3]['do_mes']}. mesiaci od rozhodnutia (odhad);</li>
@@ -273,7 +295,7 @@ statický posudok budov, presnú hranicu pozemku, otázku sústredenia obyvateľ
 poskytnúť súčinnosť pri zameraní a odborných posudkoch a rokovať o dočasnom využití hál a spevnených plôch ešte pred prevodom.</p>
 <p>Radi sa zúčastníme rokovania v termíne, ktorý určíte.</p>
 <div class="pod">S úctou<br><br><br>[meno, funkcia, podpis – doplní vlastník]</div>
-<div class="pr"><b>Prílohy:</b> 1. Hmotová štúdia – Sociálne nájomné bývanie, Levočská 11, Stará Ľubovňa ({n_stran} strán) · 2. Výkresová príloha vo formáte A3 ({N_LISTOV} listov) · 3. Ilustračná vizualizácia hmôt ({N_VIZ} strany)<br>
+<div class="pr"><b>Prílohy:</b> 1. Hmotová štúdia – Sociálne nájomné bývanie, Levočská 11, Stará Ľubovňa ({n_stran} strán) · 2. Výkresová príloha vo formáte A3 ({N_LISTOV} listov)<br>
 <b>Na vedomie:</b> splnomocnenec vlády Slovenskej republiky pre rómske komunity · predseda Prešovského samosprávneho kraja</div>
 </div></body></html>'''
 
@@ -294,31 +316,6 @@ def html_vykresy():
     return f'<!DOCTYPE html><html lang="sk"><head><meta charset="utf-8"><title>Výkresová príloha – Levočská 11, Stará Ľubovňa</title><style>{CSS_A3}</style></head><body>{telo}</body></html>'
 
 
-def html_vizualizacia():
-    """Príloha: rendery hmôt variantu C a ilustračný obraz z generátora (každý obrázok nesie vlastný popisný pás)."""
-    H = do_html
-    uvod = H([("p", f"Obrázky ukazujú hmoty odporúčaného variantu C: {C['bytov']} bytov v šiestich bytových domoch s najviac {C['max_np']} nadzemnými podlažiami a dve haly "
-                    "s občianskou vybavenosťou [[výpočet]]. Rendery vznikli z dát štúdie; hranica areálu je orientačná, výšky okolitých budov sú odhad, stromy sú ilustračné "
-                    "a terén je zobrazený ako rovina. Nie sú návrhom architekta ani projektovou dokumentáciou.")])
-    def obr(subor, popis):
-        return f'<div class="pvy"><figure><img src="../vizualizacia/{subor}" alt="{popis}"><figcaption>{popis}</figcaption></figure></div>'
-    s = [
-        strana("P", "Príloha – vizualizácia hmôt, variant C", uvod + obr("3d-01-nadhlad-juhozapad.jpg", "Obrázok 1 – render hmôt, nadhľad od juhozápadu.").replace("236mm", "222mm")),
-        strana("P", "Príloha – vizualizácia hmôt: pohľad z úrovne ulice", obr("3d-02-pohlad-z-urovne-ulice.jpg", "Obrázok 2 – render hmôt, pohľad z úrovne ulice od juhozápadu.")),
-        strana("P", "Príloha – vizualizácia hmôt: nadhľad od juhovýchodu", obr("3d-03-nadhlad-juhovychod.jpg", "Obrázok 3 – render hmôt, nadhľad od juhovýchodu spoza toku Jakubianka.")),
-        strana("P", "Príloha – ilustračný obraz z generátora (AI)",
-               '<div class="box">' + H([("p", "**Tento obraz nie je návrh.** Vytvoril ho generátor obrazu z renderu na obrázku 1. Zo štúdie je prevzatá len poloha, pôdorys a približná výška hmôt. "
-                                               "Fasády, okná, strechy, okolitú zástavbu, lávku cez tok, vozidlá a zeleň doplnil generátor – nezodpovedajú skutočnosti ani návrhu. Slúži len na predstavu o mierke zástavby.")])
-               + "</div>" + obr("ai-01-ilustracia-nadhlad.jpg", "Obrázok 4 – ilustračný obraz vytvorený generátorom (AI).").replace("236mm", "214mm")),
-    ]
-    if not AI_OBRAZ:
-        s = s[:3]
-    n = len(s)
-    telo = "\n".join(x.replace("@@S@@", str(i + 1)).replace("@@N@@", str(n)) for i, x in enumerate(s))
-    css = CSS.replace(".pvy img { width: 236mm;", ".pvy img { width: 236mm;")
-    return f'<!DOCTYPE html><html lang="sk"><head><meta charset="utf-8"><title>Príloha – vizualizácia hmôt, Levočská 11</title><style>{css}</style></head><body>{telo}</body></html>', n
-
-
 def main():
     uloz_odvodene()
     print("Texty:")
@@ -328,9 +325,6 @@ def main():
     zapis(os.path.join(ZDROJ, "Hmotova-studia-Levocska-11.html"), html)
     zapis(os.path.join(ZDROJ, "Sprievodny-list-UKS.html"), html_list(n))
     zapis(os.path.join(ZDROJ, "Vykresova-priloha-A3.html"), html_vykresy())
-    viz, n_viz = html_vizualizacia()
-    assert n_viz == N_VIZ, "počet strán prílohy s vizualizáciou nesedí s N_VIZ"
-    zapis(os.path.join(ZDROJ, "Priloha-vizualizacia.html"), viz)
     print(f"HTML: {n} strán. PDF:")
     r = subprocess.run(["node", os.path.join(KOREN, "skripty", "pdf.cjs")], cwd=KOREN, capture_output=True, text=True)
     print(r.stdout.strip() or r.stderr.strip())

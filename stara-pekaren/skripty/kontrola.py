@@ -29,7 +29,7 @@ import sys
 KOREN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = ["vypocet/kapacita.json", "vypocet/vstupy.json", "podklady/poloha/dostupnost.json",
         "podklady/udaje-externe.json", "studia/zdroj/odvodene.json"]
-HTML = ["studia/zdroj/Hmotova-studia-Levocska-11.html", "studia/zdroj/Sprievodny-list-UKS.html", "studia/zdroj/Priloha-vizualizacia.html"]
+HTML = ["studia/zdroj/Hmotova-studia-Levocska-11.html", "studia/zdroj/Sprievodny-list-UKS.html"]
 
 CISLO = re.compile(r"(?<![\w,.])\d{1,3}(?:[   ]\d{3})+(?:,\d+)?(?![\d])|(?<![\w,.])\d+(?:,\d+)?")
 
@@ -59,14 +59,14 @@ VYNECHAT = [
 BEZ_ZDROJA_OK = [
     (r"^Hmotová štúdia využitia areálu", "titulná strana – údaje zo zadania, zdroj v kapitole 1"),
     (r"^Sústredenie všetkých", "odkaz na kapitolu 4, kde je zdroj"),
-    (r"^Podklady nie sú úplné", "odkaz na kapitolu 8"),
+    (r"^Podklady nie sú úplné", "odkaz na kapitolu 7"),
     (r"^Kúpna cena", "pole pre vlastníka"),
     (r"^výkresová príloha vo formáte", "titulná strana – zoznam príloh"),
     (r"^Úplný zoznam|^Úplné odkazy|^Ďalšie výkresy", "odkaz na súbory"),
     (r"^Priradenie:", "nesie značku odhad"),
     (r"^1 Zhrnutie · 2 Areál", "obsah – čísla kapitol"),
-    (r"^Úrad splnomocnenca vlády SR pre rómske komunity: Sociografické|^Cestovné poriadky MHD", "kapitola 9 – samotný zoznam zdrojov"),
-    (r"^Slabé miesta variantu C", "zhrnutie údajov z tabuľky variantov a kapitoly 8"),
+    (r"^Úrad splnomocnenca vlády SR pre rómske komunity: Sociografické|^Cestovné poriadky MHD", "kapitola 7 – samotný zoznam zdrojov"),
+    (r"^Slabé miesta variantu C", "zhrnutie údajov z tabuľky variantov a kapitoly 7"),
     (r"^je jediný, v ktorom|^má najnižší odhad|^najviac 6 NP", "odporúčanie – údaje z tabuľky variantov na tej istej strane"),
 ]
 
