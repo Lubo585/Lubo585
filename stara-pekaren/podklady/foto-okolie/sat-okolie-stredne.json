@@ -1,0 +1,26 @@
+{
+ "subor": "sat-okolie-stredne.png",
+ "stred_wgs84": [
+  49.295802,
+  20.690476
+ ],
+ "url": "https://www.google.com/maps/@49.295802,20.690476,2023m/data=!3m1!1e3?hl=sk&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+ "stiahnute": "2026-12-03",
+ "vyrez_px": 2200,
+ "pokusy": [
+  [
+   1,
+   2,
+   [
+    "false",
+    null
+   ]
+  ]
+ ],
+ "stitky": "vypnuté",
+ "mierka": {
+  "text": "50 m",
+  "px": 62
+ },
+ "prava": "Snímky © 2026 Airbus, CNES / Airbus, Eurosense/Geodis Slovakia, Maxar Technologies, Údaje máp © 2026 Google"
+}

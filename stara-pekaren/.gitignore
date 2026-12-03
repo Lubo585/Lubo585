@@ -6,8 +6,15 @@ podklady/Potvrdenie-MsU-funkcne-vyuzitie-2026-01-09.pdf
 podklady/fakty.md
 podklady/otvorene-otazky.md
 podklady/udaje-doverne.json
-# Satelitné zábery Google Maps (chránené autorským právom)
+# Satelitné zábery Google Maps (chránené autorským právom) a obrazy, ktoré ich obsahujú
 podklady/foto-okolie/*.png
+studia/letecky-zaber-okolie.jpg
+studia/vizualizacia/*-zaber*.jpg
+# Fotografie škôl prevzaté z webov (autorské práva tretích osôb); záznam so zdrojmi (zaznam.json) v repozitári je
+podklady/foto-skoly/*.jpg
+studia/foto-skoly/
+# PDF štúdie obsahuje letecký záber a fotografie škôl – vlastník ho dostáva mimo repozitára (zostaví ho skripty/vsetko.sh)
+studia/Hmotova-studia-Levocska-11.pdf
 # Rendery a AI obraz bez popisného pásu
 studia/vizualizacia/surove/
 # Pracovné súbory

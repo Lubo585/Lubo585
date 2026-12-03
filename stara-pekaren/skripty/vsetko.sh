@@ -31,9 +31,13 @@ python3 skripty/mapa_skoly.py
 echo "5/8 Výkresy"
 python3 skripty/vykresy.py
 
-echo "6/8 Dáta 3D scény a označenie 3D obrazov (varianty A, B, C)"
+echo "6/8 Okolie podľa leteckého záberu, dáta 3D scény, označenie 3D obrazov (varianty A, B, C), fotografie škôl"
+# okolie_z_fotky.py a foto_skoly.py pracujú s podkladmi, ktoré nie sú v repozitári (zábery Google Maps, fotografie škôl);
+# ak chýbajú, nič nemenia a štúdia sa zostaví bez strany s leteckým záberom a fotografiami
+python3 skripty/okolie_z_fotky.py
 python3 skripty/vizualizacia_3d.py
 python3 skripty/oznac_vizualizacie.py
+python3 skripty/foto_skoly.py
 
 echo "7/8 Texty, HTML a PDF"
 python3 skripty/dokumenty.py

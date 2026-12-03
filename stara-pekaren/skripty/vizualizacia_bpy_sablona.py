@@ -1,5 +1,5 @@
 # --- Šablóna scény pre Blender 5.x (bpy). Premenné KROK a D dopĺňa skripty/vizualizacia_3d.py. ---
-# KROK 1: terén, okolie (budovy so strechami, cesty, tok, ilustračné stromy), kamery a svetlá.
+# KROK 1: terén, okolie (budovy so strechami; cesty, tok a stromy – alebo podklad z leteckého záberu), kamery a svetlá.
 # KROK 2: jeden variant návrhu – domy s oknami, balkónmi a vstupmi, plochy v areáli, státia, stromy.
 # Fasády (okná, balkóny, vstupy), autá a stromy sú ILUSTRAČNÉ; zo štúdie je poloha, pôdorys, počet podlaží a výška hmôt.
 import math
@@ -141,46 +141,65 @@ if KROK == 1:
     }
     steny = [material("MAT_okolie_stena_%d" % i, c, 0.85) for i, c in enumerate(
         ((0.86, 0.82, 0.73), (0.80, 0.78, 0.74), (0.88, 0.85, 0.76), (0.74, 0.69, 0.60)))]
+    # krytiny: 0 červená škridla, 1 svetlá škridla, 2 tmavohnedá, 3 tmavosivá, 4 sivá, 5 svetlá (trieda podľa leteckého záberu)
     krytiny = [material("MAT_okolie_krytina_%d" % i, c, 0.8) for i, c in enumerate(
-        ((0.42, 0.17, 0.12), (0.20, 0.20, 0.22), (0.32, 0.21, 0.15)))]
-    r = 360.0
+        ((0.46, 0.17, 0.12), (0.62, 0.33, 0.22), (0.24, 0.16, 0.12), (0.16, 0.16, 0.18), (0.40, 0.40, 0.41), (0.70, 0.70, 0.68)))]
+    r = D.get("polomer_terenu", 360.0)
     bm = bmesh.new()
-    hranol_bm(bm, [[sx - r, sy - r], [sx + r, sy - r], [sx + r, sy + r], [sx - r, sy + r]], -1.0, 1.0)
+    hranol_bm(bm, [[sx - r, sy - r], [sx + r, sy - r], [sx + r, sy + r], [sx - r, sy + r]], -1.5, 1.5)
     objekt("ENV_teren", bm, [M["teren"]], k_env)
-    for typ, vyska in (("cesta", 0.03), ("chodnik", 0.045)):
-        bm = bmesh.new()
-        for c in D["cesty"]:
-            if c["t"] == typ:
-                hranol_bm(bm, c["b"], 0.0, vyska)
-        objekt("ENV_" + typ, bm, [M[typ]], k_env)
-    bm = bmesh.new()
+
+    def pas(bm, c, sirka, z):
+        """Pás danej šírky pozdĺž osi c = [x, y, x, y, …]; úseky sa na koncoch predĺžia, aby sa v lomoch prekryli."""
+        for i in range(0, len(c) - 3, 2):
+            x0, y0, x1, y1 = c[i], c[i + 1], c[i + 2], c[i + 3]
+            dl = math.hypot(x1 - x0, y1 - y0)
+            if dl < 0.05:
+                continue
+            tx, ty = (x1 - x0) / dl, (y1 - y0) / dl
+            nx_, ny_, p = -ty * sirka / 2, tx * sirka / 2, sirka * 0.35
+            x0, y0, x1, y1 = x0 - tx * p, y0 - ty * p, x1 + tx * p, y1 + ty * p
+            bm.faces.new([bm.verts.new(q) for q in ((x0 - nx_, y0 - ny_, z), (x1 - nx_, y1 - ny_, z), (x1 + nx_, y1 + ny_, z), (x0 + nx_, y0 + ny_, z))])
+
+    bc, bch, bv = bmesh.new(), bmesh.new(), bmesh.new()
+    for c in D["cesty"]:
+        pas(bch if c[1] else bc, c[2:], c[0], 0.045 if c[1] else 0.03)
     for v in D["voda"]:
-        hranol_bm(bm, v["b"], 0.0, 0.02)
-    objekt("ENV_tok", bm, [M["voda"]], k_env)
+        pas(bv, v[1:], v[0], 0.02)
+    objekt("ENV_cesta", bc, [M["cesta"]], k_env)
+    objekt("ENV_chodnik", bch, [M["chodnik"]], k_env)
+    objekt("ENV_tok", bv, [M["voda"]], k_env)
+    # okolité budovy v spoločných sieťach podľa (farba steny, krytina, tvar strechy); budova = [výška, krytina, šikmá, x, y, …]
+    skupiny = {}
     for i, b in enumerate(D["okolie"]):
-        body = b["b"]
+        vys, kr, sik = b[0], b[1], b[2]
+        body = [[b[j], b[j + 1]] for j in range(3, len(b) - 1, 2)]
         xs, ys = [p[0] for p in body], [p[1] for p in body]
         sir = min(max(xs) - min(xs), max(ys) - min(ys))
-        bm = bmesh.new()
-        if b.get("sikma"):
-            hranol_bm(bm, body, 0.0, b["h"], 0, (0.30, max(1.6, min(4.0, sir * 0.36)), 1))
-            mats = [steny[i % len(steny)], krytiny[i % len(krytiny)]]
+        kluc = (i % len(steny), kr, sik)
+        bm = skupiny.get(kluc)
+        if bm is None:
+            bm = skupiny[kluc] = bmesh.new()
+        if sik:
+            hranol_bm(bm, body, 0.0, vys, 0, (0.30, max(1.6, min(4.0, sir * 0.36)), 1))
         else:
-            hranol_bm(bm, body, 0.0, b["h"], 0)
+            hranol_bm(bm, body, 0.0, vys, 0)
             cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
-            hranol_bm(bm, [[cx + (x - cx) * 0.96, cy + (y - cy) * 0.96] for x, y in body], b["h"], 0.12, 1)
-            mats = [steny[i % len(steny)], M["strecha_plocha"]]
-        objekt("ENV_budova_%03d" % i, bm, mats, k_env)
+            hranol_bm(bm, [[cx + (x - cx) * 0.96, cy + (y - cy) * 0.96] for x, y in body], vys, 0.12, 1)
+    for (st, kr, sik), bm in skupiny.items():
+        objekt("ENV_budovy_%d_%d_%d" % (st, kr, sik), bm, [steny[st], krytiny[kr]], k_env)
 
     # ilustračné stromy v okolí (kmene a koruny v spoločných sieťach)
     random.seed(5)
     bk, b1, b2 = bmesh.new(), bmesh.new(), bmesh.new()
-    for i, (x, y, vyska) in enumerate(D["stromy_okolie"]):
+    so = D["stromy_okolie"]
+    for i in range(len(so) // 2):
+        x, y, vyska = so[2 * i], so[2 * i + 1], random.uniform(7.5, 13.5)
         bmesh.ops.create_cone(bk, cap_ends=True, segments=6, radius1=0.25, radius2=0.16, depth=vyska * 0.5,
                               matrix=Matrix.Translation((x, y, vyska * 0.25)))
         ciel = b1 if i % 2 else b2
-        for _ in range(3):
-            rr = vyska * random.uniform(0.22, 0.30)
+        for _ in range(2 if len(so) > 800 else 3):
+            rr = vyska * random.uniform(0.24, 0.32)
             bmesh.ops.create_icosphere(ciel, subdivisions=2, radius=rr, matrix=Matrix.Translation(
                 (x + random.uniform(-0.9, 0.9), y + random.uniform(-0.9, 0.9), vyska * random.uniform(0.58, 0.78))))
     objekt("ENV_stromy_kmene", bk, [M["kmen"]], k_env)
@@ -192,17 +211,17 @@ if KROK == 1:
     def kamera(meno, poloha, ciel, ohnisko):
         cd = bpy.data.cameras.new(meno)
         cd.lens = ohnisko
-        cd.clip_end = 3000.0
+        cd.clip_start = 5.0
+        cd.clip_end = 8000.0
         ob = bpy.data.objects.new(meno, cd)
         ob.location = poloha
         ob.rotation_euler = (Vector(ciel) - Vector(poloha)).to_track_quat("-Z", "Y").to_euler()
         k_cam.objects.link(ob)
         return ob
 
-    cam = kamera("CAM_main", (sx - 150.0, sy - 125.0, 120.0), (sx + 2.0, sy + 4.0, 4.0), 40.0)       # nadhľad od juhozápadu
-    kamera("CAM_ulica", (sx - 95.0, sy - 55.0, 16.0), (sx + 5.0, sy + 5.0, 9.0), 26.0)              # nízky pohľad od ulice
-    kamera("CAM_vychod", (sx + 150.0, sy - 90.0, 85.0), (sx - 2.0, sy + 5.0, 5.0), 40.0)            # nadhľad od juhovýchodu (od toku)
-    scene.camera = cam
+    for meno, (pol, ciel, ohn) in D["kamery"].items():
+        kamera(meno, (sx + pol[0], sy + pol[1], pol[2]), (sx + ciel[0], sy + ciel[1], ciel[2]), ohn)
+    scene.camera = bpy.data.objects["CAM_main"]
 
     def slnko(meno, smer, sila, uhol):
         ld = bpy.data.lights.new(meno, "SUN")
@@ -222,7 +241,12 @@ if KROK == 1:
 
     nx, ny = D["sever_xy"]
     jz = Vector((nx + ny, ny - nx, 0.0)).normalized()        # vodorovný smer na severovýchod (slnko svieti od juhozápadu)
-    slnko("LGT_key", (jz.x, jz.y, -0.85), 3.4, 1.5)
+    if D.get("slnko"):        # slnko ako na leteckom zábere (azimut a výška v stupňoch); lúče smerujú od slnka
+        az = math.radians(D["slnko"][0] + 180.0)
+        smer = Vector((nx * math.cos(az) + ny * math.sin(az), ny * math.cos(az) - nx * math.sin(az), 0.0)).normalized()
+        slnko("LGT_key", (smer.x, smer.y, -math.tan(math.radians(D["slnko"][1]))), 3.4, 1.5)
+    else:
+        slnko("LGT_key", (jz.x, jz.y, -0.85), 3.4, 1.5)
     fill = slnko("LGT_fill", (-jz.x * 0.6, -jz.y * 0.2, -1.0), 0.3, 30.0)
     fill.data.use_shadow = False
     w = scene.world or bpy.data.worlds.new("World")
@@ -414,8 +438,8 @@ if KROK == 2:
         bmesh.ops.create_cone(bk, cap_ends=True, segments=6, radius1=0.22, radius2=0.15, depth=vyska * 0.5,
                               matrix=Matrix.Translation((x, y, vyska * 0.25)))
         ciel = b1 if i % 2 else b2
-        for _ in range(3):
-            rr = vyska * random.uniform(0.22, 0.30)
+        for _ in range(2 if len(D["stromy_okolie"]) > 400 else 3):
+            rr = vyska * random.uniform(0.24, 0.32)
             bmesh.ops.create_icosphere(ciel, subdivisions=2, radius=rr, matrix=Matrix.Translation(
                 (x + random.uniform(-0.8, 0.8), y + random.uniform(-0.8, 0.8), vyska * random.uniform(0.58, 0.78))))
     objekt("NAVRH_stromy_kmene", bk, [KM], k_n)

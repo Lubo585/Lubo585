@@ -8,6 +8,7 @@ Výstupy:
   studia/zdroj/Vykresova-priloha-A3.html        → studia/Vykresova-priloha-A3.pdf
   studia/zdroj/odvodene.json
 """
+import json
 import os
 import subprocess
 import sys
@@ -32,9 +33,12 @@ VYKRESY_A3 = [("../vykresy/01-situacia-C.svg", "Výkres č. 1 – situácia, var
 N_LISTOV = len(VYKRESY_A3)
 # Prepínač obsahu – vlastník ho môže zmeniť pred odoslaním (pozri studia/PRED-ODOSLANIM.md).
 REALISTICKE = True     # True: realistické obrazy z generátora (AI); False: len rendery 3D modelu hmôt z dát štúdie
-POPIS_3D = ("Realistický obraz vytvoril generátor obrazu (AI) z renderu 3D modelu hmôt. Zo štúdie sú prevzaté polohy, pôdorysy, výšky a počty podlaží domov, "
-            "cesty a plochy v areáli; fasády, materiály, zeleň a okolie sú ilustračné a okolitá zástavba je zobrazená len čiastočne." if REALISTICKE else
-            "Render 3D modelu hmôt z dát štúdie. Hranica areálu je orientačná, výšky okolitých budov sú odhad, stromy a vozidlá sú ilustračné.")
+LETECKY_ZABER = True   # True: strana s leteckým záberom okolia (Google Maps) a náhľady „render v leteckom zábere“, ak sú súbory k dispozícii
+FOTO_SKOL = True       # True: fotografie škôl prevzaté z verejných webov (autorské práva tretích osôb – pozri studia/PRED-ODOSLANIM.md)
+POPIS_3D = ("Realistický obraz vytvoril generátor obrazu (AI) z renderu 3D modelu hmôt a z leteckého záberu okolia (Google Maps). Zo štúdie sú prevzaté polohy, "
+            "pôdorysy, výšky a počty podlaží domov, cesty a plochy v areáli; fasády, materiály a zeleň sú ilustračné, okolie je vykreslené podľa "
+            "leteckého záberu a v detailoch sa od skutočnosti líši." if REALISTICKE else
+            "Render 3D modelu hmôt z dát štúdie. Okolité budovy: pôdorysy z OpenStreetMap, výšky sú odhad; hranica areálu je orientačná, vozidlá sú ilustračné.")
 
 
 def zapis(cesta, text):
@@ -154,6 +158,13 @@ table.tvek td:nth-child(1) { white-space: nowrap; width: 20%; }
 .uz { font-size: 7.2pt; } .uz table { font-size: 6.9pt; } .uz li { margin-bottom: 0.6mm; }
 .pvy img { width: 236mm; height: auto; border: 0.2mm solid #bbb; display: block; }
 .pvy { display: flex; flex-direction: column; align-items: center; }
+.gz { display: grid; grid-template-columns: 143mm 1fr; gap: 6mm; }
+.gz > div { min-width: 0; }
+.gf { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.4mm 3mm; margin: 1mm 0 2mm 0; }
+.gf figure { min-width: 0; }
+.gf img { width: 100%; height: 25.5mm; object-fit: cover; display: block; border: 0.2mm solid #bbb; }
+.gf figcaption { font-size: 6.5pt; line-height: 1.25; margin-top: 0.7mm; color: #1c1c1c; }
+.gf figcaption .z { font-size: 0.95em; }
 """
 
 
@@ -177,12 +188,64 @@ def fig_3d(kod, pohlad="", popis=""):
             f'<figcaption>{popis} {POPIS_3D}</figcaption></figure>')
 
 
+def je(cesta):
+    """Je súbor (cesta od priečinka studia/) k dispozícii? Obrazy s obsahom tretích osôb nie sú v repozitári."""
+    return os.path.exists(os.path.join(STUDIA, cesta))
+
+
+def fotky_skol():
+    """Záznamy fotografií škôl zaradených do štúdie, ku ktorým je k dispozícii zmenšená kópia (skripty/foto_skoly.py)."""
+    cesta = os.path.join(KOREN, "podklady", "foto-skoly", "zaznam.json")
+    if not (FOTO_SKOL and os.path.exists(cesta)):
+        return [], []
+    with open(cesta, encoding="utf-8") as f:
+        z = json.load(f)
+    return [r for r in z if r.get("do_studie") and je(f"foto-skoly/{r['kod']}.jpg")], [r for r in z if not r.get("do_studie")]
+
+
+def strana_okolie():
+    """Strana s leteckým záberom okolia a fotografiami škôl; None, ak nie je k dispozícii ani jedno."""
+    H = do_html
+    zaber = LETECKY_ZABER and je("letecky-zaber-okolie.jpg")
+    fotky, bez = fotky_skol()
+    if not zaber and not fotky:
+        return None
+    lavy = ('<figure class="ob"><img src="../letecky-zaber-okolie.jpg" alt="Letecký záber okolia areálu">'
+            '<figcaption>Letecký záber okolia s areálom, školami a službami. Čísla značiek zodpovedajú mape škôl na predchádzajúcej strane; '
+            'zdroj záberu a práva sú uvedené v páse pod záberom.</figcaption></figure>') if zaber else ""
+    pravy = ""
+    if fotky:
+        obr = []
+        for r in fotky:
+            pozn = f"; {r['poznamka_studia']}" if r.get("poznamka_studia") else ""
+            rok = f"snímka z roku {r['rok']}" if r["rok"] != "nezistený" else "rok snímky nezistený"
+            obr.append(f'<figure><img src="../foto-skoly/{r["kod"]}.jpg" alt="{r["popis"]}">'
+                       f'<figcaption><b>{O.cislo(r["ciel"])} · {r["popis"]}</b> – {O.tr(r["ciel"])}<br>'
+                       f'<span class="z">Foto: {r["zdroj_kratko"]}; {rok}{pozn}.</span></figcaption></figure>')
+        nezar = "; ".join(f"{O.CIELE[r['ciel']]['nazov']} – {r['dovod']}" for r in bez)
+        pravy = (H([("h3", "Školy v okolí – fotografie budov"),
+                    ("p", "Fotografie sú prevzaté z verejných webových stránok škôl, mesta a médií [[web – zoznam so zdrojmi v podklady/foto-skoly/zaznam.json, stiahnuté 3. 12. 2026]]. "
+                          "Pri každej je číslo školy na mape, pešia trasa z areálu a čas chôdze [[výpočet]]. Fotografie zachytávajú stav v uvedenom roku; dnešný vzhľad budov môže byť iný.")])
+                 + '<div class="gf">' + "".join(obr) + "</div>"
+                 + H([("p", "Autorské práva k fotografiám patria ich autorom a prevádzkovateľom uvedených webov. Bez fotografie [[web – dôvody v podklady/foto-skoly/zaznam.json]]: " + nezar + ".")]))
+    if zaber and fotky:
+        telo = f'<div class="gz"><div>{lavy}</div><div>{pravy}</div></div>'
+    else:
+        telo = f'<div class="g2"><div>{lavy or pravy}</div><div></div></div>'
+    return strana("2", "Okolie areálu – letecký záber a školy" if zaber else "Školy v okolí – fotografie", telo, "mal")
+
+
 def strana_variant(kap, kod, nadpis, dole):
     """Strana variantu: veľký 3D obraz, pod ním text; vpravo ukazovatele a render 3D modelu, z ktorého obraz vznikol."""
     H = do_html
     zdroj = ("p", "Hodnoty v tabuľke: [[výpočet – vypocet/kapacita.json]]; náklady a časy sú [[odhad]] z jednotkových cien a lehôt vlastníka [[PDF s. 8, 12, 13]].")
-    maly = (f'<figure class="ob"><img src="../vizualizacia/{kod}-render-maly.jpg" alt="Render 3D modelu variantu {kod}">'
-            f'<figcaption>Podklad obrazu: render 3D modelu hmôt z dát štúdie, rovnaký pohľad.</figcaption></figure>') if REALISTICKE else ""
+    if LETECKY_ZABER and je(f"vizualizacia/{kod}-zaber-maly.jpg"):
+        maly = (f'<figure class="ob"><img src="../vizualizacia/{kod}-zaber-maly.jpg" style="width:77mm" alt="Render 3D modelu variantu {kod} v leteckom zábere">'
+                f'<figcaption>Podklad obrazu: render 3D modelu hmôt z dát štúdie vložený do leteckého záberu okolia, rovnaký pohľad.</figcaption></figure>')
+    else:
+        maly = (f'<figure class="ob"><img src="../vizualizacia/{kod}-render-maly.jpg" alt="Render 3D modelu variantu {kod}">'
+                f'<figcaption>Podklad obrazu: render 3D modelu hmôt z dát štúdie, rovnaký pohľad.</figcaption></figure>')
+    maly = maly if REALISTICKE else ""
     return strana(kap, nadpis, f'<div class="gv"><div>{fig_3d(kod, "", "Nadhľad od juhozápadu.")}{dole}</div>'
                                f'<div>{H([O.tab_variant(kod), zdroj])}{maly}</div></div>', "mal")
 
@@ -216,6 +279,9 @@ def html_studia():
                     + '</div><div><figure class="ob"><img src="../mapa-skoly.png" alt="Mapa škôl a dostupnosti"><figcaption>Školy, pešie trasy a izochróny 5 / 10 / 15 minút chôdze. '
                       'Podklad © prispievatelia OpenStreetMap. Mapa vo formáte A3 je vo výkresovej prílohe.</figcaption></figure>'
                     + H([("h3", "Dostupnosť z areálu – pešie trasy")] + O.poloha_strucne()) + "</div></div>", "mal"))
+    okolie = strana_okolie()
+    if okolie:
+        s.append(okolie)
     # --- 3 varianty
     vp = O.varianty_popis()[0][1]          # odrážky A, B, C
     sit = lambda subor, popis: f'<figure class="ob"><img src="../vykresy/{subor}" alt="{popis}"><figcaption>{popis}</figcaption></figure>'
