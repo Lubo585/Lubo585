@@ -7,7 +7,7 @@ Stav k 3. 12. 2026. Tento zoznam nie je súčasťou ponuky; je to pracovná pom�
 | Č. | Súbor | Rozsah |
 |---|---|---|
 | – | `Sprievodny-list-UKS.pdf` | 1 strana A4 |
-| 1 | `Hmotova-studia-Levocska-11.pdf` | 12 strán A4 na šírku, s 3D obrazmi variantov A, B a C, leteckým záberom okolia a fotografiami škôl |
+| 1 | `Hmotova-studia-Levocska-11.pdf` | 13 strán A4 na šírku, s 3D obrazmi variantov A, B a C, leteckými zábermi okolia a fotografiami škôl |
 | 2 | `Vykresova-priloha-A3.pdf` | 7 listov A3: situácie C, A, B, rezy C, etapy C, bilancie, mapa škôl |
 
 Počty strán sú uvedené v liste aj na titulnej strane štúdie a pri zostavení sa
@@ -24,7 +24,7 @@ V dokumentoch sú označené hranatými zátvorkami `[…]`.
 
 | Čo | Kde |
 |---|---|
-| Kúpna cena (bez DPH, alebo s uvedením DPH) | list; štúdia s. 1, 2, 11, 12 |
+| Kúpna cena (bez DPH, alebo s uvedením DPH) | list; štúdia s. 1, 2, 12, 13 |
 | Kto ponuku predkladá – obchodné meno | štúdia s. 1 |
 | Hlavička odosielateľa – obchodné meno, sídlo, IČO, kontaktná osoba, telefón, e-mail | list |
 | Miesto a dátum | list |
@@ -47,12 +47,12 @@ ak platia.
   samosprávneho kraja. Mená v liste nie sú – doplňte ich, ak ich chcete uviesť, a overte
   adresu podateľne.
 - **Znalecký posudok:** list sľubuje jeho odovzdanie. Hodnotu posudku štúdia neuvádza.
-- **Rozsah ponuky:** len predaj, alebo aj príprava projektu (štúdia s. 12 to uvádza ako
+- **Rozsah ponuky:** len predaj, alebo aj príprava projektu (štúdia s. 13 to uvádza ako
   otvorenú otázku na vlastníka).
 
 ## 3. Rozhodnutia o obsahu
 
-- **Realistické obrazy z generátora (AI).** Na titulnej strane a na stranách 5 až 8 sú
+- **Realistické obrazy z generátora (AI).** Na titulnej strane a na stranách 6 až 9 sú
   obrazy, ktoré generátor vytvoril z renderov 3D modelu a z leteckého záberu okolia
   (Google Maps). Polohy, pôdorysy, výšky a počty podlaží domov zodpovedajú štúdii; fasády,
   materiály a zeleň doplnil generátor. Okolie (cesta, tok, chodníky, lúky, okolité domy)
@@ -61,29 +61,34 @@ ak platia.
   z ktorého vznikol. Úradný adresát ho napriek tomu môže čítať ako návrh.
   Ak majú byť v štúdii len rendery 3D modelu: prepínač `REALISTICKE = False`
   v `skripty/dokumenty.py`.
-- **Letecký záber Google Maps (strana 4 a malé náhľady na stranách 5, 7 a 8).** Zásady
+- **Letecké zábery Google Maps (strana 4, jeden výrez na strane 5 a malé náhľady na stranách 6, 8 a 9).** Zásady
   Google pre mapové produkty dovoľujú použitie obsahu Google Maps v tlačených obchodných
   dokumentoch (správy, ponuky, prezentácie), ak sú dodržané podmienky služby a pri obraze
   je uvedený Google aj dodávatelia snímok [web – https://about.google/brand-resource-center/products-and-services/geo-guidelines/,
   časti „Print“ a „Required attribution“, 3. 12. 2026]. Uvedenie práv je v páse priamo pod
   každým záberom – neodstraňujte ho ani neorezávajte. Tie isté zásady nedovoľujú obsah
-  „výrazne meniť“: na strane 4 sú do záberu doplnené len značky a popisy; malé náhľady sú
-  však záber premietnutý do šikmého pohľadu s vloženým 3D modelom. Či je takáto úprava
+  „výrazne meniť“: na stranách 4 a 5 sú do záberov doplnené len značky a popisy; malé náhľady
+  sú však záber premietnutý do šikmého pohľadu s vloženým 3D modelom. Či je takáto úprava
   v súlade so zásadami, posúďte; ak nie, prepínač `LETECKY_ZABER = False`
-  v `skripty/dokumenty.py` stranu aj náhľady vypustí (štúdia použije rendery bez záberu).
+  v `skripty/dokumenty.py` stranu 4, výrez na strane 5 aj náhľady vypustí (štúdia použije rendery bez záberu).
   Zásady sa týkajú tlače; na web štúdiu so záberom nedávajte bez ďalšieho overenia.
   Dátum snímania záberu Google neuvádza – stav na mieste môže byť iný.
-- **Fotografie škôl (strana 4).** Deväť fotografií je prevzatých z webov škôl, mesta,
+- **Fotografie škôl (strana 5).** Trinásť fotografií je prevzatých z webov škôl, mesta,
   regionálnych médií (lms.sk), STVR a portálu kampo.sk. Žiadna nemá voľnú licenciu;
   autorské práva patria autorom a prevádzkovateľom webov. Zdroj je uvedený pri každej
   fotografii a úplný zoznam s adresami je v `podklady/foto-skoly/zaznam.json`, uvedenie
   zdroja však súhlas nenahrádza. **Pred odoslaním si vyžiadajte súhlas** nositeľov práv,
   alebo fotografie nahraďte vlastnými, alebo ich vypustite prepínačom `FOTO_SKOL = False`
   v `skripty/dokumenty.py`. Ďalej:
-  - fotografie zachytávajú starší stav (roky 2008 až 2026, pri dvoch rok nezistený);
+  - fotografie zachytávajú starší stav (roky 2008 až 2026, pri štyroch rok nezistený);
   - pri budove ZŠ Podsadek na Levočskej ulici zdroj neuvádza číslo domu;
-  - MŠ Komenského 8 fotografiu nemá (nenašla sa); štyri ďalšie fotografie sú stiahnuté,
-    ale pre neistú identifikáciu budovy do štúdie nezaradené (dôvody sú na strane 4).
+  - **štyri fotografie majú neistú identifikáciu** a je to pri nich napísané: ZŠ Podsadek 140
+    (budova určená nepriamo), Spojená škola sv. Anny (budova v čase predchádzajúcej školy,
+    upravená fotografia), Spojená škola Jarmočná 108 (adresa pri fotografii neuvedená),
+    Centrum voľného času (na fotografii je Kino Tatra, ktoré centrum prevádzkuje). Overte
+    ich, alebo ich zo štúdie vyraďte (`do_studie: false` v `podklady/foto-skoly/zaznam.json`);
+  - MŠ Komenského 8 fotografiu nemá (nenašla sa); namiesto nej je výrez leteckého záberu
+    Google Maps s krúžkom v adresnom bode – ktorá budova je materská škola, určené nie je.
 - **Názov zdroja „Stará pekáreň – prezentácia pre fond“.** Štúdia ho cituje ako zdroj
   údajov („PDF s. N“). Názov prezrádza, že podklad vznikol pre financujúci fond. Ak to
   adresát nemá vedieť, treba zdroj premenovať, napríklad na „podklad vlastníka“.

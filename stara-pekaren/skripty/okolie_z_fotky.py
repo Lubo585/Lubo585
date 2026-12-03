@@ -10,6 +10,8 @@ Výstupy:
   podklady/okolie-z-fotky.json            odvodené údaje pre 3D scénu: poloha záberov v súradniciach scény,
                                           trieda farby strechy každej budovy, polohy stromov (ODHAD z farby záberu)
   studia/letecky-zaber-okolie.jpg         záber okolia s vyznačeným areálom a školami (obrázok do štúdie)
+  studia/letecky-zaber-areal.jpg          záber areálu a bezprostredného okolia zblízka (obrázok do štúdie)
+  studia/foto-skoly/<kod>-zaber.jpg       výrez záberu pri škole, ku ktorej sa nenašla fotografia (podklady/foto-okolie/sat-<kod>.png)
   studia/vizualizacia/surove/<V>-zaber*.png   render 3D modelu s leteckým záberom podloženým pod terén (funkcia podloz_zaber);
                                           vyžaduje prechody <V>-render*-maska.png a <V>-render*-tien.png z renderu scény
 
@@ -183,6 +185,8 @@ def main():
 
     podloz_vsetky(uv, z_uv)
     obrazok_do_studie(uv, z_uv, areal)
+    obrazok_areal(Z, areal)
+    obrazky_skol()
 
 
 # --- letecký záber podložený pod render 3D modelu ---
@@ -342,6 +346,80 @@ def obrazok_do_studie(uv, z_uv, areal):
                   mierka=1.25)
     von.save(os.path.join(KOREN, "studia", "letecky-zaber-okolie.jpg"), quality=88)
     print(f"   studia/letecky-zaber-okolie.jpg {von.size}: výrez {round(strana_m)} m zo záberu {meno}, značiek {n_znaciek}")
+
+
+def mierka_a_sever(d, strana, dlzka_m, px_na_m, f1, f2):
+    """Grafická mierka vľavo dole a značka severu vpravo hore (sever je hore)."""
+    mx, my, dl = 40, strana - 70, dlzka_m * px_na_m
+    d.rectangle([mx - 14, my - 44, mx + dl + 70, my + 30], fill=(0, 0, 0, 175))
+    d.rectangle([mx, my, mx + dl / 2, my + 12], fill=(255, 255, 255, 255))
+    d.rectangle([mx + dl / 2, my, mx + dl, my + 12], fill=(60, 60, 60, 255), outline=(255, 255, 255, 255), width=2)
+    d.text((mx, my - 36), "0", font=f2, fill=(255, 255, 255))
+    d.text((mx + dl - 20, my - 36), f"{round(dlzka_m)} m", font=f2, fill=(255, 255, 255))
+    d.rectangle([strana - 84, 30, strana - 30, 130], fill=(0, 0, 0, 175))
+    d.polygon([(strana - 57, 40), (strana - 72, 84), (strana - 42, 84)], fill=(255, 255, 255, 255))
+    d.text((strana - 66, 90), "S", font=f1, fill=(255, 255, 255))
+
+
+def obrazok_areal(Z, areal, strana_m=440.0, strana=1500):
+    """Záber areálu a bezprostredného okolia zblízka: hranica areálu, ulica, tok, mierka, sever, pás s právami."""
+    from oznac_vizualizacie import s_pasom
+    vyrez = int(strana_m / Z.mpp)
+    c0 = Z.px((areal.centroid.x, areal.centroid.y))
+    ox, oy = int(c0[0] - vyrez / 2), int(c0[1] - vyrez / 2)
+    m = strana / vyrez
+    im = Z.im.crop((ox, oy, ox + vyrez, oy + vyrez)).resize((strana, strana), Image.LANCZOS)
+    d = ImageDraw.Draw(im, "RGBA")
+    f1, f2 = ImageFont.truetype(PISMO_B, 30), ImageFont.truetype(PISMO, 24)
+
+    def p(q):
+        x, y = Z.px(q)
+        return ((x - ox) * m, (y - oy) * m)
+
+    hr = [p(q) for q in areal.exterior.coords]
+    d.line(hr + [hr[0]], fill=(255, 225, 0, 255), width=5)
+
+    def stitok(q, text, pismo=f2, farba=(255, 255, 255)):
+        x, y = p(q)
+        w = d.textlength(text, font=pismo)
+        x = min(max(8, x - w / 2), strana - w - 14)
+        d.rectangle([x - 6, y - 5, x + w + 6, y + pismo.size + 7], fill=(0, 0, 0, 175))
+        d.text((x, y), text, font=pismo, fill=farba)
+
+    x0, y0, x1, y1 = areal.bounds
+    stitok(((x0 + x1) / 2, y1 + 22), "areál Levočská 11", f1, (255, 230, 60))
+    stitok((x0 - 48, (y0 + y1) / 2 - 30), "Levočská ulica")
+    stitok((x1 + 62, (y0 + y1) / 2 + 40), "tok Jakubianka")
+    mierka_a_sever(d, strana, 50.0, m / Z.mpp, f1, f2)
+    den, mes, rok = int(Z.info["stiahnute"][8:10]), int(Z.info["stiahnute"][5:7]), Z.info["stiahnute"][:4]
+    von = s_pasom(im.convert("RGB"), "LETECKÝ ZÁBER AREÁLU – Google Maps (satelitná vrstva)",
+                  f"Stiahnuté {den}. {mes}. {rok}, dátum snímania nezistený; sever je hore. {Z.info['prava']}. "
+                  "Žltá čiara = orientačná hranica areálu (nie je katastrálna). Popisy doplnila štúdia.", mierka=1.25)
+    von.save(os.path.join(KOREN, "studia", "letecky-zaber-areal.jpg"), quality=88)
+    print(f"   studia/letecky-zaber-areal.jpg {von.size}: výrez {round(strana_m)} m")
+
+
+def obrazky_skol(sirka_m=240.0, pomer=1.5, sirka=900):
+    """Výrez leteckého záberu pri škole, ku ktorej sa nenašla fotografia budovy (záber sat-<kod>.png má stred v adresnom bode školy)."""
+    von_dir = os.path.join(KOREN, "studia", "foto-skoly")
+    for meno in sorted(os.listdir(FOTO)):
+        if not (meno.startswith("sat-") and meno.endswith(".png")) or meno.startswith("sat-okolie") or meno[4:6].isdigit():
+            continue
+        kod = meno[4:-4]
+        info = nacitaj("podklady", "foto-okolie", meno[:-4] + ".json")
+        im = Image.open(os.path.join(FOTO, meno)).convert("RGB")
+        text, px = info["mierka"]["text"], float(info["mierka"]["px"])
+        mpp = float(text.replace("km", "").replace("m", "").replace(",", ".").strip()) * (1000 if "km" in text else 1) / px
+        w, h = int(sirka_m / mpp), int(sirka_m / pomer / mpp)
+        cx, cy = im.size[0] // 2, im.size[1] // 2
+        v = im.crop((cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2)).resize((sirka, round(sirka / pomer)), Image.LANCZOS)
+        d = ImageDraw.Draw(v, "RGBA")
+        r = 26
+        d.ellipse([sirka / 2 - r, sirka / pomer / 2 - r, sirka / 2 + r, sirka / pomer / 2 + r], outline=(255, 225, 0, 255), width=5)
+        os.makedirs(von_dir, exist_ok=True)
+        # bez pásu: v štúdii sa výrez orezáva na jednotnú výšku, práva Google sú preto v popise priamo pod obrazom
+        v.save(os.path.join(von_dir, kod + "-zaber.jpg"), quality=86)
+        print(f"   studia/foto-skoly/{kod}-zaber.jpg: výrez {round(sirka_m)} m, krúžok = adresný bod")
 
 
 if __name__ == "__main__":

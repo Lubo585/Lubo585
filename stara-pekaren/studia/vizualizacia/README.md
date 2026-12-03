@@ -2,7 +2,7 @@
 
 Ilustračné obrazy k hmotovej štúdii; nie sú návrhom architekta ani projektovou
 dokumentáciou. Obrazy sú priamo v štúdii (`studia/Hmotova-studia-Levocska-11.pdf`): variant C
-na titulnej strane a na stranách 5 a 6, variant A na strane 7, variant B na strane 8.
+na titulnej strane a na stranách 6 a 7, variant A na strane 8, variant B na strane 9.
 Prepínačom `REALISTICKE` v `skripty/dokumenty.py` sa dajú realistické obrazy z generátora
 nahradiť rendermi 3D modelu; prepínač `LETECKY_ZABER` vypúšťa letecký záber Google Maps.
 

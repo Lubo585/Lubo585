@@ -138,7 +138,11 @@
   "poznamka": "NENÁJDENÉ. Oficiálny web MŠ Vsetínska (msvsetinska.sk) obsahuje len fotografie detí a interiérov; web mesta ani lms.sk neponúkli fotografiu, pri ktorej by bolo výslovne uvedené, že zobrazuje budovu na Komenského 8. Wikimedia Commons: úspešné dopyty (škola, gymnázium, základná škola, materská škola, ZUŠ, názvy ulíc) nevrátili žiadnu fotografiu tejto budovy; ďalšie dopyty skončili HTTP 429 (limit požiadaviek), neobchádzané.",
   "ciel": "ms-komenskeho",
   "do_studie": false,
-  "dovod": "fotografia budovy sa vo verejných zdrojoch nenašla"
+  "dovod": "fotografia budovy sa vo verejných zdrojoch nenašla",
+  "popis": "MŠ Vsetínska – pracovisko Komenského 8",
+  "zaber": "ms-komenskeho-zaber.jpg",
+  "zaber_zdroj": "podklady/foto-okolie/sat-ms-komenskeho.json",
+  "poznamka_studia": "fotografia budovy sa nenašla; krúžok je adresný bod podľa OpenStreetMap, budova MŠ na zábere nie je určená"
  },
  {
   "kod": "ms-vsetinska",
@@ -197,8 +201,11 @@
   ],
   "poznamka": "Štvorpodlažná budova so vstupom a tabuľou „Stredná odborná škola technická, Levočská 40“, zaparkované autá; bez osôb. Fotografia je štylizovaná (farebný filter, stmavené rohy) a štvorcová. Na webe SOŠT je pri hesle „rok 1996 – Nová budova školy“ (podstránka O škole – História školy). NEISTOTA: fotografia zobrazuje budovu v čase, keď v nej sídlila SOŠ technická; že do budovy bývalej SOŠT na Levočskej ulici prešla Spojená škola sv. Anny, uvádza lms.sk (https://www.lms.sk/video-skola-sa-bude-stahovat-zo-sturovej-ulice-prejde-do-objektu-na-levocskej, 29. 10. 2025; podľa článku zo 17. 6. 2026 sa počas opráv vyučuje aj na Štúrovej ulici). Vlastný web školy (szssvanny.edupage.org) fotografiu exteriéru neponúkol. Dátum snímky nezistený. Wikimedia Commons: úspešné dopyty (škola, gymnázium, základná škola, materská škola, ZUŠ, názvy ulíc) nevrátili žiadnu fotografiu tejto budovy; ďalšie dopyty skončili HTTP 429 (limit požiadaviek), neobchádzané.",
   "ciel": "sp-anny",
-  "do_studie": false,
-  "dovod": "fotografia je z obdobia predchádzajúceho užívateľa budovy a je štylizovaná"
+  "do_studie": true,
+  "popis": "Spojená škola sv. Anny, Levočská 374/40",
+  "zdroj_kratko": "sostsl.edupage.org",
+  "rok": "nezistený",
+  "poznamka_studia": "budova v čase predchádzajúcej školy (SOŠ technická); upravená fotografia"
  },
  {
   "kod": "ss-jarmocna",
@@ -215,8 +222,11 @@
   ],
   "poznamka": "Letecký pohľad na areál školy (viac pavilónov, dvor, okolitá zástavba); bez osôb. Titulná fotografia profilu Spojenej školy s názvom súboru „kampus-v-lubovni“. NEISTOTA: adresa Jarmočná 108 pri fotografii výslovne uvedená nie je – usudzujem z toho, že ide o titulnú fotografiu profilu tejto školy. Menšie fotografie SOŠ Jarmočná 108 na webe mesta (https://www.staralubovna.sk/firma-detail/370/) majú šírku pod 600 px – nepoužité. Dátum snímky nezistený. Wikimedia Commons: úspešné dopyty (škola, gymnázium, základná škola, materská škola, ZUŠ, názvy ulíc) nevrátili žiadnu fotografiu tejto budovy; ďalšie dopyty skončili HTTP 429 (limit požiadaviek), neobchádzané.",
   "ciel": "ss-jarmocna",
-  "do_studie": false,
-  "dovod": "adresa pri fotografii nie je uvedená"
+  "do_studie": true,
+  "popis": "Spojená škola Jarmočná 108 – letecký pohľad",
+  "zdroj_kratko": "kampo.sk",
+  "rok": "nezistený",
+  "poznamka_studia": "adresa pri fotografii neuvedená"
  },
  {
   "kod": "zs-podsadek",
@@ -233,8 +243,11 @@
   ],
   "poznamka": "Červená modulová budova s červenou strechou za sivým plotom; bez osôb. Zdroj kategórie c) – regionálne spravodajstvo (článok z 15. 7. 2021). NEISTOTA: fotografia v článku nemá vlastný popis; identifikácia vychádza zo zhody s fotografiami modulovej školy v Podsadku v iných zdrojoch (http://www.rusyn.sk/data/images/56383.jpg; TASR https://www.teraz.sk/regiony/st-lubovna-v-mestskej-casti-podsade/153643-clanok.html – tabuľa „Základná škola“ na červenej fasáde). Stav z roku 2021. Wikimedia Commons: úspešné dopyty (škola, gymnázium, základná škola, materská škola, ZUŠ, názvy ulíc) nevrátili žiadnu fotografiu tejto budovy; ďalšie dopyty skončili HTTP 429 (limit požiadaviek), neobchádzané.",
   "ciel": "zs-podsadek",
-  "do_studie": false,
-  "dovod": "identifikácia budovy je nepriama"
+  "do_studie": true,
+  "popis": "ZŠ Podsadek 140",
+  "zdroj_kratko": "lms.sk, foto ĽMS",
+  "rok": "2021",
+  "poznamka_studia": "budova určená nepriamo, zhodou s inými zdrojmi"
  },
  {
   "kod": "in-zus",
@@ -272,7 +285,10 @@
   ],
   "poznamka": "Biela dvojpodlažná budova so sedlovou strechou a nápisom „KINO“ (Kino Tatra), dve zaparkované autá; bez osôb. Zdroj kategórie c) – regionálne spravodajstvo (článok z 20. 10. 2016 o kine Tatra); web CVČ (cvc.sk) fotografiu budovy neponúkol. NEISTOTA – ČÍTAJ: fotografia zobrazuje budovu Kina Tatra, nie je pri nej napísané „CVČ“. Usudzujem z toho, že kino prevádzkuje CVČ (článok: „vedúci kina Pavel Mrug z CVČ“), že správa k územnému plánu mesta uvádza „centrum voľného času, pod ktoré spadá aj kino Tatra na Farbiarskej ulici 35“ (rovnaká adresa ako CVČ) a že na dopravnej značke pred budovou je dodatková tabuľka s textom o vozidlách a pracovníkoch CVČ. Či sú klubovne CVČ priamo v tejto budove alebo v susednom objekte toho istého areálu, sa overiť nepodarilo – pred použitím v štúdii overiť. Stav z roku 2016. Wikimedia Commons: úspešné dopyty (škola, gymnázium, základná škola, materská škola, ZUŠ, názvy ulíc) nevrátili žiadnu fotografiu tejto budovy; ďalšie dopyty skončili HTTP 429 (limit požiadaviek), neobchádzané.",
   "ciel": "in-cvc",
-  "do_studie": false,
-  "dovod": "fotografia zobrazuje Kino Tatra; umiestnenie klubovní CVČ v budove nie je overené"
+  "do_studie": true,
+  "popis": "Centrum voľného času",
+  "zdroj_kratko": "lms.sk",
+  "rok": "2016",
+  "poznamka_studia": "na fotografii Kino Tatra, ktoré centrum prevádzkuje; umiestnenie klubovní neoverené"
  }
 ]

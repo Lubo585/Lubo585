@@ -9,6 +9,7 @@ podklady/udaje-doverne.json
 # Satelitné zábery Google Maps (chránené autorským právom) a obrazy, ktoré ich obsahujú
 podklady/foto-okolie/*.png
 studia/letecky-zaber-okolie.jpg
+studia/letecky-zaber-areal.jpg
 studia/vizualizacia/*-zaber*.jpg
 # Fotografie škôl prevzaté z webov (autorské práva tretích osôb); záznam so zdrojmi (zaznam.json) v repozitári je
 podklady/foto-skoly/*.jpg

@@ -6,7 +6,7 @@ Vstup:  podklady/foto-skoly/zaznam.json   zoznam fotografií so zdrojom, autorom
 Výstup: studia/foto-skoly/<kod>.jpg       kópie zmenšené na šírku najviac 900 px (nie sú v repozitári)
 
 Fotografie sa neupravujú inak než zmenšením. Ak fotografia chýba, skript ju preskočí – štúdia sa potom
-zostaví bez nej (pozri skripty/dokumenty.py, funkcia strana_okolie).
+zostaví bez nej (pozri skripty/dokumenty.py, funkcia strany_okolie).
 """
 import json
 import os

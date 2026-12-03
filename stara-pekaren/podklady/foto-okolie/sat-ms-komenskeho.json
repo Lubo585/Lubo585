@@ -1,0 +1,26 @@
+{
+ "subor": "sat-ms-komenskeho.png",
+ "stred_wgs84": [
+  49.297,
+  20.67883
+ ],
+ "url": "https://www.google.com/maps/@49.297,20.67883,300m/data=!3m1!1e3?hl=sk",
+ "stiahnute": "2026-12-03",
+ "vyrez_px": 1000,
+ "pokusy": [
+  [
+   1,
+   2,
+   [
+    "false",
+    null
+   ]
+  ]
+ ],
+ "stitky": "vypnuté",
+ "mierka": {
+  "text": "20 m",
+  "px": 49
+ },
+ "prava": "Snímky © 2026 Airbus, CNES / Airbus, Eurosense/Geodis Slovakia, Maxar Technologies, Údaje máp © 2026 Google"
+}
