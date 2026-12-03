@@ -281,7 +281,7 @@ def spocitaj_variant(kod, var):
     funkcie = ["bývanie"] + (["občianska vybavenosť"] if vyb_hpp > 0 else []) + (["obchod"] if var.get("obchod_m2", 0) else [])
     plni["polyfunkčnosť (najmenej 2 funkcie)"] = {"hodnota": " + ".join(funkcie), "plni": len(funkcie) >= 2}
     plni["bez ustúpeného podlažia"] = {"hodnota": "hmoty bez ustúpených podlaží", "plni": True}
-    plni["detské ihrisko v zámere"] = {"hodnota": "%d m²" % round(ihriska.area), "plni": ihriska.area > 0}
+    plni["detské ihrisko v zámere"] = {"hodnota": ("{:,d} m²".format(round(ihriska.area))).replace(",", "\u00a0"), "plni": ihriska.area > 0}
     plni["stojisko na odpad v zámere"] = {"hodnota": "%d stojiská (odhad)" % len(odp), "plni": len(odp) > 0}
     plocha_stojisko = V["parkovanie"]["plocha_na_stojisko_m2"]["hodnota"]
     return OrderedDict([

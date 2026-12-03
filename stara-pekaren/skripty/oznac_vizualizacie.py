@@ -4,6 +4,7 @@
 Vstup: studia/vizualizacia/surove/*.png (rendery zo scény a výstup generátora obrazu).
 Výstup: studia/vizualizacia/<meno>.jpg s pásom na spodnom okraji. Surové súbory sa nemenia,
 takže skript možno spúšťať opakovane.
+Navyše uloží render-titul.jpg (render č. 1 bez pásu) pre titulnú stranu štúdie, kde popis nesie text pod obrázkom.
 """
 import os
 
@@ -21,6 +22,7 @@ RENDER = ("HMOTOVÁ ŠTÚDIA – NIE JE PROJEKTOVÁ DOKUMENTÁCIA",
 AI = ("ILUSTRAČNÝ OBRAZ VYTVORENÝ GENERÁTOROM (AI) – NIE JE NÁVRH ARCHITEKTA ANI PROJEKTOVÁ DOKUMENTÁCIA",
       "Zo štúdie je prevzatá len poloha, pôdorys a výška hmôt variantu C. Fasády, okná, strechy, okolitú zástavbu, "
       "lávku cez tok, zeleň a ďalšie detaily doplnil generátor – nezodpovedajú skutočnosti ani návrhu.")
+TITUL = "3d-01-nadhlad-juhozapad.png"
 SUBORY = {
     "3d-01-nadhlad-juhozapad.png": ("Nadhľad od juhozápadu", RENDER),
     "3d-02-pohlad-z-urovne-ulice.png": ("Pohľad z úrovne ulice od juhozápadu", RENDER),
@@ -69,6 +71,9 @@ def main():
         ciel = os.path.join(VON, os.path.splitext(meno)[0] + ".jpg")
         von.save(ciel, quality=90)
         print("   studia/vizualizacia/" + os.path.basename(ciel), von.size)
+        if meno == TITUL:      # render bez pásu – popis nesie titulná strana štúdie
+            im.save(os.path.join(VON, "render-titul.jpg"), quality=90)
+            print("   studia/vizualizacia/render-titul.jpg", im.size)
 
 
 if __name__ == "__main__":

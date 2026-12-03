@@ -55,12 +55,12 @@
    {
     "regulativ": "zastavanosť pozemnými stavbami do 50 % z plochy pozemku",
     "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
-    "studia": "počíta skript z výmery 10 789 m²"
+    "studia": "počíta sa z výmery 10 789 m², nie z nakreslenej hranice"
    },
    {
     "regulativ": "parkovanie: 2 státia na 1 byt, resp. 1 garážové + 1 exteriérové státie na 1 byt; pre nebytové priestory podľa príslušnej STN",
     "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
-    "studia": "nesplnené vo všetkých variantoch – pozri kapitolu o parkovaní"
+    "studia": "nesplnené vo všetkých variantoch – pozri kapitolu 4, časť Parkovanie"
    },
    {
     "regulativ": "zeleň najmenej 20 % z plochy pozemku stavby; zelená strecha ani stena sa nezapočítava",
@@ -1612,7 +1612,7 @@
      "plni": true
     },
     "detské ihrisko v zámere": {
-     "hodnota": "1111 m²",
+     "hodnota": "1 111 m²",
      "plni": true
     },
     "stojisko na odpad v zámere": {
@@ -2223,7 +2223,7 @@
      "plni": true
     },
     "detské ihrisko v zámere": {
-     "hodnota": "1316 m²",
+     "hodnota": "1 316 m²",
      "plni": true
     },
     "stojisko na odpad v zámere": {

@@ -65,7 +65,7 @@ def zhrnutie():
             f"[[potvrdenie MsÚ s. 1; výpočet]]. **Neplní parkovanie:** {C['parkovanie']['miest_navrh']} miest oproti {C['parkovanie']['potreba_byty']} "
             f"požadovaným ({AREAL['regulativy']['parkovanie_na_byt']} státia na byt).",
             f"**Náklady – odhad:** {mil(NC['spolu_eur'])} až {mil(NC['spolu_horny_odhad_eur'])} bez DPH, bez kúpnej ceny areálu a bez dočasných modulov "
-            f"({eur(NC['na_byt_eur'])} až {eur(NC['na_byt_horny_eur'])} na byt). Vychádza z jednotkových cien dlžníka bez rozpočtu a ponúk [[PDF s. 8, 12, 18]].",
+            f"({eur(NC['na_byt_eur'])} až {eur(NC['na_byt_horny_eur'])} na byt). Vychádza z jednotkových cien vlastníka bez rozpočtu a ponúk [[PDF s. 8, 12, 18]].",
             "**Kúpna cena areálu:** [doplní vlastník].",
         ]),
         ("h3", "Čo musí adresát vedieť vopred"),
@@ -107,7 +107,7 @@ def areal():
         ("h3", "Záväzné regulatívy územného plánu a ako s nimi štúdia pracuje"),
         ("p", "Zdroj: Potvrdenie Mestského úradu Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026 (2 strany). "
               "**Nejde o územné rozhodnutie** – je to územnoplánovacia informácia, ktorá podľa vlastného znenia nenahrádza rozhodnutia, súhlasy ani záväzné stanoviská. "
-              "Územné rozhodnutie, ktoré podklad dlžníka označuje za platné [[PDF s. 4, 18]], predložené nebolo; jeho číslo, dátum a rozsah sú nezistené."),
+              "Územné rozhodnutie, ktoré podklad vlastníka označuje za platné [[PDF s. 4, 18]], predložené nebolo; jeho číslo, dátum a rozsah sú nezistené."),
         ("t", ["Regulatív (potvrdenie MsÚ s. 1 – 2)", "Riešenie v štúdii"], reg, "t2"),
     ]
 
@@ -130,8 +130,8 @@ def poloha_uvod():
     s = D["start"]
     return [
         ("p", f"Areál leží v zastavanom území okresného mesta, na východnej strane Levočskej ulice (cesta III/3146 podľa OpenStreetMap), južne od centra. "
-              f"Overená poloha adresného bodu Levočská 345/11: {c(s['lat'], 4)}° s. š., {c(s['lon'], 4)}° v. d. [[web – OpenStreetMap / Nominatim]] "
-              f"(predbežný údaj {c(e('zadanie.predbezna_poloha')[0], 4)}° s. š. sa líši o približne {od('rozdiel_polohy_m')} m – ide o iný bod toho istého areálu). Východnú hranicu tvorí obslužná komunikácia a tok Jakubianka. "
+              f"Poloha adresného bodu Levočská 345/11: {c(s['lat'], 4)}° s. š., {c(s['lon'], 4)}° v. d. [[web – OpenStreetMap / Nominatim]]. "
+              f"Východnú hranicu tvorí obslužná komunikácia a tok Jakubianka. "
               f"Mestom prechádzajú cesty I/68 a I/77 [[web – OpenStreetMap]]."),
         ("p", f"Všetky vzdialenosti sú **pešie trasy po sieti ciest a chodníkov** zakreslenej v OpenStreetMap (výpočet OSRM), nie vzdušné čiary. "
               f"Čas = dĺžka trasy pri rýchlosti {c(D['rychlost_chodze_kmh']['hodnota'], 1)} km/h [[odhad – pomalšia chôdza, deti a rodičia s kočíkom]], zaokrúhlený nahor. "
@@ -174,12 +174,12 @@ def tab_skoly():
 
 def skoly_overenie():
     return [
-        ("h3", "Overenie predbežného zoznamu škôl"),
+        ("h3", "Poznámky k vzdialenostiam a sieti škôl"),
         ("ul", [
-            f"**Vzdialenosti:** vzdušné čiary z predbežného zoznamu sa potvrdili, pešie trasy sú však výrazne dlhšie. Cirkevná spojená škola na Štúrovej je vzdušne "
+            f"**Vzdialenosti:** pešie trasy sú výrazne dlhšie než vzdušné čiary. Cirkevná spojená škola na Štúrovej je vzdušne "
             f"{c(CIELE['zs-cirkevna']['vzdusna_ciara_m'])} m, pešo {trm('zs-cirkevna')}; ZŠ Za vodou vzdušne {c(CIELE['zs-zavodou']['vzdusna_ciara_m'])} m, pešo {trm('zs-zavodou')}. "
             "Dôvodom je areál nemocnice a tok Jakubianka; skratky, ktoré v OpenStreetMap nie sú, treba overiť na mieste [[výpočet – OSRM nad OpenStreetMap]].",
-            "**Zmeny v sieti škôl:** cirkevná materská škola, základná škola a gymnázium sú zložkami jednej Spojenej školy (Štúrova 383/3); Stredná odborná škola technická "
+            "**Sieť škôl:** cirkevná materská škola, základná škola a gymnázium sú zložkami jednej Spojenej školy (Štúrova 383/3); Stredná odborná škola technická "
             "(Levočská 40) bola zrušená a v budove sídli Spojená škola sv. Anny; obchodná akadémia a stredná odborná škola sú zlúčené do Spojenej školy na Jarmočnej 108; "
             "samostatná materská škola Podsadek neexistuje; stredná zdravotnícka škola sa v registri za mesto nenašla [[web – register škôl CVTI, eduzoznam.sk]].",
             f"**Školský obvod:** Levočská 11 patrí do obvodu {e('mesto.skolsky_obvod_zs')} [[{ez('mesto.skolsky_obvod_zs')}]] a {e('mesto.skolsky_obvod_ms')} "
@@ -197,7 +197,7 @@ def tab_deti():
         ["15 – 17 rokov", VEKL[4], f"stredná škola; Spojená škola Jarmočná {tr('ss-jarmocna')}"],
         ["Spolu", K["deti_podla_veku"]["spolu"], ""],
     ]
-    return ("t", ["Vek", "Počet (odhad)", "Kam"], r, "tnum")
+    return ("t", ["Vek", "Počet (odhad)", "Kam"], r, "tvek")
 
 
 def skoly_kapacity():
@@ -289,7 +289,7 @@ def program_vybavenost(strucne=False):
     haly = {o["kod"]: o for o in C["objekty"]}
     return [
         tab,
-        ("p", ("Všetky plochy sú odhad; vychádzajú z vyhlášok MZ SR č. 75/2023 Z. z. a č. 236/2025 Z. z. a zo štandardov komunitných centier – podrobne v `studia/01-program.md`. "
+        ("p", ("Všetky plochy sú odhad; vychádzajú z vyhlášok MZ SR č. 75/2023 Z. z. a č. 236/2025 Z. z. a zo štandardov komunitných centier . "
                if strucne else "") + f"Vnútorné priestory spolu {m2(K['vybavenost_program_spolu_vnutorna_m2'])} [[odhad]]. Vo variante C sú umiestnené takto: komunitné centrum a viacúčelová hala "
               f"vo veľkej hale ({m2(haly['VH']['hpp_m2'])}), materská škola v malej hale ({m2(haly['MH']['hpp_m2'])}), ambulancia a terénna sociálna práca na prízemí domu B "
               f"({m2(haly['DB']['hpp_m2'] / haly['DB']['np'], 1)}); spolu {m2(C['vybavenost_hpp_m2'], 1)} podlažnej plochy. Vybavenosť má slúžiť aj obyvateľom okolia, nie len areálu."),
@@ -402,7 +402,7 @@ def tab_etapy():
 
 def etapy_text():
     return [
-        ("p", f"Mesiace sa počítajú od rozhodnutia o kúpe a odovzdania areálu. Trvania sú **odhad**: vychádzajú z modelu dlžníka (stavba domov {e('pdf_dlznika.stavba_domov_mes')} mesiacov, "
+        ("p", f"Mesiace sa počítajú od rozhodnutia o kúpe a odovzdania areálu. Trvania sú **odhad**: vychádzajú z harmonogramu vlastníka (stavba domov {e('pdf_dlznika.stavba_domov_mes')} mesiacov, "
               f"sanácia hál do {e('pdf_dlznika.sanacia_hal_mes')} mesiacov) [[PDF s. 13]] a z predpokladu {e('zadanie.projekt_a_povolenie_mes')} mesiacov na projekt a povolenie [[odhad]]."),
         tab_etapy(),
         ("ul", [
@@ -456,7 +456,7 @@ def tab_naklady():
 
 def naklady_text():
     return [
-        ("p", "**Celý výpočet je odhad.** Jednotkové ceny 600 a 1 200 €/m² sú údaje dlžníka bez rozpočtu a bez ponúk dodávateľov [[PDF s. 8, 12, 18]] a slúžia len ako referencia. "
+        ("p", "**Celý výpočet je odhad.** Jednotkové ceny 600 a 1 200 €/m² sú údaje vlastníka bez rozpočtu a bez ponúk dodávateľov [[PDF s. 8, 12, 18]] a slúžia len ako referencia. "
               "Sumy sú bez DPH."),
         tab_naklady(),
         ("p", f"**V odhade nie je:** kúpna cena areálu – **[doplní vlastník]**; dočasné moduly a ich prevádzka (zabezpečuje štát); vnútorné vybavenie materskej školy, ambulancie "
@@ -503,14 +503,14 @@ def rizika():
         ["Koncentrácia a zásady desegregácie", f"{c(C['hustota_osob_na_ha'])} osôb/ha na jednom areáli", "zmiešané obsadenie, čiastočné riešenie, otvorená vybavenosť, rozdelenie žiakov"],
         ["Vlastník bytov a financovanie", "štát nemôže žiadať dotáciu, úver ŠFRB ani eurofondy pre obce", "vopred určiť vlastníka a žiadateľa (mesto, kraj, nezisková organizácia)"],
         ["Kapacity škôl", "projektované kapacity nezistené; materské školy podľa mesta nestačia", "údaje od mesta; materská škola v areáli; rozdelenie žiakov"],
-        ["Územné rozhodnutie", "podklad dlžníka ho označuje za platné, predložené nebolo", "dodať rozhodnutie alebo potvrdiť, že vydané nie je"],
+        ["Územné rozhodnutie", "podklad vlastníka ho označuje za platné, predložené nebolo", "dodať rozhodnutie alebo potvrdiť, že vydané nie je"],
         ["Hranica pozemku", "orientačná (OpenStreetMap), kataster nedostupný", "export parciel z katastra alebo geodetické zameranie; výkresy sa pregenerujú"],
         ["Statika a stav budov z roku 1989", "statický posudok nie je; stav hál, striech a rozvodov neznámy", "posudok aj pre rekonštrukciu bez nadstavby; variant C nadstavbu nepotrebuje"],
         ["Ekologická záťaž a siete", "olejové hospodárstvo, trafostanica, kotolňa; septik namiesto kanalizácie", "ekologický audit; overiť napojenie na verejnú kanalizáciu a kapacity prípojok"],
         ["Tok Jakubianka", "komunikáciu na ľavom brehu treba prerokovať so správcom toku; brehová čiara nie je zameraná", f"rokovanie so Slovenským vodohospodárskym podnikom; pobrežné pozemky do {F['pobrezne_pozemky_m']['hodnota']} m od brehovej čiary"],
         ["Hluk z Levočskej ulice", "mesto žiada posúdenie hlukovej záťaže pred výstavbou", "hluková štúdia v projekte; dispozície a zasklenie podľa výsledku"],
         ["Preslnenie a odstupy", "byty v severnom trakte domov A, B a N1 majú okná len na sever; štítové odstupy nových domov 5,2 m", "svetlotechnický posudok; prípadne byty cez celú hĺbku domu"],
-        ["Náklady", "jednotkové ceny dlžníka bez rozpočtu a ponúk", "rozpočet podľa projektu; horný odhad +30 %"],
+        ["Náklady", "jednotkové ceny vlastníka bez rozpočtu a ponúk", "rozpočet podľa projektu; horný odhad +30 %"],
         ["Veľké domácnosti a limit 80 m²", "4-izbových bytov je menej než potreba pri väčších domácnostiach", "terénne zistenie štruktúry domácností; dvojice bytov; zmena skladby podlaží"],
         ["Čas", "16 mesiacov do prvých bytov predpokladá projekt a povolenie do 6 mesiacov", "skoré rozhodnutie o vlastníkovi a postupe povoľovania"],
         ["Súbeh stavby a bývania v moduloch", "požiarna bezpečnosť, odstupy, zimná prevádzka", "plán organizácie výstavby; oddelené vjazdy"],
@@ -528,14 +528,14 @@ def otazky():
               "výmaz záložného práva; rozsah ponuky (len predaj, alebo aj príprava projektu)."),
         ("p", "**Na štát, kraj a mesto:** kto bude kupujúci a vlastník bytov; či sa zvažuje riešenie mimo obce a pre akú časť domácností; skutočná štruktúra domácností a vek detí; "
               "zmiešané obsadenie; postup pri regulatíve parkovania; kapacity škôl a školské obvody; typ a počet modulov; kto bude správcom a kto zabezpečí sociálnu prácu."),
-        ("p", "Úplný zoznam: `podklady/otvorene-otazky.md`."),
+        ("p", "Úplný zoznam otvorených otázok je v pracovných podkladoch štúdie; vlastník ho poskytne na vyžiadanie."),
     ]
 
 
 # ================================================================ 9 ZDROJE
 def zdroje():
     podkl = [
-        "BauHausEurope s.r.o.: Stará pekáreň – prezentácia pre fond, 19 strán (v texte „PDF s. N“) – pracovný podklad dlžníka; nákladové údaje bez rozpočtu a ponúk.",
+        "BauHausEurope s.r.o.: Stará pekáreň – prezentácia pre fond, 19 strán (v texte „PDF s. N“) – pracovný podklad vlastníka; nákladové údaje bez rozpočtu a ponúk.",
         "Mestský úrad Stará Ľubovňa: Potvrdenie o funkčnom využití pozemku, č. MsÚ-SL-151/195/2025 z 9. 1. 2026, 2 strany (v texte „potvrdenie MsÚ“).",
         "Výpočet štúdie: `vypocet/vstupy.json` → `vypocet/kapacita.py` → `vypocet/kapacita.json`; dostupnosť: `podklady/poloha/dostupnost.json` (v texte „výpočet“).",
         "OpenStreetMap (© prispievatelia, ODbL), stav dát 3. 12. 2026; smerovanie OSRM (routing.openstreetmap.de); geokódovanie Nominatim.",
@@ -562,6 +562,6 @@ def zdroje():
         ("h3", "Podklady a výpočty"), ("ul", podkl),
         ("h3", "Predpisy a normy"), ("ul", predp),
         ("h3", "Verejné zdroje (stav k 3. 12. 2026)"), ("ul", web),
-        ("p", "Úplné odkazy (URL) a doslovné citácie: `podklady/situacia-kolackov.md`, `podklady/pravny-ramec.md`, `podklady/skoly-a-sluzby-reserse.md`, `podklady/fakty.md`. "
+        ("p", "Úplné odkazy (URL) a doslovné citácie zdrojov sú v pracovných podkladoch štúdie; vlastník ich poskytne na vyžiadanie. "
               "Typy zdrojov v texte: PDF s. N · potvrdenie MsÚ · predpis · web · výpočet · odhad."),
     ]

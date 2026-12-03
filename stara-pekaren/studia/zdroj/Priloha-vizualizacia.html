@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="sk"><head><meta charset="utf-8"><title>Príloha – vizualizácia hmôt, Levočská 11</title><style>
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Inter', 'DejaVu Sans', sans-serif; font-size: 8.6pt; line-height: 1.38; color: #1c1c1c; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.p { width: 297mm; height: 210mm; padding: 11mm 13mm 12mm 13mm; position: relative; page-break-after: always; overflow: hidden; }
+.p:last-child { page-break-after: auto; }
+.pat { position: absolute; left: 13mm; right: 13mm; bottom: 5.5mm; font-size: 6.6pt; color: #666; display: flex; justify-content: space-between; border-top: 0.3mm solid #ccc; padding-top: 1.2mm; }
+h1 { font-size: 16pt; margin: 0 0 3mm 0; font-weight: 700; letter-spacing: -0.01em; }
+h1 .k { color: #8a2b1d; margin-right: 2.5mm; }
+h2 { font-size: 11pt; margin: 3mm 0 1.6mm 0; }
+h3 { font-size: 9.2pt; margin: 2.6mm 0 1.2mm 0; color: #8a2b1d; }
+p { margin: 0 0 1.7mm 0; }
+ul { margin: 0 0 1.7mm 0; padding-left: 4.2mm; }
+li { margin-bottom: 1.0mm; }
+.z { color: #6a6a6a; font-size: 0.86em; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 0.88em; color: #444; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 2.2mm 0; font-size: 7.7pt; line-height: 1.28; }
+th { background: #232323; color: #fff; text-align: left; padding: 1.1mm 1.6mm; font-weight: 600; vertical-align: bottom; }
+td { padding: 0.9mm 1.6mm; border-bottom: 0.2mm solid #d6d6d6; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f6f5f2; }
+table.tnum td:not(:nth-child(2)), table.tnum th:not(:nth-child(2)) { text-align: right; white-space: nowrap; }
+table.tnum td:nth-child(1), table.tnum th:nth-child(1) { text-align: left; }
+table.tvar td:not(:first-child), table.tvar th:not(:first-child) { text-align: right; }
+table.tvar td:last-child, table.tvar th:last-child { background: #eaf3e6; color: #111; }
+table.tvar th:last-child { background: #2d6a2f; color: #fff; }
+table.tnakl td:nth-child(n+3), table.tnakl th:nth-child(n+3) { text-align: right; white-space: nowrap; }
+table.tnakl td:nth-child(2) { color: #555; font-size: 0.93em; }
+table.t3 td:nth-child(1) { width: 23%; font-weight: 600; } table.t3 td:nth-child(3) { width: 21%; color: #555; font-size: 0.93em; }
+table.t2 td:nth-child(1) { width: 55%; }
+table.t3v td:nth-child(1) { width: 40%; } table.t3v td:nth-child(2) { width: 8%; white-space: nowrap; text-align: right; } table.t3v td:nth-child(3) { color: #555; }
+table.t4 td:nth-child(1) { width: 19%; font-weight: 600; } table.t4 td:nth-child(4) { color: #555; font-size: 0.93em; width: 24%; }
+table.t3r td:nth-child(1) { width: 19%; font-weight: 600; } table.t3r td:nth-child(2) { width: 38%; }
+.g2 > div, .g64 > div, .g46 > div { min-width: 0; }
+table.tnum td:last-child { white-space: normal; }
+table.tnum th { white-space: normal !important; }
+.mal table.tnum td, .mal table.tnum th { padding-left: 1.0mm; padding-right: 1.0mm; }
+table.t2v td:nth-child(2) { white-space: nowrap; text-align: right; width: 22%; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+.g64 { display: grid; grid-template-columns: 58fr 42fr; gap: 7mm; }
+.g46 { display: grid; grid-template-columns: 42fr 58fr; gap: 7mm; }
+.vy { display: flex; flex-direction: column; align-items: center; }
+.vy img { width: 241mm; height: auto; border: 0.2mm solid #bbb; }
+.vy2 img { width: 132mm; height: auto; border: 0.2mm solid #bbb; }
+figure { margin: 0; } figcaption { font-size: 7pt; color: #555; margin-top: 1mm; }
+.box { border: 0.3mm solid #8a2b1d; background: #fbf3f1; padding: 2.2mm 3mm; margin: 0 0 2.2mm 0; }
+.box p:last-child, .box ul:last-child { margin-bottom: 0; }
+.tit { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+.tit h1 { font-size: 30pt; line-height: 1.1; margin: 0 0 5mm 0; }
+.tit .pod { font-size: 13pt; color: #333; max-width: 210mm; }
+.tit .ozn { background: #232323; color: #fff; font-weight: 700; padding: 2.5mm 4mm; display: inline-block; letter-spacing: 0.04em; font-size: 9.5pt; text-transform: uppercase; }
+.tit table { width: 175mm; font-size: 8.6pt; }
+.tit td:first-child { width: 42mm; color: #555; }
+.gantt { margin: 1mm 0 3mm 0; font-size: 7.6pt; }
+.gr { display: flex; align-items: center; margin-bottom: 1.1mm; }
+.gn { width: 76mm; padding-right: 2mm; }
+.gt { flex: 1; position: relative; height: 5.4mm; background: #efeeea; }
+.gb { position: absolute; top: 0; height: 100%; color: #fff; font-weight: 600; padding-left: 1.5mm; line-height: 5.4mm; white-space: nowrap; overflow: hidden; }
+.go { background: none; } .go span { position: absolute; top: 0; transform: translateX(-50%); color: #555; }
+.mal { font-size: 7.6pt; } .mal table { font-size: 7.2pt; }
+.obsah td { border: none; padding: 0.7mm 1.6mm; background: none !important; }
+table.tvek td:nth-child(2), table.tvek th:nth-child(2) { text-align: right; width: 16%; }
+table.tvek td:nth-child(1) { white-space: nowrap; width: 20%; }
+.titg { display: grid; grid-template-columns: 1fr 118mm; gap: 9mm; align-items: center; }
+.titg figure img { width: 118mm; height: auto; display: block; border: 0.2mm solid #bbb; }
+.pvy img { width: 236mm; height: auto; border: 0.2mm solid #bbb; display: block; }
+.pvy { display: flex; flex-direction: column; align-items: center; }
+</style></head><body><section class="p "><h1><span class="k">P</span>Príloha – vizualizácia hmôt, variant C</h1><p>Obrázky ukazujú hmoty odporúčaného variantu C: 134 bytov v šiestich bytových domoch s najviac 6 nadzemnými podlažiami a dve haly s občianskou vybavenosťou <span class="z">[výpočet]</span>. Rendery vznikli z dát štúdie; hranica areálu je orientačná, výšky okolitých budov sú odhad, stromy sú ilustračné a terén je zobrazený ako rovina. Nie sú návrhom architekta ani projektovou dokumentáciou.</p><div class="pvy"><figure><img src="../vizualizacia/3d-01-nadhlad-juhozapad.jpg" alt="Obrázok 1 – render hmôt, nadhľad od juhozápadu."><figcaption>Obrázok 1 – render hmôt, nadhľad od juhozápadu.</figcaption></figure></div><div class="pat"><span>Hmotová štúdia – nie je projektová dokumentácia · Sociálne nájomné bývanie, Levočská 11, Stará Ľubovňa</span><span>strana 1 / 4</span></div></section>
+<section class="p "><h1><span class="k">P</span>Príloha – vizualizácia hmôt: pohľad z úrovne ulice</h1><div class="pvy"><figure><img src="../vizualizacia/3d-02-pohlad-z-urovne-ulice.jpg" alt="Obrázok 2 – render hmôt, pohľad z úrovne ulice od juhozápadu."><figcaption>Obrázok 2 – render hmôt, pohľad z úrovne ulice od juhozápadu.</figcaption></figure></div><div class="pat"><span>Hmotová štúdia – nie je projektová dokumentácia · Sociálne nájomné bývanie, Levočská 11, Stará Ľubovňa</span><span>strana 2 / 4</span></div></section>
+<section class="p "><h1><span class="k">P</span>Príloha – vizualizácia hmôt: nadhľad od juhovýchodu</h1><div class="pvy"><figure><img src="../vizualizacia/3d-03-nadhlad-juhovychod.jpg" alt="Obrázok 3 – render hmôt, nadhľad od juhovýchodu spoza toku Jakubianka."><figcaption>Obrázok 3 – render hmôt, nadhľad od juhovýchodu spoza toku Jakubianka.</figcaption></figure></div><div class="pat"><span>Hmotová štúdia – nie je projektová dokumentácia · Sociálne nájomné bývanie, Levočská 11, Stará Ľubovňa</span><span>strana 3 / 4</span></div></section>
+<section class="p "><h1><span class="k">P</span>Príloha – ilustračný obraz z generátora (AI)</h1><div class="box"><p><b>Tento obraz nie je návrh.</b> Vytvoril ho generátor obrazu z renderu na obrázku 1. Zo štúdie je prevzatá len poloha, pôdorys a približná výška hmôt. Fasády, okná, strechy, okolitú zástavbu, lávku cez tok, vozidlá a zeleň doplnil generátor – nezodpovedajú skutočnosti ani návrhu. Slúži len na predstavu o mierke zástavby.</p></div><div class="pvy"><figure><img src="../vizualizacia/ai-01-ilustracia-nadhlad.jpg" alt="Obrázok 4 – ilustračný obraz vytvorený generátorom (AI)."><figcaption>Obrázok 4 – ilustračný obraz vytvorený generátorom (AI).</figcaption></figure></div><div class="pat"><span>Hmotová štúdia – nie je projektová dokumentácia · Sociálne nájomné bývanie, Levočská 11, Stará Ľubovňa</span><span>strana 4 / 4</span></div></section></body></html>

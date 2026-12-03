@@ -138,6 +138,7 @@ def _inline_html(t):
     t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"\[\[(.+?)\]\]", r'<span class="z">[\1]</span>', t)
+    t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
     return t
 
 

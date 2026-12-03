@@ -534,7 +534,7 @@ def axonometria():
     ram.text(12, 275.5, "Biele hmoty = novostavby; tónované = existujúce budovy (rekonštrukcia, prestavba hál na vybavenosť). "
              "Výšky: 3,1 m na podlažie a 6,0 m haly (odhad).", fontsize=7, color="#444", va="center")
     uloz(fig, "04-axonometria-C")
-    fig, ram = list_a3("Axonometria – varianty A a B (zjednodušene)", "4.1", "bez mierky (axonometria)")
+    fig, ram = list_a3("Axonometria – varianty A a B (zjednodušene)", "4.a", "bez mierky (axonometria)")
     for i, kod in enumerate("AB"):
         ax = os_mm(fig, 10 + i * 202, 58, 198, 196, (-124, 108), (-56, 173.6))
         axonometria_os(ax, kod, fs=5.6)
@@ -811,7 +811,7 @@ def bilancie():
                 ram.text(xc, y, fn(va[kod]), fontsize=6.8, va="center", ha="center", fontweight="bold" if tucne else "normal")
         y -= krok
     ram.add_patch(Rectangle((337, y + krok - 2.7), 73, 268 + 4.2 - (y + krok - 2.7), fc="none", ec="#1a6b2a", lw=1.2))
-    for r in zalom("Zdroje jednotkových cien: 600 a 1 200 €/m² sú údaje dlžníka bez rozpočtu a ponúk (PDF s. 8, 12, 18) – len referencia; "
+    for r in zalom("Zdroje jednotkových cien: 600 a 1 200 €/m² sú údaje vlastníka bez rozpočtu a ponúk (PDF s. 8, 12, 18) – len referencia; "
                    "statika 685 025 €, haly do 1 000 000 €, búranie do 25 000 €, areál a siete 472 580 € (PDF s. 12); novostavba 1 200 €/m² a búranie hál "
                    "150 €/m² sú odhad štúdie; vedľajšie náklady a rezerva 25,1 % stavebných nákladov podľa pomeru v PDF s. 12.", 205):
         y -= 0.2

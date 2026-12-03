@@ -4,7 +4,7 @@
 
 ## 1. Poloha areálu
 
-Areál leží v zastavanom území okresného mesta, na východnej strane Levočskej ulice (cesta III/3146 podľa OpenStreetMap), južne od centra. Overená poloha adresného bodu Levočská 345/11: 49,2958° s. š., 20,6903° v. d. *[web – OpenStreetMap / Nominatim]* (predbežný údaj 49,2953° s. š. sa líši o približne 50 m – ide o iný bod toho istého areálu). Východnú hranicu tvorí obslužná komunikácia a tok Jakubianka. Mestom prechádzajú cesty I/68 a I/77 *[web – OpenStreetMap]*.
+Areál leží v zastavanom území okresného mesta, na východnej strane Levočskej ulice (cesta III/3146 podľa OpenStreetMap), južne od centra. Poloha adresného bodu Levočská 345/11: 49,2958° s. š., 20,6903° v. d. *[web – OpenStreetMap / Nominatim]*. Východnú hranicu tvorí obslužná komunikácia a tok Jakubianka. Mestom prechádzajú cesty I/68 a I/77 *[web – OpenStreetMap]*.
 
 Všetky vzdialenosti sú **pešie trasy po sieti ciest a chodníkov** zakreslenej v OpenStreetMap (výpočet OSRM), nie vzdušné čiary. Čas = dĺžka trasy pri rýchlosti 4,5 km/h *[odhad – pomalšia chôdza, deti a rodičia s kočíkom]*, zaokrúhlený nahor. Izochróny: do 5 minút 10,5 ha, do 10 minút 49,5 ha, do 15 minút 125,4 ha *[výpočet]*.
 
@@ -54,10 +54,10 @@ Všetky vzdialenosti sú **pešie trasy po sieti ciest a chodníkov** zakreslene
 
 Zdroje počtov: register škôl CVTI k 15. 9. 2025, weby škôl a mesto Stará Ľubovňa k 1. 9. 2026 – podrobne v `podklady/udaje-externe.json` a `podklady/skoly-a-sluzby-reserse.md`. Údaje elokovaných pracovísk sú súčasťou počtu materskej školy, ku ktorej patria.
 
-### Overenie predbežného zoznamu škôl
+### Poznámky k vzdialenostiam a sieti škôl
 
-- **Vzdialenosti:** vzdušné čiary z predbežného zoznamu sa potvrdili, pešie trasy sú však výrazne dlhšie. Cirkevná spojená škola na Štúrovej je vzdušne 221 m, pešo 1 040 m; ZŠ Za vodou vzdušne 256 m, pešo 790 m. Dôvodom je areál nemocnice a tok Jakubianka; skratky, ktoré v OpenStreetMap nie sú, treba overiť na mieste *[výpočet – OSRM nad OpenStreetMap]*.
-- **Zmeny v sieti škôl:** cirkevná materská škola, základná škola a gymnázium sú zložkami jednej Spojenej školy (Štúrova 383/3); Stredná odborná škola technická (Levočská 40) bola zrušená a v budove sídli Spojená škola sv. Anny; obchodná akadémia a stredná odborná škola sú zlúčené do Spojenej školy na Jarmočnej 108; samostatná materská škola Podsadek neexistuje; stredná zdravotnícka škola sa v registri za mesto nenašla *[web – register škôl CVTI, eduzoznam.sk]*.
+- **Vzdialenosti:** pešie trasy sú výrazne dlhšie než vzdušné čiary. Cirkevná spojená škola na Štúrovej je vzdušne 221 m, pešo 1 040 m; ZŠ Za vodou vzdušne 256 m, pešo 790 m. Dôvodom je areál nemocnice a tok Jakubianka; skratky, ktoré v OpenStreetMap nie sú, treba overiť na mieste *[výpočet – OSRM nad OpenStreetMap]*.
+- **Sieť škôl:** cirkevná materská škola, základná škola a gymnázium sú zložkami jednej Spojenej školy (Štúrova 383/3); Stredná odborná škola technická (Levočská 40) bola zrušená a v budove sídli Spojená škola sv. Anny; obchodná akadémia a stredná odborná škola sú zlúčené do Spojenej školy na Jarmočnej 108; samostatná materská škola Podsadek neexistuje; stredná zdravotnícka škola sa v registri za mesto nenašla *[web – register škôl CVTI, eduzoznam.sk]*.
 - **Školský obvod:** Levočská 11 patrí do obvodu ZŠ Levočská 6 *[predpis – VZN mesta Stará Ľubovňa č. 9/2026, účinné od 1. 9. 2026]* a MŠ Tatranská 21 *[predpis – VZN mesta Stará Ľubovňa č. 10/2026]*. Kolačkov nie je v žiadnom školskom obvode mesta.
 
 ## 4. Deti podľa veku a kapacity

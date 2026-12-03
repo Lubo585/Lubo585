@@ -6,6 +6,8 @@ const KOREN = path.resolve(__dirname, '..');
 const ULOHY = [
   { html: 'studia/zdroj/Hmotova-studia-Levocska-11.html', pdf: 'studia/Hmotova-studia-Levocska-11.pdf', landscape: true, sel: '.p' },
   { html: 'studia/zdroj/Sprievodny-list-UKS.html', pdf: 'studia/Sprievodny-list-UKS.pdf', landscape: false, sel: '.l' },
+  { html: 'studia/zdroj/Vykresova-priloha-A3.html', pdf: 'studia/Vykresova-priloha-A3.pdf', landscape: true, sel: '.a3', okraj: 0 },
+  { html: 'studia/zdroj/Priloha-vizualizacia.html', pdf: 'studia/Priloha-vizualizacia.pdf', landscape: true, sel: '.p' },
 ];
 
 (async () => {
@@ -41,7 +43,8 @@ const ULOHY = [
       });
       return out;
     }, u.sel);
-    const zle = pretecenie.filter((x) => x.rezerva_mm < 1 || x.vpravo_mm < 8 || x.sirsie > 0);
+    const okraj = u.okraj === undefined ? 8 : u.okraj;   // najmenší voľný okraj vpravo (mm); výkresy A3 idú na celú stranu
+    const zle = pretecenie.filter((x) => x.rezerva_mm < (okraj === 0 ? 0 : 1) || x.vpravo_mm < okraj || x.sirsie > 0);
     await page.pdf({ path: path.join(KOREN, u.pdf), format: 'A4', landscape: u.landscape, printBackground: true, preferCSSPageSize: true });
     console.log(`   ${u.pdf}: ${pretecenie.length} strán; rezerva (mm): ${pretecenie.map((x) => x.rezerva_mm).join(' ')}`);
     if (zle.length) { chyba = true; console.log('   PRETEČENIE na stranách: ' + zle.map((x) => x.strana).join(', ')); }

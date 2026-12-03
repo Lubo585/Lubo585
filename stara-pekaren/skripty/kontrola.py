@@ -29,7 +29,7 @@ import sys
 KOREN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = ["vypocet/kapacita.json", "vypocet/vstupy.json", "podklady/poloha/dostupnost.json",
         "podklady/udaje-externe.json", "studia/zdroj/odvodene.json"]
-HTML = ["studia/zdroj/Hmotova-studia-Levocska-11.html", "studia/zdroj/Sprievodny-list-UKS.html"]
+HTML = ["studia/zdroj/Hmotova-studia-Levocska-11.html", "studia/zdroj/Sprievodny-list-UKS.html", "studia/zdroj/Priloha-vizualizacia.html"]
 
 CISLO = re.compile(r"(?<![\w,.])\d{1,3}(?:[   ]\d{3})+(?:,\d+)?(?![\d])|(?<![\w,.])\d+(?:,\d+)?")
 
@@ -40,7 +40,8 @@ VYNECHAT = [
     r"\b\d+/\d{4}(?:\s*Z\.\s*z\.)?",                                    # čísla predpisov, VZN
     r"STN\s*\d\d\s*\d{4}",                                              # normy
     r"PDF\s*s\.\s*\d+(?:\s*,\s*\d+)*", r"\bs\.\s*\d+(?:\s*(?:,|–|-|a)\s*\d+)*",  # strany podkladov
-    r"strana\s*\d+\s*/\s*\d+", r"\(\d+\s*str[áa]n\w*\)", r"\b\d+\s*str[áa]n\w*\b",
+    r"strana\s*\d+\s*/\s*\d+", r"\(\d+\s*str[áa]n\w*\)", r"\b\d+\s*str[áa]n\w*\b", r"\b\d+\s*listov\b", r"Obrázok\w*\s*\d+", r"obrázku\s*\d+",
+    r"\b[123]\.\s(?=Hmotová|Výkresová|Ilustračná)",                      # číslovanie príloh v liste
     r"[Vv]ýkres\w*\s*č\.\s*\d+(?:\.[\da-z]+)?", r"\(č\.\s*[\d.,\sa-z]+\)",  # čísla výkresov
     r"kapitol\w*\s*\d+", r"\bbod\w*\s*\d+",
     r"verzia\s*\d+\.\d+", r"Q100", r"III/\d+", r"\bI/\d+",
@@ -60,6 +61,7 @@ BEZ_ZDROJA_OK = [
     (r"^Sústredenie všetkých", "odkaz na kapitolu 4, kde je zdroj"),
     (r"^Podklady nie sú úplné", "odkaz na kapitolu 8"),
     (r"^Kúpna cena", "pole pre vlastníka"),
+    (r"^výkresová príloha vo formáte", "titulná strana – zoznam príloh"),
     (r"^Úplný zoznam|^Úplné odkazy|^Ďalšie výkresy", "odkaz na súbory"),
     (r"^Priradenie:", "nesie značku odhad"),
     (r"^1 Zhrnutie · 2 Areál", "obsah – čísla kapitol"),

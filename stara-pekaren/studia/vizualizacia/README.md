@@ -1,7 +1,9 @@
 # 3D vizualizácia hmôt – variant C
 
-Ilustračná príloha k hmotovej štúdii. **Nie je súčasťou PDF štúdie** a nie je to návrh
-architekta ani projektová dokumentácia.
+Ilustračná príloha k hmotovej štúdii; nie je to návrh architekta ani projektová
+dokumentácia. Obrázky sú zostavené do `studia/Priloha-vizualizacia.pdf` (príloha č. 3
+ponuky) a render č. 1 je na titulnej strane štúdie. Obraz z generátora (AI) sa dá z prílohy
+vynechať prepínačom `AI_OBRAZ` v `skripty/dokumenty.py`.
 
 ## Čo je čo
 
@@ -10,6 +12,7 @@ architekta ani projektová dokumentácia.
 | `3d-01-nadhlad-juhozapad.jpg` | render hmôt, nadhľad od juhozápadu | 3D scéna z dát štúdie |
 | `3d-02-pohlad-z-urovne-ulice.jpg` | render hmôt, pohľad z úrovne ulice od juhozápadu | 3D scéna z dát štúdie |
 | `3d-03-nadhlad-juhovychod.jpg` | render hmôt, nadhľad od juhovýchodu spoza toku | 3D scéna z dát štúdie |
+| `render-titul.jpg` | render č. 1 bez popisného pásu, len pre titulnú stranu štúdie (popis je pod obrázkom) | `skripty/oznac_vizualizacie.py` |
 | `ai-01-ilustracia-nadhlad.jpg` | **ilustračný obraz vytvorený generátorom (AI)** z renderu č. 1 | Higgsfield, 3D Jutsu |
 | `scena.glb` | 3D model scény (dá sa otvoriť v bežnom prehliadači 3D modelov) | export zo scény |
 | `scena.json` | dáta scény v lokálnych súradniciach (metre) | `skripty/vizualizacia_3d.py` |

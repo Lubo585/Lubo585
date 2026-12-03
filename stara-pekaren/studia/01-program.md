@@ -78,7 +78,7 @@ Vnútorné priestory spolu 960 m² *[odhad]*. Vo variante C sú umiestnené tak
 | Prvé trvalé byty (mesiac od rozhodnutia) | 24. | 25. | 16. |
 | Dočasné bývanie počas výstavby | mimo areálu | mimo areálu | v areáli (moduly) |
 
-Náklady sú **odhad**: jednotkové ceny 600 a 1 200 €/m² sú údaje dlžníka bez rozpočtu a ponúk *[PDF s. 8, 12, 18]*; bez kúpnej ceny areálu a bez dočasných modulov. Výkresy: `studia/vykresy/`.
+Náklady sú **odhad**: jednotkové ceny 600 a 1 200 €/m² sú údaje vlastníka bez rozpočtu a ponúk *[PDF s. 8, 12, 18]*; bez kúpnej ceny areálu a bez dočasných modulov. Výkresy: `studia/vykresy/`.
 
 ## 5. Regulatívy mesta a výnimky
 
@@ -90,7 +90,7 @@ Náklady sú **odhad**: jednotkové ceny 600 a 1 200 €/m² sú údaje dlžník
 | parkovanie (2 miesta na byt) | 115 z 323 miest – **neplní** | 42 z 276 miest – **neplní** | 37 z 268 miest – **neplní** |
 | polyfunkčnosť (najmenej 2 funkcie) | bývanie + občianska vybavenosť + obchod – plní | bývanie + občianska vybavenosť – plní | bývanie + občianska vybavenosť – plní |
 | bez ustúpeného podlažia | hmoty bez ustúpených podlaží – plní | hmoty bez ustúpených podlaží – plní | hmoty bez ustúpených podlaží – plní |
-| detské ihrisko v zámere | 589 m² – plní | 1111 m² – plní | 1316 m² – plní |
+| detské ihrisko v zámere | 589 m² – plní | 1 111 m² – plní | 1 316 m² – plní |
 | stojisko na odpad v zámere | 3 stojiská (odhad) – plní | 4 stojiská (odhad) – plní | 4 stojiská (odhad) – plní |
 
 ### Parkovanie – čo treba dohodnúť s mestom
@@ -120,7 +120,7 @@ Posúdenie podľa Stratégie rovnosti, inklúzie a participácie Rómov do roku 
 
 ## 8. Etapy odporúčaného variantu
 
-Mesiace sa počítajú od rozhodnutia o kúpe a odovzdania areálu. Trvania sú **odhad**: vychádzajú z modelu dlžníka (stavba domov 18 mesiacov, sanácia hál do 10 mesiacov) *[PDF s. 13]* a z predpokladu 6 mesiacov na projekt a povolenie *[odhad]*.
+Mesiace sa počítajú od rozhodnutia o kúpe a odovzdania areálu. Trvania sú **odhad**: vychádzajú z harmonogramu vlastníka (stavba domov 18 mesiacov, sanácia hál do 10 mesiacov) *[PDF s. 13]* a z predpokladu 6 mesiacov na projekt a povolenie *[odhad]*.
 
 | Etapa | Mesiace | Bytov v etape | Bytov spolu | Osôb v trvalých bytoch | Osôb v moduloch | Modulov treba |
 |---|---|---|---|---|---|---|
@@ -137,7 +137,7 @@ Mesiace sa počítajú od rozhodnutia o kúpe a odovzdania areálu. Trvania sú 
 
 ## 9. Náklady – odhad
 
-**Celý výpočet je odhad.** Jednotkové ceny 600 a 1 200 €/m² sú údaje dlžníka bez rozpočtu a bez ponúk dodávateľov *[PDF s. 8, 12, 18]* a slúžia len ako referencia. Sumy sú bez DPH.
+**Celý výpočet je odhad.** Jednotkové ceny 600 a 1 200 €/m² sú údaje vlastníka bez rozpočtu a bez ponúk dodávateľov *[PDF s. 8, 12, 18]* a slúžia len ako referencia. Sumy sú bez DPH.
 
 | Položka (bez DPH) | Jednotková cena a zdroj | Variant A | Variant B | Variant C |
 |---|---|---|---|---|
