@@ -1,0 +1,2514 @@
+{
+ "_poznamka": "Generované skriptom vypocet/kapacita.py zo vstupov vypocet/vstupy.json. Hmotová štúdia – nie je projektová dokumentácia. Sumy bez DPH. Plochy pozemku sú z orientačnej geometrie (pozri podklady/geometria.json).",
+ "areal": {
+  "vymera_m2": 10789,
+  "max_zastavana_m2": 5394.5,
+  "min_zelen_m2": 2157.8,
+  "regulativy": {
+   "max_podlazi": 8,
+   "max_zastavanost_pct": 50,
+   "min_zelen_pct": 20,
+   "parkovanie_na_byt": 2
+  },
+  "regulativy_zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1 (zhodne PDF s. 4)",
+  "uzemny_plan": {
+   "dokument": {
+    "hodnota": "Územnoplánovacia dokumentácia mesta Stará Ľubovňa v znení Zmien a doplnkov č. 1, 2, 3 a 4",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1"
+   },
+   "urbanisticky_obvod": {
+    "hodnota": "V06",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1"
+   },
+   "funkcne_vyuzitie": {
+    "hodnota": "polyfunkčná plocha pre obytnú zástavbu bytových domov a občianskej vybavenosti v rozsahu návrh",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1"
+   },
+   "povaha_dokumentu": {
+    "hodnota": "územnoplánovacia informácia vydaná na žiadosť; nenahrádza rozhodnutia, vyjadrenia, súhlasy ani záväzné stanoviská (nie je to územné rozhodnutie)",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 2"
+   },
+   "ziadatel": {
+    "hodnota": "Harajčik architekti s. r. o., Trnava (žiadosť zo 7. 1. 2026)",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1"
+   },
+   "lokalita_upn": {
+    "hodnota": "regulatív 2.13.7.4, lokalita 4/2024-08 – ul. Levočská (bývalá pekáreň)",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 2"
+   },
+   "vodny_tok": {
+    "hodnota": "areál leží na ľavom brehu vodohospodársky významného vodného toku Jakubianka (ID toku 3-01-03-625), v potvrdení údaj „v 1,300“; koryto upravené s kapacitou na Q100",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 2"
+   }
+  },
+  "regulativy_dalsie": [
+   {
+    "regulativ": "polyfunkčná plocha – najmenej dve funkcie, ktoré sa vzájomne dopĺňajú",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "bývanie + občianska vybavenosť (materská škola, komunitné centrum, ambulancia, terénna sociálna práca); vo variante A aj obchod"
+   },
+   {
+    "regulativ": "najviac 8 NP vrátane podkrovia; ustúpené podlažie je neprípustné",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "hmoty sú bez ustúpených podlaží a bez podkrovia; odporúčaný variant má najviac 6 NP"
+   },
+   {
+    "regulativ": "zastavanosť pozemnými stavbami do 50 % z plochy pozemku",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "počíta skript z výmery 10 789 m²"
+   },
+   {
+    "regulativ": "parkovanie: 2 státia na 1 byt, resp. 1 garážové + 1 exteriérové státie na 1 byt; pre nebytové priestory podľa príslušnej STN",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "nesplnené vo všetkých variantoch – pozri kapitolu o parkovaní"
+   },
+   {
+    "regulativ": "zeleň najmenej 20 % z plochy pozemku stavby; zelená strecha ani stena sa nezapočítava",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "započítaná len zeleň na teréne"
+   },
+   {
+    "regulativ": "mobiliár ako príslušenstvo bytového domu",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "rieši projekt; plochy sú v pobytových plochách"
+   },
+   {
+    "regulativ": "detské ihrisko ako súčasť zámeru",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "ihriská sú súčasťou všetkých variantov"
+   },
+   {
+    "regulativ": "prestrešené a uzamykateľné stojisko na odpad ako súčasť zámeru",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "stojiská sú zakreslené v situácii (poloha a veľkosť sú odhad)"
+   },
+   {
+    "regulativ": "pred výstavbou posúdenie hlukovej záťaže chráneného obytného prostredia z cestnej dopravy",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "hluková štúdia je úlohou projektu; domy A, B a N1 sú najbližšie k Levočskej ulici"
+   },
+   {
+    "regulativ": "nepoužívať ako prevládajúce neobvyklé farebné odtiene (modrá, zelená, fialová, červená, čierna); jednotné farebné riešenie celku",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "rieši projekt; farby vo výkresoch štúdie sú len grafické značky"
+   },
+   {
+    "regulativ": "pri podnikateľských aktivitách na plochách občianskej vybavenosti a polyfunkčných plochách zabezpečiť statickú dopravu podľa STN 73 6110 vždy na vlastnom pozemku",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1 – 2",
+    "studia": "stojiská pre vybavenosť určí projekt; v bilancii nie sú započítané (okrem odhadu pre obchod vo variante A)"
+   },
+   {
+    "regulativ": "technické napojenie na existujúce uličné rozvody",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 2",
+    "studia": "kapacity prípojok overí projekt; areál má podľa PDF s. 18 septik"
+   },
+   {
+    "regulativ": "pred vypracovaním projektovej dokumentácie prerokovať technický návrh komunikácie na ľavom brehu Jakubianky so Slovenským vodohospodárskym podnikom, š. p.",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 2",
+    "studia": "týka sa obslužnej komunikácie a východného okraja areálu (domy N3 – N5); odstup od brehovej čiary nie je zameraný"
+   }
+  ],
+  "geometria": "orientačná (± niekoľko metrov)",
+  "vymera_geometrie_m2": 10787.4,
+  "existujuca_zastavana_pdf_m2": 2604.4,
+  "existujuca_zastavana_osm_m2": 3182.6
+ },
+ "ciel": {
+  "osoby": 550,
+  "deti": 300,
+  "dospeli": 250,
+  "podiel_deti_pct": 54.5,
+  "unimobunky": 120,
+  "osob_na_unimobunku": 4.58,
+  "smark_2025_obyvatelia_osady": 555,
+  "smark_2025_obydlia": 80,
+  "smark_2025_osob_na_obydlie": 6.9
+ },
+ "domacnosti_scenare": [
+  {
+   "priemer_osob": 4.0,
+   "pocet_domacnosti": 138,
+   "podiely_pct": {
+    "1-3": 42.3,
+    "4-5": 39.2,
+    "6-8": 17.3,
+    "9+": 1.2
+   },
+   "domacnosti_podla_velkosti": {
+    "1-3": 58,
+    "4-5": 54,
+    "6-8": 24,
+    "9+": 2
+   },
+   "potreba_bytov": {
+    "2i": 60,
+    "3i": 54,
+    "4i": 26
+   },
+   "potreba_bytov_spolu": 140,
+   "poznamka": "odhad – model posunutého Poissonovho rozdelenia; domácnosti 9+ = prepojená dvojica 4i + 2i"
+  },
+  {
+   "priemer_osob": 4.6,
+   "pocet_domacnosti": 120,
+   "podiely_pct": {
+    "1-3": 30.3,
+    "4-5": 40.4,
+    "6-8": 26.3,
+    "9+": 3.1
+   },
+   "domacnosti_podla_velkosti": {
+    "1-3": 36,
+    "4-5": 48,
+    "6-8": 32,
+    "9+": 4
+   },
+   "potreba_bytov": {
+    "2i": 40,
+    "3i": 48,
+    "4i": 36
+   },
+   "potreba_bytov_spolu": 124,
+   "poznamka": "odhad – model posunutého Poissonovho rozdelenia; domácnosti 9+ = prepojená dvojica 4i + 2i"
+  },
+  {
+   "priemer_osob": 5.5,
+   "pocet_domacnosti": 100,
+   "podiely_pct": {
+    "1-3": 17.4,
+    "4-5": 35.9,
+    "6-8": 38.1,
+    "9+": 8.7
+   },
+   "domacnosti_podla_velkosti": {
+    "1-3": 17,
+    "4-5": 36,
+    "6-8": 38,
+    "9+": 9
+   },
+   "potreba_bytov": {
+    "2i": 26,
+    "3i": 36,
+    "4i": 47
+   },
+   "potreba_bytov_spolu": 109,
+   "poznamka": "odhad – model posunutého Poissonovho rozdelenia; domácnosti 9+ = prepojená dvojica 4i + 2i"
+  }
+ ],
+ "deti_podla_veku": {
+  "spolu": 300,
+  "skupiny": {
+   "0-2 (jasle / doma)": 48,
+   "3-5 (MŠ)": 48,
+   "6-9 (ZŠ 1. stupeň)": 69,
+   "10-14 (ZŠ 2. stupeň)": 87,
+   "15-17 (SŠ)": 48
+  },
+  "zdroj": "odhad – lineárny prepočet vekových pásiem marginalizovaných rómskych komunít (0–6 r. cca 14 %, 7–15 r. cca 19 %, 16–24 r. cca 17 % populácie; EU SILC MRK 2020, graf 4) na deti 0–17 r.; skutočné údaje o osade nie sú zverejnené"
+ },
+ "limity_zakon": {
+  "max_plocha_bytu_m2": 80,
+  "max_priemerna_plocha_m2": 60,
+  "univerzalne_byty_pct": 15,
+  "vytah_od_np": 5,
+  "min_stojisk_na_byt_vyhlaska": 1,
+  "opravneny_naklad_vystavba_eur_m2_s_dph": 1670,
+  "opravneny_naklad_uprava_eur_m2_s_dph": 1520,
+  "balkon_m2": 4.0
+ },
+ "limity_zakon_zdroje": {
+  "max_plocha_bytu_m2": "predpis – § 22 ods. 1 zákona č. 443/2010 Z. z. v znení účinnom od 1. 1. 2026 (podlahová plocha vrátane balkónov a lodžií, § 2 ods. 1 písm. f))",
+  "max_priemerna_plocha_m2": "predpis – § 8 ods. 1 a § 11 ods. 1 písm. b) zákona č. 443/2010 Z. z.",
+  "univerzalne_byty_pct": "predpis – § 11 ods. 1 písm. d) zákona č. 443/2010 Z. z. (budova s výťahom; použije sa na žiadosti od 15. 1. 2027, podľa znenia od 1. 1. 2027 od 15. 1. 2028)",
+  "vytah_od_np": "predpis – § 33 ods. 2 vyhlášky č. 532/2002 Z. z. (bytový dom s viac ako štyrmi nadzemnými podlažiami)",
+  "min_stojisk_na_byt_vyhlaska": "predpis – § 44 ods. 1 vyhlášky č. 532/2002 Z. z. (najmenej 1 garážové stojisko na byt, inak zodpovedajúca odstavná plocha)",
+  "opravneny_naklad_vystavba_eur_m2_s_dph": "predpis – príloha č. 2 vyhlášky MDV SR č. 181/2019 Z. z. v znení č. 265/2025 Z. z. (mesto nad 10 000 obyvateľov; výstavba, nadstavba, kúpa)",
+  "opravneny_naklad_uprava_eur_m2_s_dph": "predpis – tamže (stavebná úprava budovy)",
+  "balkon_m2": "odhad – balkón alebo lodžia každého bytu; PDF s. 9 uvádza 5,4 – 5,7 m², štúdia ich zmenšuje kvôli limitu plochy"
+ },
+ "typy_bytov": {
+  "2i-s": {
+   "nazov": "2-izbový malý",
+   "izby": 2,
+   "plocha_m2": 41.0,
+   "osoby": 3,
+   "osoby_max": 4,
+   "bezbarierovy": false,
+   "zdroj": "odhad – delenie južného traktu modulu na tri byty (3 × 41,0 = 2 × 61,5 m²)"
+  },
+  "2i": {
+   "nazov": "2-izbový",
+   "izby": 2,
+   "plocha_m2": 49.0,
+   "osoby": 3,
+   "osoby_max": 4,
+   "bezbarierovy": false,
+   "zdroj": "odhad – delenie traktu modulu (južný trakt 2 × 61,5 m² z PDF s. 9 = 74,0 + 49,0; v severnom trakte 46,2 m²)"
+  },
+  "2i-bb": {
+   "nazov": "2-izbový bezbariérový",
+   "izby": 2,
+   "plocha_m2": 60.1,
+   "osoby": 3,
+   "osoby_max": 4,
+   "bezbarierovy": true,
+   "zdroj": "odhad – byt 60,1 m² z PDF s. 9 riešený s 2 izbami a väčšou hygienou"
+  },
+  "3i-m": {
+   "nazov": "3-izbový malý",
+   "izby": 3,
+   "plocha_m2": 48.8,
+   "osoby": 4,
+   "osoby_max": 5,
+   "bezbarierovy": false,
+   "zdroj": "PDF s. 10 (byty č. 1 a 2 domu B: 48,7 a 48,9 m²; priemer 48,8)"
+  },
+  "3i": {
+   "nazov": "3-izbový",
+   "izby": 3,
+   "plocha_m2": 61.0,
+   "osoby": 5,
+   "osoby_max": 6,
+   "bezbarierovy": false,
+   "zdroj": "PDF s. 9 a 10 (60,1 – 62,0 m²; v jednotlivých typoch podlaží sa počíta presná plocha)"
+  },
+  "4i": {
+   "nazov": "4-izbový",
+   "izby": 4,
+   "plocha_m2": 74.0,
+   "osoby": 7,
+   "osoby_max": 8,
+   "bezbarierovy": false,
+   "zdroj": "odhad – delenie traktu modulu (74,0 + 49,0 = 2 × 61,5 m²; 74,0 + 46,2 = 2 × 60,1 m²); s balkónom 78,0 m² ≤ 80 m²"
+  }
+ },
+ "typy_podlazi": {
+  "P": {
+   "popis": "4 × 3-izbový (pôvodné riešenie domu A)",
+   "zdroj": "PDF s. 9",
+   "pocet_bytov": 4,
+   "plocha_bytov_m2": 243.2,
+   "podlahova_plocha_zakon_m2": 259.2,
+   "priemer_zakon_m2": 64.8,
+   "najvacsi_byt_zakon_m2": 65.5,
+   "osoby": 20,
+   "osoby_max": 24,
+   "byty": [
+    {
+     "typ": "3i",
+     "plocha_m2": 60.1,
+     "osoby": 5
+    },
+    {
+     "typ": "3i",
+     "plocha_m2": 60.1,
+     "osoby": 5
+    },
+    {
+     "typ": "3i",
+     "plocha_m2": 61.5,
+     "osoby": 5
+    },
+    {
+     "typ": "3i",
+     "plocha_m2": 61.5,
+     "osoby": 5
+    }
+   ]
+  },
+  "Q": {
+   "popis": "podlažie veľkých bytov – 4 byty: 2 × 4-izbový, 2 × 2-izbový (susediace dvojice 4-izbový + 2-izbový pre viacgeneračné rodiny)",
+   "zdroj": "odhad – úprava pôdorysu z PDF s. 9 pri zachovaní plochy 243,2 m² (južný trakt 74,0 + 49,0 = 2 × 61,5 m²; severný trakt 74,0 + 46,2 = 2 × 60,1 m²)",
+   "pocet_bytov": 4,
+   "plocha_bytov_m2": 243.2,
+   "podlahova_plocha_zakon_m2": 259.2,
+   "priemer_zakon_m2": 64.8,
+   "najvacsi_byt_zakon_m2": 78.0,
+   "osoby": 20,
+   "osoby_max": 24,
+   "byty": [
+    {
+     "typ": "4i",
+     "plocha_m2": 74.0,
+     "osoby": 7
+    },
+    {
+     "typ": "2i",
+     "plocha_m2": 46.2,
+     "osoby": 3
+    },
+    {
+     "typ": "4i",
+     "plocha_m2": 74.0,
+     "osoby": 7
+    },
+    {
+     "typ": "2i",
+     "plocha_m2": 49.0,
+     "osoby": 3
+    }
+   ]
+  },
+  "R": {
+   "popis": "podlažie menších bytov – 5 bytov: 2 × 3-izbový, 3 × 2-izbový malý",
+   "zdroj": "odhad – úprava pôdorysu z PDF s. 9 pri zachovaní plochy 243,2 m²",
+   "pocet_bytov": 5,
+   "plocha_bytov_m2": 243.2,
+   "podlahova_plocha_zakon_m2": 263.2,
+   "priemer_zakon_m2": 52.6,
+   "najvacsi_byt_zakon_m2": 64.1,
+   "osoby": 19,
+   "osoby_max": 24,
+   "byty": [
+    {
+     "typ": "3i",
+     "plocha_m2": 60.1,
+     "osoby": 5
+    },
+    {
+     "typ": "3i",
+     "plocha_m2": 60.1,
+     "osoby": 5
+    },
+    {
+     "typ": "2i-s",
+     "plocha_m2": 41.0,
+     "osoby": 3
+    },
+    {
+     "typ": "2i-s",
+     "plocha_m2": 41.0,
+     "osoby": 3
+    },
+    {
+     "typ": "2i-s",
+     "plocha_m2": 41.0,
+     "osoby": 3
+    }
+   ]
+  },
+  "Z": {
+   "popis": "prízemie – 4 byty: 2 × 2-izbový bezbariérový, 2 × 3-izbový",
+   "zdroj": "odhad – pôdorys z PDF s. 9",
+   "pocet_bytov": 4,
+   "plocha_bytov_m2": 243.2,
+   "podlahova_plocha_zakon_m2": 259.2,
+   "priemer_zakon_m2": 64.8,
+   "najvacsi_byt_zakon_m2": 65.5,
+   "osoby": 16,
+   "osoby_max": 20,
+   "byty": [
+    {
+     "typ": "2i-bb",
+     "plocha_m2": 60.1,
+     "osoby": 3
+    },
+    {
+     "typ": "2i-bb",
+     "plocha_m2": 60.1,
+     "osoby": 3
+    },
+    {
+     "typ": "3i",
+     "plocha_m2": 61.5,
+     "osoby": 5
+    },
+    {
+     "typ": "3i",
+     "plocha_m2": 61.5,
+     "osoby": 5
+    }
+   ]
+  },
+  "BB": {
+   "popis": "podlažie domu B: 2 × 3-izbový malý, 2 × 3-izbový",
+   "zdroj": "PDF s. 10",
+   "pocet_bytov": 4,
+   "plocha_bytov_m2": 221.6,
+   "podlahova_plocha_zakon_m2": 237.6,
+   "priemer_zakon_m2": 59.4,
+   "najvacsi_byt_zakon_m2": 66.0,
+   "osoby": 18,
+   "osoby_max": 22,
+   "byty": [
+    {
+     "typ": "3i-m",
+     "plocha_m2": 48.7,
+     "osoby": 4
+    },
+    {
+     "typ": "3i-m",
+     "plocha_m2": 48.9,
+     "osoby": 4
+    },
+    {
+     "typ": "3i",
+     "plocha_m2": 62.0,
+     "osoby": 5
+    },
+    {
+     "typ": "3i",
+     "plocha_m2": 62.0,
+     "osoby": 5
+    }
+   ]
+  }
+ },
+ "slnko": {
+  "zemepisna_sirka_stupne": 49.3,
+  "vyska_slnka_poludnie_rovnodennost_stupne": 40.7,
+  "dlzka_tiena_nasobok_vysky": 1.16,
+  "zdroj": "výpočet – výška Slnka na poludnie v deň rovnodennosti = 90° − zemepisná šírka; orientačná pomôcka, nenahrádza posúdenie preslnenia podľa STN 73 4301"
+ },
+ "miestnosti": {
+  "4i": {
+   "fasada": [
+    [
+     "Obývacia izba s kuchyňou",
+     21.6
+    ],
+    [
+     "Spálňa",
+     12.4
+    ],
+    [
+     "Izba",
+     9.6
+    ],
+    [
+     "Izba",
+     9.2
+    ]
+   ],
+   "vnutro": [
+    [
+     "Predsieň a chodba",
+     11.6
+    ],
+    [
+     "Kúpeľňa",
+     4.6
+    ],
+    [
+     "WC",
+     1.4
+    ],
+    [
+     "WC s umývadlom",
+     1.6
+    ],
+    [
+     "Komora",
+     2.0
+    ]
+   ],
+   "zdroj": "odhad – návrh štúdie; obytné miestnosti ≥ 8 m² (§ 2 ods. 1 písm. c) zákona č. 443/2010 Z. z.)",
+   "schema": "dvojzonova"
+  },
+  "3i": {
+   "fasada": [
+    [
+     "Obývacia izba s kuchyňou",
+     25.6
+    ],
+    [
+     "Spálňa",
+     12.3
+    ],
+    [
+     "Izba",
+     9.5
+    ]
+   ],
+   "vnutro": [
+    [
+     "Predsieň",
+     4.6
+    ],
+    [
+     "Kúpeľňa",
+     6.8
+    ],
+    [
+     "WC",
+     1.3
+    ]
+   ],
+   "zdroj": "PDF s. 9 (byt č. 1: 25,6 + 12,3 + 9,5 + 6,8 + 4,6 m²; WC 1,3 m² je dopočet do 60,1 m²)",
+   "schema": "dvojzonova"
+  },
+  "2i": {
+   "fasada": [
+    [
+     "Obývacia izba s kuchyňou",
+     24.0
+    ],
+    [
+     "Spálňa",
+     15.5
+    ]
+   ],
+   "vnutro": [
+    [
+     "Predsieň",
+     3.6
+    ],
+    [
+     "Kúpeľňa",
+     4.5
+    ],
+    [
+     "WC",
+     1.4
+    ]
+   ],
+   "schema": "dvojzonova",
+   "zdroj": "odhad – návrh štúdie"
+  },
+  "2i-s": {
+   "fasada": [
+    [
+     "Obývacia izba s kuchyňou",
+     20.0
+    ],
+    [
+     "Spálňa",
+     12.6
+    ]
+   ],
+   "vnutro": [
+    [
+     "Predsieň",
+     3.2
+    ],
+    [
+     "Kúpeľňa",
+     3.8
+    ],
+    [
+     "WC",
+     1.4
+    ]
+   ],
+   "schema": "dvojzonova",
+   "zdroj": "odhad – návrh štúdie"
+  },
+  "2i-bb": {
+   "fasada": [
+    [
+     "Obývacia izba s kuchyňou",
+     24.0
+    ],
+    [
+     "Spálňa",
+     18.1
+    ]
+   ],
+   "vnutro": [
+    [
+     "Predsieň s priestorom na otáčanie vozíka",
+     8.0
+    ],
+    [
+     "Bezbariérová kúpeľňa",
+     7.5
+    ],
+    [
+     "WC",
+     2.5
+    ]
+   ],
+   "schema": "stredovy_pas",
+   "zdroj": "odhad – návrh štúdie; manévrovací priestor 1,5 m podľa § 57 a prílohy vyhlášky č. 532/2002 Z. z. overí projekt"
+  },
+  "hlbka_traktu_m": 5.3
+ },
+ "modul": {
+  "dom_A_hruba_plocha_podlazia_m2": 324.88,
+  "dom_B_hruba_plocha_podlazia_m2": 327.5,
+  "nova_sekcia_hruba_plocha_podlazia_m2": 324.88,
+  "podiel_bytovej_plochy_podlazia_pct": 74.9,
+  "kontrola_pdf_nadstavba_m2": 2934.4
+ },
+ "vybavenost_program": [
+  {
+   "kod": "KC",
+   "nazov": "Komunitné centrum (spoločenská miestnosť, klubovňa, učebňa, kuchynka, kancelária, sklad, hygiena, stredisko osobnej hygieny a práčovňa)",
+   "plocha_m2": 260,
+   "zdroj": "odhad – horná hranica typu komunitného centra s maximálnymi nárokmi (200 – 250 m² úžitkovej plochy podľa parametrov MV SR pre OP ĽZ z roku 2016) zaokrúhlená nahor"
+  },
+  {
+   "kod": "TSP",
+   "nazov": "Terénna sociálna práca a správa domov (2 kancelárie, poradenská miestnosť, zázemie, domovník)",
+   "plocha_m2": 90,
+   "zdroj": "odhad"
+  },
+  {
+   "kod": "AMB",
+   "nazov": "Ambulancia (všeobecný lekár pre deti a dorast + sesterská / asistent osvety zdravia, čakáreň, hygiena)",
+   "plocha_m2": 110,
+   "zdroj": "odhad – ambulancia min. 13 m², prípravovňa 10 m², čakáreň 10 m² (vyhláška MZ SR č. 236/2025 Z. z.) × 2 pracoviská + hygiena a zázemie"
+  },
+  {
+   "kod": "MS",
+   "nazov": "Materská škola / detské centrum – 3 triedy, spolu do 60 detí",
+   "plocha_m2": 500,
+   "zdroj": "odhad – herňa a spálňa najmenej 3 m² na dieťa (§ 2 ods. 2 vyhlášky MZ SR č. 75/2023 Z. z.) + jedáleň, šatne, hygiena, výdajňa, zázemie; spolu cca 8 m² na dieťa"
+  },
+  {
+   "kod": "IHR",
+   "nazov": "Ihriská a pobytové plochy (detské ihrisko, ihrisko pre najmenších, multifunkčné ihrisko)",
+   "plocha_m2": 1200,
+   "zdroj": "odhad – cieľ najmenej 4 m² na dieťa (300 detí); odporúčací ukazovateľ Štandardov minimálnej vybavenosti obcí (2010) je 0,8 + 0,7 m² na obyvateľa"
+  }
+ ],
+ "vybavenost_program_spolu_vnutorna_m2": 960,
+ "varianty": {
+  "A": {
+   "nazov": "A – haly ostávajú (obchod), domy A a B na 8 NP, nové domy na parkovisku",
+   "objekty": [
+    {
+     "kod": "DA",
+     "nazov": "Dom A (administratívna budova)",
+     "stav": "nadstavba",
+     "np": 8,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 2599.0,
+     "vyska_m": 24.8,
+     "obd": [
+      -17.3,
+      -4.2,
+      -6.0,
+      18.8
+     ],
+     "podlazia": [
+      "vyb",
+      "vyb",
+      "Q",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "materská škola / detské centrum (1. a 2. NP – priliehajú k hale)",
+     "etapa": null,
+     "bytov": 27,
+     "osoby": 117,
+     "plocha_bytov_m2": 1459.2,
+     "byty_typ": {
+      "2i-s": 9,
+      "2i": 6,
+      "2i-bb": 0,
+      "3i-m": 0,
+      "3i": 6,
+      "4i": 6
+     },
+     "najvacsi_byt_zakon_m2": 78.0,
+     "priemer_zakon_m2": 58.0,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": true,
+     "univerzalne_byty_potreba": 5
+    },
+    {
+     "kod": "DB",
+     "nazov": "Dom B (sklad)",
+     "stav": "nadstavba",
+     "np": 8,
+     "zastavana_m2": 327.5,
+     "hpp_m2": 2620.0,
+     "vyska_m": 24.8,
+     "obd": [
+      67.8,
+      80.9,
+      3.4,
+      28.4
+     ],
+     "podlazia": [
+      "vyb",
+      "vyb",
+      "BB",
+      "BB",
+      "BB",
+      "BB",
+      "BB",
+      "BB"
+     ],
+     "funkcia_1np": "komunitné centrum (1. NP), terénna sociálna práca a ambulancia (2. NP)",
+     "etapa": null,
+     "bytov": 24,
+     "osoby": 108,
+     "plocha_bytov_m2": 1329.6,
+     "byty_typ": {
+      "2i-s": 0,
+      "2i": 0,
+      "2i-bb": 0,
+      "3i-m": 12,
+      "3i": 12,
+      "4i": 0
+     },
+     "najvacsi_byt_zakon_m2": 66.0,
+     "priemer_zakon_m2": 59.4,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": true,
+     "univerzalne_byty_potreba": 4
+    },
+    {
+     "kod": "VH",
+     "nazov": "Veľká hala",
+     "stav": "ponechaná",
+     "np": 1,
+     "zastavana_m2": 1344.0,
+     "hpp_m2": 1344.0,
+     "vyska_m": 6.0,
+     "obd": [
+      -4.2,
+      67.8,
+      0.0,
+      18.667
+     ],
+     "podlazia": [
+      "obchod"
+     ],
+     "funkcia_1np": "obchod",
+     "etapa": null,
+     "bytov": 0,
+     "osoby": 0,
+     "plocha_bytov_m2": 0.0,
+     "byty_typ": {
+      "2i-s": 0,
+      "2i": 0,
+      "2i-bb": 0,
+      "3i-m": 0,
+      "3i": 0,
+      "4i": 0
+     }
+    },
+    {
+     "kod": "MH",
+     "nazov": "Malá hala",
+     "stav": "ponechaná",
+     "np": 1,
+     "zastavana_m2": 608.0,
+     "hpp_m2": 608.0,
+     "vyska_m": 6.0,
+     "obd": [
+      19.7,
+      67.8,
+      18.667,
+      31.307
+     ],
+     "podlazia": [
+      "obchod"
+     ],
+     "funkcia_1np": "obchod",
+     "etapa": null,
+     "bytov": 0,
+     "osoby": 0,
+     "plocha_bytov_m2": 0.0,
+     "byty_typ": {
+      "2i-s": 0,
+      "2i": 0,
+      "2i-bb": 0,
+      "3i-m": 0,
+      "3i": 0,
+      "4i": 0
+     }
+    },
+    {
+     "kod": "N4",
+     "nazov": "Nový bytový dom N4",
+     "stav": "novostavba",
+     "np": 8,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 2599.0,
+     "vyska_m": 24.8,
+     "obd": [
+      30.0,
+      54.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "byty",
+     "etapa": null,
+     "bytov": 35,
+     "osoby": 153,
+     "plocha_bytov_m2": 1945.6,
+     "byty_typ": {
+      "2i-s": 9,
+      "2i": 8,
+      "2i-bb": 2,
+      "3i-m": 0,
+      "3i": 8,
+      "4i": 8
+     },
+     "najvacsi_byt_zakon_m2": 78.0,
+     "priemer_zakon_m2": 59.6,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": true,
+     "univerzalne_byty_potreba": 6
+    },
+    {
+     "kod": "N3",
+     "nazov": "Nový bytový dom N3",
+     "stav": "novostavba",
+     "np": 8,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 2599.0,
+     "vyska_m": 24.8,
+     "obd": [
+      60.0,
+      84.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "byty",
+     "etapa": null,
+     "bytov": 35,
+     "osoby": 153,
+     "plocha_bytov_m2": 1945.6,
+     "byty_typ": {
+      "2i-s": 9,
+      "2i": 8,
+      "2i-bb": 2,
+      "3i-m": 0,
+      "3i": 8,
+      "4i": 8
+     },
+     "najvacsi_byt_zakon_m2": 78.0,
+     "priemer_zakon_m2": 59.6,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": true,
+     "univerzalne_byty_potreba": 6
+    }
+   ],
+   "rezerva": [],
+   "bytov": 121,
+   "byty_podla_typu": {
+    "2i-s": 27,
+    "2i": 22,
+    "2i-bb": 4,
+    "3i-m": 12,
+    "3i": 34,
+    "4i": 22
+   },
+   "byty_podla_izieb": {
+    "2i": 53,
+    "3i": 46,
+    "4i": 22
+   },
+   "byty_bezbarierove": 4,
+   "byty_bezbarierove_pct": 3.3,
+   "kapacita_osob": 531,
+   "kapacita_osob_max": 652,
+   "osob_na_byt": 4.39,
+   "plocha_bytov_m2": 6680.0,
+   "priemerna_plocha_bytu_m2": 55.2,
+   "plocha_bytu_na_osobu_m2": 12.6,
+   "podlahova_plocha_zakon_m2": 7164.0,
+   "priemer_zakon_m2": 59.2,
+   "zakon_443": {
+    "vsetky_domy_priemer_do_60": true,
+    "vsetky_byty_do_80": true,
+    "najvyssi_priemer_domu_m2": 59.6,
+    "univerzalne_byty_potreba": 21,
+    "domy_s_vytahom": [
+     "DA",
+     "DB",
+     "N4",
+     "N3"
+    ]
+   },
+   "min_stojisk_vyhlaska": 121,
+   "hpp_m2": {
+    "byty": 9112.4,
+    "vybavenost": 1304.8,
+    "obchod": 1952.0,
+    "spolu": 12369.1
+   },
+   "hpp_podla_stavu_m2": {
+    "rekonstrukcia": 2284.6,
+    "nadstavba": 2934.4,
+    "novostavba": 5198.1,
+    "hala_vybavenost": 0.0,
+    "hala_obchod": 1952.0
+   },
+   "index_podlaznych_ploch": 1.15,
+   "max_np": 8,
+   "zastavana_m2": 3254.1,
+   "zastavanost_pct": 30.2,
+   "spevnene_m2": 3809.7,
+   "ihriska_m2": 589.0,
+   "ihriska_zoznam": [
+    {
+     "nazov": "detské ihrisko",
+     "plocha_m2": 589.0
+    }
+   ],
+   "ihriska_na_dieta_m2": 2.0,
+   "ms_zahrada_m2": 0.0,
+   "zelen_m2": 3136.1,
+   "zelen_pct": 29.1,
+   "hustota_osob_na_ha": 492,
+   "vybavenost_hpp_m2": 1304.8,
+   "obchod_m2": 1952,
+   "parkovanie": {
+    "miest_navrh": 115,
+    "potreba_byty": 242,
+    "potreba_obchod_odhad": 81,
+    "potreba_spolu": 323,
+    "chyba_miest": 208,
+    "miest_na_byt": 0.95,
+    "plnenie_pct": 35.6,
+    "min_stojisk_vyhlaska_532": 121,
+    "plocha_pre_regulativ_m2_odhad": 8075,
+    "plocha_pre_regulativ_pct_arealu_odhad": 74.8
+   },
+   "odpad_stojiska": 3,
+   "regulativy": {
+    "podlažnosť (max. 8 NP)": {
+     "hodnota": "8 NP",
+     "plni": true
+    },
+    "zastavanosť (max. 50 %)": {
+     "hodnota": "30.2 %",
+     "plni": true
+    },
+    "zeleň (min. 20 %)": {
+     "hodnota": "29.1 %",
+     "plni": true
+    },
+    "parkovanie (2 miesta na byt)": {
+     "hodnota": "115 z 323 miest",
+     "plni": false
+    },
+    "polyfunkčnosť (najmenej 2 funkcie)": {
+     "hodnota": "bývanie + občianska vybavenosť + obchod",
+     "plni": true
+    },
+    "bez ustúpeného podlažia": {
+     "hodnota": "hmoty bez ustúpených podlaží",
+     "plni": true
+    },
+    "detské ihrisko v zámere": {
+     "hodnota": "589 m²",
+     "plni": true
+    },
+    "stojisko na odpad v zámere": {
+     "hodnota": "3 stojiská (odhad)",
+     "plni": true
+    }
+   },
+   "naklady_odhad": {
+    "polozky_eur": {
+     "Rekonštrukcia existujúcich podlaží domov A a B": 1370784,
+     "Nadstavba domov A a B": 3521280,
+     "Novostavby bytových domov": 6237696,
+     "Sanácia hál pre obchod": 1000010,
+     "Búranie vedľajších objektov": 25000,
+     "Statika nadstavby na 8 NP": 685025,
+     "Areálové úpravy, siete a prípojky": 472580
+    },
+    "stavebne_spolu_eur": 13312375,
+    "vedlajsie_a_rezerva_eur": 3341406,
+    "spolu_eur": 16653781,
+    "spolu_horny_odhad_eur": 21649915,
+    "na_byt_eur": 137635,
+    "na_byt_horny_eur": 178925,
+    "na_osobu_eur": 31363,
+    "na_m2_plochy_bytov_eur": 2493,
+    "bytove_domy_stavba_eur": 11129760,
+    "bytove_domy_stavba_na_m2_podlahovej_plochy_eur": 1359,
+    "poznamka": "ODHAD. Jednotkové ceny 600 a 1 200 €/m² sú údaje dlžníka bez rozpočtu a ponúk (PDF s. 8, 12, 18). Bez kúpnej ceny areálu, bez dočasných modulov, bez DPH."
+   },
+   "porovnanie_s_potrebou": [
+    {
+     "priemer_osob": 4.0,
+     "pocet_domacnosti": 138,
+     "potreba_bytov_spolu": 140,
+     "ponuka_bytov": 121,
+     "rozdiel_spolu": -19,
+     "rozdiel_podla_typu": {
+      "2i": -7,
+      "3i": -8,
+      "4i": -4
+     }
+    },
+    {
+     "priemer_osob": 4.6,
+     "pocet_domacnosti": 120,
+     "potreba_bytov_spolu": 124,
+     "ponuka_bytov": 121,
+     "rozdiel_spolu": -3,
+     "rozdiel_podla_typu": {
+      "2i": 13,
+      "3i": -2,
+      "4i": -14
+     }
+    },
+    {
+     "priemer_osob": 5.5,
+     "pocet_domacnosti": 100,
+     "potreba_bytov_spolu": 109,
+     "ponuka_bytov": 121,
+     "rozdiel_spolu": 12,
+     "rozdiel_podla_typu": {
+      "2i": 27,
+      "3i": 10,
+      "4i": -25
+     }
+    }
+   ],
+   "odstupy": [
+    {
+     "objekty": "DA – VH",
+     "odstup_m": 0.0,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "priliehajú (existujúci stav)"
+    },
+    {
+     "objekty": "DB – VH",
+     "odstup_m": 0.0,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "priliehajú (existujúci stav)"
+    },
+    {
+     "objekty": "DB – MH",
+     "odstup_m": 0.0,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "priliehajú (existujúci stav)"
+    },
+    {
+     "objekty": "DB – N3",
+     "odstup_m": 29.1,
+     "vyska_protilahlej_steny_m": 24.8,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "VH – MH",
+     "odstup_m": 0.0,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": false,
+     "stav": "priliehajú (existujúci stav)"
+    },
+    {
+     "objekty": "VH – N4",
+     "odstup_m": 38.8,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "VH – N3",
+     "odstup_m": 38.8,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "MH – N4",
+     "odstup_m": 26.2,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "MH – N3",
+     "odstup_m": 26.2,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "N4 – N3",
+     "odstup_m": 5.2,
+     "vyska_protilahlej_steny_m": 24.8,
+     "okna_obytnych_miestnosti": false,
+     "stav": "štít – štít alebo nebytové steny; požiarne odstupy overí projekt"
+    }
+   ],
+   "dvory": [],
+   "zburana_plocha_hal_m2": 0.0,
+   "cas": {
+    "byty_od_mes": 24,
+    "popis": "príprava 6 mes. + stavba 18 mes. (PDF s. 13); obyvatelia čakajú v dočasnom bývaní mimo areálu"
+   },
+   "etapy": [],
+   "docasne_moduly_v_areali": false
+  },
+  "B": {
+   "nazov": "B – haly nahradené, viac nižších domov (3 – 5 NP)",
+   "objekty": [
+    {
+     "kod": "DA",
+     "nazov": "Dom A (administratívna budova)",
+     "stav": "rekonštrukcia",
+     "np": 3,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 974.6,
+     "vyska_m": 9.3,
+     "obd": [
+      -17.3,
+      -4.2,
+      -6.0,
+      18.8
+     ],
+     "podlazia": [
+      "vyb",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "komunitné centrum",
+     "etapa": null,
+     "bytov": 10,
+     "osoby": 38,
+     "plocha_bytov_m2": 486.4,
+     "byty_typ": {
+      "2i-s": 6,
+      "2i": 0,
+      "2i-bb": 0,
+      "3i-m": 0,
+      "3i": 4,
+      "4i": 0
+     },
+     "najvacsi_byt_zakon_m2": 64.1,
+     "priemer_zakon_m2": 52.6,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": false,
+     "univerzalne_byty_potreba": 0
+    },
+    {
+     "kod": "DB",
+     "nazov": "Dom B (sklad)",
+     "stav": "rekonštrukcia",
+     "np": 4,
+     "zastavana_m2": 327.5,
+     "hpp_m2": 1310.0,
+     "vyska_m": 12.4,
+     "obd": [
+      67.8,
+      80.9,
+      3.4,
+      28.4
+     ],
+     "podlazia": [
+      "vyb",
+      "BB",
+      "BB",
+      "BB"
+     ],
+     "funkcia_1np": "terénna sociálna práca, ambulancia",
+     "etapa": null,
+     "bytov": 12,
+     "osoby": 54,
+     "plocha_bytov_m2": 664.8,
+     "byty_typ": {
+      "2i-s": 0,
+      "2i": 0,
+      "2i-bb": 0,
+      "3i-m": 6,
+      "3i": 6,
+      "4i": 0
+     },
+     "najvacsi_byt_zakon_m2": 66.0,
+     "priemer_zakon_m2": 59.4,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": false,
+     "univerzalne_byty_potreba": 0
+    },
+    {
+     "kod": "S1",
+     "nazov": "Nový bytový dom S1",
+     "stav": "novostavba",
+     "np": 4,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 1299.5,
+     "vyska_m": 12.4,
+     "obd": [
+      11.3,
+      24.4,
+      0.0,
+      24.8
+     ],
+     "podlazia": [
+      "vyb",
+      "Q",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "materská škola",
+     "etapa": null,
+     "bytov": 14,
+     "osoby": 58,
+     "plocha_bytov_m2": 729.6,
+     "byty_typ": {
+      "2i-s": 6,
+      "2i": 2,
+      "2i-bb": 0,
+      "3i-m": 0,
+      "3i": 4,
+      "4i": 2
+     },
+     "najvacsi_byt_zakon_m2": 78.0,
+     "priemer_zakon_m2": 56.1,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": false,
+     "univerzalne_byty_potreba": 0
+    },
+    {
+     "kod": "S2",
+     "nazov": "Nový bytový dom S2",
+     "stav": "novostavba",
+     "np": 4,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 1299.5,
+     "vyska_m": 12.4,
+     "obd": [
+      39.9,
+      53.0,
+      0.0,
+      24.8
+     ],
+     "podlazia": [
+      "vyb",
+      "Q",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "materská škola",
+     "etapa": null,
+     "bytov": 14,
+     "osoby": 58,
+     "plocha_bytov_m2": 729.6,
+     "byty_typ": {
+      "2i-s": 6,
+      "2i": 2,
+      "2i-bb": 0,
+      "3i-m": 0,
+      "3i": 4,
+      "4i": 2
+     },
+     "najvacsi_byt_zakon_m2": 78.0,
+     "priemer_zakon_m2": 56.1,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": false,
+     "univerzalne_byty_potreba": 0
+    },
+    {
+     "kod": "N5",
+     "nazov": "Nový bytový dom N5",
+     "stav": "novostavba",
+     "np": 5,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 1624.4,
+     "vyska_m": 15.5,
+     "obd": [
+      0.0,
+      24.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "byty",
+     "etapa": null,
+     "bytov": 22,
+     "osoby": 94,
+     "plocha_bytov_m2": 1216.0,
+     "byty_typ": {
+      "2i-s": 6,
+      "2i": 4,
+      "2i-bb": 2,
+      "3i-m": 0,
+      "3i": 6,
+      "4i": 4
+     },
+     "najvacsi_byt_zakon_m2": 78.0,
+     "priemer_zakon_m2": 59.3,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": true,
+     "univerzalne_byty_potreba": 4
+    },
+    {
+     "kod": "N4",
+     "nazov": "Nový bytový dom N4",
+     "stav": "novostavba",
+     "np": 5,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 1624.4,
+     "vyska_m": 15.5,
+     "obd": [
+      30.0,
+      54.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "byty",
+     "etapa": null,
+     "bytov": 22,
+     "osoby": 94,
+     "plocha_bytov_m2": 1216.0,
+     "byty_typ": {
+      "2i-s": 6,
+      "2i": 4,
+      "2i-bb": 2,
+      "3i-m": 0,
+      "3i": 6,
+      "4i": 4
+     },
+     "najvacsi_byt_zakon_m2": 78.0,
+     "priemer_zakon_m2": 59.3,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": true,
+     "univerzalne_byty_potreba": 4
+    },
+    {
+     "kod": "N3",
+     "nazov": "Nový bytový dom N3",
+     "stav": "novostavba",
+     "np": 5,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 1624.4,
+     "vyska_m": 15.5,
+     "obd": [
+      60.0,
+      84.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "byty",
+     "etapa": null,
+     "bytov": 22,
+     "osoby": 94,
+     "plocha_bytov_m2": 1216.0,
+     "byty_typ": {
+      "2i-s": 6,
+      "2i": 4,
+      "2i-bb": 2,
+      "3i-m": 0,
+      "3i": 6,
+      "4i": 4
+     },
+     "najvacsi_byt_zakon_m2": 78.0,
+     "priemer_zakon_m2": 59.3,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": true,
+     "univerzalne_byty_potreba": 4
+    },
+    {
+     "kod": "N1",
+     "nazov": "Nový bytový dom N1",
+     "stav": "novostavba",
+     "np": 5,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 1624.4,
+     "vyska_m": 15.5,
+     "obd": [
+      99.5,
+      112.6,
+      14.0,
+      38.8
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "byty",
+     "etapa": null,
+     "bytov": 22,
+     "osoby": 94,
+     "plocha_bytov_m2": 1216.0,
+     "byty_typ": {
+      "2i-s": 6,
+      "2i": 4,
+      "2i-bb": 2,
+      "3i-m": 0,
+      "3i": 6,
+      "4i": 4
+     },
+     "najvacsi_byt_zakon_m2": 78.0,
+     "priemer_zakon_m2": 59.3,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": true,
+     "univerzalne_byty_potreba": 4
+    }
+   ],
+   "rezerva": [],
+   "bytov": 138,
+   "byty_podla_typu": {
+    "2i-s": 42,
+    "2i": 20,
+    "2i-bb": 8,
+    "3i-m": 6,
+    "3i": 42,
+    "4i": 20
+   },
+   "byty_podla_izieb": {
+    "2i": 70,
+    "3i": 48,
+    "4i": 20
+   },
+   "byty_bezbarierove": 8,
+   "byty_bezbarierove_pct": 5.8,
+   "kapacita_osob": 584,
+   "kapacita_osob_max": 722,
+   "osob_na_byt": 4.23,
+   "plocha_bytov_m2": 7474.4,
+   "priemerna_plocha_bytu_m2": 54.2,
+   "plocha_bytu_na_osobu_m2": 12.8,
+   "podlahova_plocha_zakon_m2": 8026.4,
+   "priemer_zakon_m2": 58.2,
+   "zakon_443": {
+    "vsetky_domy_priemer_do_60": true,
+    "vsetky_byty_do_80": true,
+    "najvyssi_priemer_domu_m2": 59.4,
+    "univerzalne_byty_potreba": 16,
+    "domy_s_vytahom": [
+     "N5",
+     "N4",
+     "N3",
+     "N1"
+    ]
+   },
+   "min_stojisk_vyhlaska": 138,
+   "hpp_m2": {
+    "byty": 10079.1,
+    "vybavenost": 1302.1,
+    "obchod": 0.0,
+    "spolu": 11381.3
+   },
+   "hpp_podla_stavu_m2": {
+    "rekonstrukcia": 2284.6,
+    "nadstavba": 0.0,
+    "novostavba": 9096.6,
+    "hala_vybavenost": 0.0,
+    "hala_obchod": 0.0
+   },
+   "index_podlaznych_ploch": 1.05,
+   "max_np": 5,
+   "zastavana_m2": 2601.7,
+   "zastavanost_pct": 24.1,
+   "spevnene_m2": 2870.7,
+   "ihriska_m2": 1111.0,
+   "ihriska_zoznam": [
+    {
+     "nazov": "detské ihrisko",
+     "plocha_m2": 352.0
+    },
+    {
+     "nazov": "ihrisko pre najmenších",
+     "plocha_m2": 264.0
+    },
+    {
+     "nazov": "multifunkčné ihrisko",
+     "plocha_m2": 285.0
+    },
+    {
+     "nazov": "pobytová plocha",
+     "plocha_m2": 210.0
+    }
+   ],
+   "ihriska_na_dieta_m2": 3.7,
+   "ms_zahrada_m2": 541.4,
+   "zelen_m2": 4205.7,
+   "zelen_pct": 39.0,
+   "hustota_osob_na_ha": 541,
+   "vybavenost_hpp_m2": 1302.1,
+   "obchod_m2": 0,
+   "parkovanie": {
+    "miest_navrh": 42,
+    "potreba_byty": 276,
+    "potreba_obchod_odhad": 0,
+    "potreba_spolu": 276,
+    "chyba_miest": 234,
+    "miest_na_byt": 0.3,
+    "plnenie_pct": 15.2,
+    "min_stojisk_vyhlaska_532": 138,
+    "plocha_pre_regulativ_m2_odhad": 6900,
+    "plocha_pre_regulativ_pct_arealu_odhad": 64.0
+   },
+   "odpad_stojiska": 4,
+   "regulativy": {
+    "podlažnosť (max. 8 NP)": {
+     "hodnota": "5 NP",
+     "plni": true
+    },
+    "zastavanosť (max. 50 %)": {
+     "hodnota": "24.1 %",
+     "plni": true
+    },
+    "zeleň (min. 20 %)": {
+     "hodnota": "39.0 %",
+     "plni": true
+    },
+    "parkovanie (2 miesta na byt)": {
+     "hodnota": "42 z 276 miest",
+     "plni": false
+    },
+    "polyfunkčnosť (najmenej 2 funkcie)": {
+     "hodnota": "bývanie + občianska vybavenosť",
+     "plni": true
+    },
+    "bez ustúpeného podlažia": {
+     "hodnota": "hmoty bez ustúpených podlaží",
+     "plni": true
+    },
+    "detské ihrisko v zámere": {
+     "hodnota": "1111 m²",
+     "plni": true
+    },
+    "stojisko na odpad v zámere": {
+     "hodnota": "4 stojiská (odhad)",
+     "plni": true
+    }
+   },
+   "naklady_odhad": {
+    "polozky_eur": {
+     "Rekonštrukcia existujúcich podlaží domov A a B": 1370784,
+     "Novostavby bytových domov": 10915968,
+     "Búranie vedľajších objektov": 25000,
+     "Búranie hál": 292800,
+     "Areálové úpravy, siete a prípojky": 472580
+    },
+    "stavebne_spolu_eur": 13077132,
+    "vedlajsie_a_rezerva_eur": 3282360,
+    "spolu_eur": 16359492,
+    "spolu_horny_odhad_eur": 21267340,
+    "na_byt_eur": 118547,
+    "na_byt_horny_eur": 154111,
+    "na_osobu_eur": 28013,
+    "na_m2_plochy_bytov_eur": 2189,
+    "bytove_domy_stavba_eur": 12286752,
+    "bytove_domy_stavba_na_m2_podlahovej_plochy_eur": 1356,
+    "poznamka": "ODHAD. Jednotkové ceny 600 a 1 200 €/m² sú údaje dlžníka bez rozpočtu a ponúk (PDF s. 8, 12, 18). Bez kúpnej ceny areálu, bez dočasných modulov, bez DPH."
+   },
+   "porovnanie_s_potrebou": [
+    {
+     "priemer_osob": 4.0,
+     "pocet_domacnosti": 138,
+     "potreba_bytov_spolu": 140,
+     "ponuka_bytov": 138,
+     "rozdiel_spolu": -2,
+     "rozdiel_podla_typu": {
+      "2i": 10,
+      "3i": -6,
+      "4i": -6
+     }
+    },
+    {
+     "priemer_osob": 4.6,
+     "pocet_domacnosti": 120,
+     "potreba_bytov_spolu": 124,
+     "ponuka_bytov": 138,
+     "rozdiel_spolu": 14,
+     "rozdiel_podla_typu": {
+      "2i": 30,
+      "3i": 0,
+      "4i": -16
+     }
+    },
+    {
+     "priemer_osob": 5.5,
+     "pocet_domacnosti": 100,
+     "potreba_bytov_spolu": 109,
+     "ponuka_bytov": 138,
+     "rozdiel_spolu": 29,
+     "rozdiel_podla_typu": {
+      "2i": 44,
+      "3i": 12,
+      "4i": -27
+     }
+    }
+   ],
+   "odstupy": [
+    {
+     "objekty": "DA – S1",
+     "odstup_m": 15.5,
+     "vyska_protilahlej_steny_m": 12.4,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "DA – S2",
+     "odstup_m": 44.1,
+     "vyska_protilahlej_steny_m": 12.4,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "DB – S1",
+     "odstup_m": 43.4,
+     "vyska_protilahlej_steny_m": 12.4,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "DB – S2",
+     "odstup_m": 14.8,
+     "vyska_protilahlej_steny_m": 12.4,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "DB – N3",
+     "odstup_m": 29.1,
+     "vyska_protilahlej_steny_m": 12.4,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "DB – N1",
+     "odstup_m": 18.6,
+     "vyska_protilahlej_steny_m": 15.5,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "S1 – S2",
+     "odstup_m": 15.5,
+     "vyska_protilahlej_steny_m": 12.4,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "S1 – N5",
+     "odstup_m": 32.7,
+     "vyska_protilahlej_steny_m": 12.4,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "S2 – N4",
+     "odstup_m": 32.7,
+     "vyska_protilahlej_steny_m": 12.4,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "N5 – N4",
+     "odstup_m": 5.2,
+     "vyska_protilahlej_steny_m": 15.5,
+     "okna_obytnych_miestnosti": false,
+     "stav": "štít – štít alebo nebytové steny; požiarne odstupy overí projekt"
+    },
+    {
+     "objekty": "N5 – N3",
+     "odstup_m": 35.2,
+     "vyska_protilahlej_steny_m": 15.5,
+     "okna_obytnych_miestnosti": false,
+     "stav": "štít – štít alebo nebytové steny; požiarne odstupy overí projekt"
+    },
+    {
+     "objekty": "N4 – N3",
+     "odstup_m": 5.2,
+     "vyska_protilahlej_steny_m": 15.5,
+     "okna_obytnych_miestnosti": false,
+     "stav": "štít – štít alebo nebytové steny; požiarne odstupy overí projekt"
+    }
+   ],
+   "dvory": [],
+   "zburana_plocha_hal_m2": 1952.0,
+   "cas": {
+    "byty_od_mes": 25,
+    "popis": "príprava 6 mes. + búranie hál 3 mes. + stavba 16 mes.; obyvatelia čakajú v dočasnom bývaní mimo areálu"
+   },
+   "etapy": [],
+   "docasne_moduly_v_areali": false
+  },
+  "C": {
+   "nazov": "C – etapy: dočasné moduly ihneď, haly ako vybavenosť, trvalé byty po etapách",
+   "objekty": [
+    {
+     "kod": "DA",
+     "nazov": "Dom A (administratívna budova)",
+     "stav": "rekonštrukcia",
+     "np": 3,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 974.6,
+     "vyska_m": 9.3,
+     "obd": [
+      -17.3,
+      -4.2,
+      -6.0,
+      18.8
+     ],
+     "podlazia": [
+      "Z",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "byty (bezbariérové a univerzálne navrhnuté)",
+     "etapa": 1,
+     "bytov": 14,
+     "osoby": 54,
+     "plocha_bytov_m2": 729.6,
+     "byty_typ": {
+      "2i-s": 6,
+      "2i": 0,
+      "2i-bb": 2,
+      "3i-m": 0,
+      "3i": 6,
+      "4i": 0
+     },
+     "najvacsi_byt_zakon_m2": 65.5,
+     "priemer_zakon_m2": 56.1,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": false,
+     "univerzalne_byty_potreba": 0
+    },
+    {
+     "kod": "DB",
+     "nazov": "Dom B (sklad)",
+     "stav": "rekonštrukcia",
+     "np": 4,
+     "zastavana_m2": 327.5,
+     "hpp_m2": 1310.0,
+     "vyska_m": 12.4,
+     "obd": [
+      67.8,
+      80.9,
+      3.4,
+      28.4
+     ],
+     "podlazia": [
+      "vyb",
+      "BB",
+      "BB",
+      "BB"
+     ],
+     "funkcia_1np": "terénna sociálna práca, ambulancia",
+     "etapa": 1,
+     "bytov": 12,
+     "osoby": 54,
+     "plocha_bytov_m2": 664.8,
+     "byty_typ": {
+      "2i-s": 0,
+      "2i": 0,
+      "2i-bb": 0,
+      "3i-m": 6,
+      "3i": 6,
+      "4i": 0
+     },
+     "najvacsi_byt_zakon_m2": 66.0,
+     "priemer_zakon_m2": 59.4,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": false,
+     "univerzalne_byty_potreba": 0
+    },
+    {
+     "kod": "VH",
+     "nazov": "Veľká hala",
+     "stav": "prestavba na vybavenosť (skrátená)",
+     "np": 1,
+     "zastavana_m2": 896.0,
+     "hpp_m2": 896.0,
+     "vyska_m": 6.0,
+     "obd": [
+      7.8,
+      55.8,
+      0.0,
+      18.667
+     ],
+     "podlazia": [
+      "vyb"
+     ],
+     "funkcia_1np": "komunitné centrum, viacúčelová hala (krytá herňa, telocvičňa), dielne, sklad; v etape 0 jedáleň, hygiena a výdaj pomoci",
+     "etapa": 0,
+     "bytov": 0,
+     "osoby": 0,
+     "plocha_bytov_m2": 0.0,
+     "byty_typ": {
+      "2i-s": 0,
+      "2i": 0,
+      "2i-bb": 0,
+      "3i-m": 0,
+      "3i": 0,
+      "4i": 0
+     }
+    },
+    {
+     "kod": "MH",
+     "nazov": "Malá hala",
+     "stav": "prestavba na vybavenosť (skrátená)",
+     "np": 1,
+     "zastavana_m2": 456.3,
+     "hpp_m2": 456.3,
+     "vyska_m": 6.0,
+     "obd": [
+      19.7,
+      55.8,
+      18.667,
+      31.307
+     ],
+     "podlazia": [
+      "vyb"
+     ],
+     "funkcia_1np": "materská škola / detské centrum",
+     "etapa": 1,
+     "bytov": 0,
+     "osoby": 0,
+     "plocha_bytov_m2": 0.0,
+     "byty_typ": {
+      "2i-s": 0,
+      "2i": 0,
+      "2i-bb": 0,
+      "3i-m": 0,
+      "3i": 0,
+      "4i": 0
+     }
+    },
+    {
+     "kod": "N5",
+     "nazov": "Nový bytový dom N5",
+     "stav": "novostavba",
+     "np": 6,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 1949.3,
+     "vyska_m": 18.6,
+     "obd": [
+      0.0,
+      24.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "byty",
+     "etapa": 2,
+     "bytov": 27,
+     "osoby": 113,
+     "plocha_bytov_m2": 1459.2,
+     "byty_typ": {
+      "2i-s": 9,
+      "2i": 4,
+      "2i-bb": 2,
+      "3i-m": 0,
+      "3i": 8,
+      "4i": 4
+     },
+     "najvacsi_byt_zakon_m2": 78.0,
+     "priemer_zakon_m2": 58.0,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": true,
+     "univerzalne_byty_potreba": 5
+    },
+    {
+     "kod": "N4",
+     "nazov": "Nový bytový dom N4",
+     "stav": "novostavba",
+     "np": 6,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 1949.3,
+     "vyska_m": 18.6,
+     "obd": [
+      30.0,
+      54.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "byty",
+     "etapa": 2,
+     "bytov": 27,
+     "osoby": 113,
+     "plocha_bytov_m2": 1459.2,
+     "byty_typ": {
+      "2i-s": 9,
+      "2i": 4,
+      "2i-bb": 2,
+      "3i-m": 0,
+      "3i": 8,
+      "4i": 4
+     },
+     "najvacsi_byt_zakon_m2": 78.0,
+     "priemer_zakon_m2": 58.0,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": true,
+     "univerzalne_byty_potreba": 5
+    },
+    {
+     "kod": "N3",
+     "nazov": "Nový bytový dom N3",
+     "stav": "novostavba",
+     "np": 6,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 1949.3,
+     "vyska_m": 18.6,
+     "obd": [
+      60.0,
+      84.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "byty",
+     "etapa": 2,
+     "bytov": 27,
+     "osoby": 113,
+     "plocha_bytov_m2": 1459.2,
+     "byty_typ": {
+      "2i-s": 9,
+      "2i": 4,
+      "2i-bb": 2,
+      "3i-m": 0,
+      "3i": 8,
+      "4i": 4
+     },
+     "najvacsi_byt_zakon_m2": 78.0,
+     "priemer_zakon_m2": 58.0,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": true,
+     "univerzalne_byty_potreba": 5
+    },
+    {
+     "kod": "N1",
+     "nazov": "Nový bytový dom N1",
+     "stav": "novostavba",
+     "np": 6,
+     "zastavana_m2": 324.88,
+     "hpp_m2": 1949.3,
+     "vyska_m": 18.6,
+     "obd": [
+      99.5,
+      112.6,
+      14.0,
+      38.8
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "byty",
+     "etapa": 3,
+     "bytov": 27,
+     "osoby": 113,
+     "plocha_bytov_m2": 1459.2,
+     "byty_typ": {
+      "2i-s": 9,
+      "2i": 4,
+      "2i-bb": 2,
+      "3i-m": 0,
+      "3i": 8,
+      "4i": 4
+     },
+     "najvacsi_byt_zakon_m2": 78.0,
+     "priemer_zakon_m2": 58.0,
+     "plni_priemer_60": true,
+     "plni_max_80": true,
+     "vytah_povinny": true,
+     "univerzalne_byty_potreba": 5
+    }
+   ],
+   "rezerva": [
+    {
+     "kod": "N2",
+     "stav": "rezervná sekcia (nezapočítaná)",
+     "np": 6,
+     "obd": [
+      99.5,
+      112.6,
+      46.0,
+      70.8
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ]
+    }
+   ],
+   "bytov": 134,
+   "byty_podla_typu": {
+    "2i-s": 42,
+    "2i": 16,
+    "2i-bb": 10,
+    "3i-m": 6,
+    "3i": 44,
+    "4i": 16
+   },
+   "byty_podla_izieb": {
+    "2i": 68,
+    "3i": 50,
+    "4i": 16
+   },
+   "byty_bezbarierove": 10,
+   "byty_bezbarierove_pct": 7.5,
+   "kapacita_osob": 560,
+   "kapacita_osob_max": 694,
+   "osob_na_byt": 4.18,
+   "plocha_bytov_m2": 7231.2,
+   "priemerna_plocha_bytu_m2": 54.0,
+   "plocha_bytu_na_osobu_m2": 12.9,
+   "podlahova_plocha_zakon_m2": 7767.2,
+   "priemer_zakon_m2": 58.0,
+   "zakon_443": {
+    "vsetky_domy_priemer_do_60": true,
+    "vsetky_byty_do_80": true,
+    "najvyssi_priemer_domu_m2": 59.4,
+    "univerzalne_byty_potreba": 20,
+    "domy_s_vytahom": [
+     "N5",
+     "N4",
+     "N3",
+     "N1"
+    ]
+   },
+   "min_stojisk_vyhlaska": 134,
+   "hpp_m2": {
+    "byty": 9754.3,
+    "vybavenost": 1679.8,
+    "obchod": 0.0,
+    "spolu": 11434.1
+   },
+   "hpp_podla_stavu_m2": {
+    "rekonstrukcia": 2284.6,
+    "nadstavba": 0.0,
+    "novostavba": 7797.1,
+    "hala_vybavenost": 1352.3,
+    "hala_obchod": 0.0
+   },
+   "index_podlaznych_ploch": 1.06,
+   "max_np": 6,
+   "zastavana_m2": 3304.2,
+   "zastavanost_pct": 30.6,
+   "spevnene_m2": 2749.6,
+   "ihriska_m2": 1316.0,
+   "ihriska_zoznam": [
+    {
+     "nazov": "detské ihrisko",
+     "plocha_m2": 744.0
+    },
+    {
+     "nazov": "multifunkčné ihrisko",
+     "plocha_m2": 420.0
+    },
+    {
+     "nazov": "ihrisko pre najmenších",
+     "plocha_m2": 152.0
+    }
+   ],
+   "ihriska_na_dieta_m2": 4.4,
+   "ms_zahrada_m2": 275.4,
+   "zelen_m2": 3419.2,
+   "zelen_pct": 31.7,
+   "hustota_osob_na_ha": 519,
+   "vybavenost_hpp_m2": 1679.8,
+   "obchod_m2": 0,
+   "parkovanie": {
+    "miest_navrh": 37,
+    "potreba_byty": 268,
+    "potreba_obchod_odhad": 0,
+    "potreba_spolu": 268,
+    "chyba_miest": 231,
+    "miest_na_byt": 0.28,
+    "plnenie_pct": 13.8,
+    "min_stojisk_vyhlaska_532": 134,
+    "plocha_pre_regulativ_m2_odhad": 6700,
+    "plocha_pre_regulativ_pct_arealu_odhad": 62.1
+   },
+   "odpad_stojiska": 4,
+   "regulativy": {
+    "podlažnosť (max. 8 NP)": {
+     "hodnota": "6 NP",
+     "plni": true
+    },
+    "zastavanosť (max. 50 %)": {
+     "hodnota": "30.6 %",
+     "plni": true
+    },
+    "zeleň (min. 20 %)": {
+     "hodnota": "31.7 %",
+     "plni": true
+    },
+    "parkovanie (2 miesta na byt)": {
+     "hodnota": "37 z 268 miest",
+     "plni": false
+    },
+    "polyfunkčnosť (najmenej 2 funkcie)": {
+     "hodnota": "bývanie + občianska vybavenosť",
+     "plni": true
+    },
+    "bez ustúpeného podlažia": {
+     "hodnota": "hmoty bez ustúpených podlaží",
+     "plni": true
+    },
+    "detské ihrisko v zámere": {
+     "hodnota": "1316 m²",
+     "plni": true
+    },
+    "stojisko na odpad v zámere": {
+     "hodnota": "4 stojiská (odhad)",
+     "plni": true
+    }
+   },
+   "naklady_odhad": {
+    "polozky_eur": {
+     "Rekonštrukcia existujúcich podlaží domov A a B": 1370784,
+     "Novostavby bytových domov": 9356544,
+     "Prestavba hál na vybavenosť": 692783,
+     "Búranie vedľajších objektov": 25000,
+     "Búranie hál": 89955,
+     "Areálové úpravy, siete a prípojky": 472580
+    },
+    "stavebne_spolu_eur": 12007646,
+    "vedlajsie_a_rezerva_eur": 3013919,
+    "spolu_eur": 15021565,
+    "spolu_horny_odhad_eur": 19528034,
+    "na_byt_eur": 112101,
+    "na_byt_horny_eur": 145732,
+    "na_osobu_eur": 26824,
+    "na_m2_plochy_bytov_eur": 2077,
+    "bytove_domy_stavba_eur": 10727328,
+    "bytove_domy_stavba_na_m2_podlahovej_plochy_eur": 1336,
+    "poznamka": "ODHAD. Jednotkové ceny 600 a 1 200 €/m² sú údaje dlžníka bez rozpočtu a ponúk (PDF s. 8, 12, 18). Bez kúpnej ceny areálu, bez dočasných modulov, bez DPH."
+   },
+   "porovnanie_s_potrebou": [
+    {
+     "priemer_osob": 4.0,
+     "pocet_domacnosti": 138,
+     "potreba_bytov_spolu": 140,
+     "ponuka_bytov": 134,
+     "rozdiel_spolu": -6,
+     "rozdiel_podla_typu": {
+      "2i": 8,
+      "3i": -4,
+      "4i": -10
+     }
+    },
+    {
+     "priemer_osob": 4.6,
+     "pocet_domacnosti": 120,
+     "potreba_bytov_spolu": 124,
+     "ponuka_bytov": 134,
+     "rozdiel_spolu": 10,
+     "rozdiel_podla_typu": {
+      "2i": 28,
+      "3i": 2,
+      "4i": -20
+     }
+    },
+    {
+     "priemer_osob": 5.5,
+     "pocet_domacnosti": 100,
+     "potreba_bytov_spolu": 109,
+     "ponuka_bytov": 134,
+     "rozdiel_spolu": 25,
+     "rozdiel_podla_typu": {
+      "2i": 42,
+      "3i": 14,
+      "4i": -31
+     }
+    }
+   ],
+   "odstupy": [
+    {
+     "objekty": "DA – VH",
+     "odstup_m": 12.0,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "DB – VH",
+     "odstup_m": 12.0,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "DB – MH",
+     "odstup_m": 12.0,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "DB – N3",
+     "odstup_m": 29.1,
+     "vyska_protilahlej_steny_m": 12.4,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "DB – N1",
+     "odstup_m": 18.6,
+     "vyska_protilahlej_steny_m": 18.6,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "VH – MH",
+     "odstup_m": 0.0,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": false,
+     "stav": "priliehajú (existujúci stav)"
+    },
+    {
+     "objekty": "VH – N5",
+     "odstup_m": 38.8,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "VH – N4",
+     "odstup_m": 38.8,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "VH – N1",
+     "odstup_m": 43.7,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "MH – N5",
+     "odstup_m": 26.2,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "MH – N4",
+     "odstup_m": 26.2,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "MH – N1",
+     "odstup_m": 43.7,
+     "vyska_protilahlej_steny_m": 6.0,
+     "okna_obytnych_miestnosti": true,
+     "stav": "vyhovuje orientačne (odstup ≥ výška protiľahlej steny)"
+    },
+    {
+     "objekty": "N5 – N4",
+     "odstup_m": 5.2,
+     "vyska_protilahlej_steny_m": 18.6,
+     "okna_obytnych_miestnosti": false,
+     "stav": "štít – štít alebo nebytové steny; požiarne odstupy overí projekt"
+    },
+    {
+     "objekty": "N5 – N3",
+     "odstup_m": 35.2,
+     "vyska_protilahlej_steny_m": 18.6,
+     "okna_obytnych_miestnosti": false,
+     "stav": "štít – štít alebo nebytové steny; požiarne odstupy overí projekt"
+    },
+    {
+     "objekty": "N4 – N3",
+     "odstup_m": 5.2,
+     "vyska_protilahlej_steny_m": 18.6,
+     "okna_obytnych_miestnosti": false,
+     "stav": "štít – štít alebo nebytové steny; požiarne odstupy overí projekt"
+    }
+   ],
+   "dvory": [
+    {
+     "nazov": "dvor pri dome A",
+     "obd": [
+      -4.2,
+      7.8,
+      0.0,
+      18.667
+     ]
+    },
+    {
+     "nazov": "dvor pri dome B",
+     "obd": [
+      55.8,
+      67.8,
+      0.0,
+      31.307
+     ]
+    }
+   ],
+   "zburana_plocha_hal_m2": 599.7,
+   "cas": {
+    "byty_od_mes": 16,
+    "popis": "dočasné bývanie v areáli do 3 mes.; prvé trvalé byty v 16. mes., posledné v 38. mes."
+   },
+   "etapy": [
+    {
+     "kod": 0,
+     "nazov": "Etapa 0 – dočasné bývanie",
+     "od_mes": 0,
+     "do_mes": 3,
+     "popis": "120 modulov v dvoch úrovniach na dvore za domom B; hygiena, jedáleň, výdaj pomoci, učebne a sociálna práca vo veľkej hale; búranie vedľajších objektov",
+     "bytov_hotovych": 0,
+     "objekty": [
+      "VH"
+     ],
+     "bytov_v_etape": 0,
+     "osob_v_etape": 0,
+     "osob_v_trvalych_bytoch": 0,
+     "osob_v_moduloch": 550,
+     "modulov_potrebnych": 120
+    },
+    {
+     "kod": 1,
+     "nazov": "Etapa 1 – rekonštrukcia domov A a B, materská škola",
+     "od_mes": 0,
+     "do_mes": 16,
+     "popis": "projekt a povolenie 6 mes., rekonštrukcia existujúcich podlaží 10 mes.; prvé trvalé byty, ambulancia a terénna sociálna práca v dome B, materská škola v malej hale, komunitné centrum vo veľkej hale",
+     "bytov_hotovych": 26,
+     "objekty": [
+      "DA",
+      "DB",
+      "MH"
+     ],
+     "bytov_v_etape": 26,
+     "osob_v_etape": 108,
+     "osob_v_trvalych_bytoch": 108,
+     "osob_v_moduloch": 442,
+     "modulov_potrebnych": 97
+    },
+    {
+     "kod": 2,
+     "nazov": "Etapa 2 – nové domy N3, N4, N5",
+     "od_mes": 6,
+     "do_mes": 24,
+     "popis": "tri nové sekcie na východnej strane areálu (mimo zóny modulov); po dokončení sa odstráni väčšina modulov",
+     "bytov_hotovych": 107,
+     "objekty": [
+      "N3",
+      "N4",
+      "N5"
+     ],
+     "bytov_v_etape": 81,
+     "osob_v_etape": 339,
+     "osob_v_trvalych_bytoch": 447,
+     "osob_v_moduloch": 103,
+     "modulov_potrebnych": 23
+    },
+    {
+     "kod": 3,
+     "nazov": "Etapa 3 – nový dom N1, dokončenie areálu",
+     "od_mes": 24,
+     "do_mes": 38,
+     "popis": "zvyšné moduly sa sústredia do severovýchodného rohu, na uvoľnenej ploche vznikne N1; po nasťahovaní odstránenie modulov, ihriská a zeleň",
+     "bytov_hotovych": 134,
+     "objekty": [
+      "N1"
+     ],
+     "bytov_v_etape": 27,
+     "osob_v_etape": 113,
+     "osob_v_trvalych_bytoch": 560,
+     "osob_v_moduloch": 0,
+     "modulov_potrebnych": 0
+    }
+   ],
+   "docasne_moduly_v_areali": true
+  }
+ },
+ "moduly": {
+  "pocet_modulov": 120,
+  "rozmer_m": [
+   6.06,
+   2.44
+  ],
+  "plocha_modulu_m2": 14.8,
+  "podlazia": 2,
+  "pocet_stop": 60,
+  "zastavana_plocha_modulov_m2": 887.2,
+  "zona_etapa_0_m2": 1365.3,
+  "vyuzitie_zony_pct": 65.0,
+  "zona_etapa_3_m2": 666.0,
+  "plocha_na_osobu_m2": 3.2,
+  "poznamka": "odhad – typ, rozmery a zostavu modulov určí dodávka štátu; odstupy a požiarna bezpečnosť sa overia v projekte"
+ }
+}

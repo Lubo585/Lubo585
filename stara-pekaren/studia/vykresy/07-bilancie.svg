@@ -1,0 +1,667 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1190.551181pt" height="841.889764pt" viewBox="0 0 1190.551181 841.889764" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T16:28:24.059732</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 841.889764 
+L 1190.551181 841.889764 
+L 1190.551181 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 17.007874 824.88189 
+L 1173.543307 824.88189 
+L 1173.543307 17.007874 
+L 17.007874 17.007874 
+L 17.007874 824.88189 
+z
+" clip-path="url(#p0dae569435)" style="fill: none; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 28.346457 91.275591 
+L 1162.204724 91.275591 
+L 1162.204724 70.299213 
+L 28.346457 70.299213 
+z
+" clip-path="url(#p0dae569435)" style="fill: #222222"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 28.346457 109.984252 
+L 1162.204724 109.984252 
+L 1162.204724 95.244094 
+L 28.346457 95.244094 
+z
+" clip-path="url(#p0dae569435)" style="fill: #e6e6e6"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 28.346457 141.165354 
+L 1162.204724 141.165354 
+L 1162.204724 125.858268 
+L 28.346457 125.858268 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 28.346457 172.062992 
+L 1162.204724 172.062992 
+L 1162.204724 156.755906 
+L 28.346457 156.755906 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 28.346457 202.96063 
+L 1162.204724 202.96063 
+L 1162.204724 187.653543 
+L 28.346457 187.653543 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 28.346457 233.858268 
+L 1162.204724 233.858268 
+L 1162.204724 218.551181 
+L 28.346457 218.551181 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 28.346457 249.023622 
+L 1162.204724 249.023622 
+L 1162.204724 234.283465 
+L 28.346457 234.283465 
+z
+" clip-path="url(#p0dae569435)" style="fill: #e6e6e6"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 28.346457 264.755906 
+L 1162.204724 264.755906 
+L 1162.204724 249.448819 
+L 28.346457 249.448819 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 28.346457 295.653543 
+L 1162.204724 295.653543 
+L 1162.204724 280.346457 
+L 28.346457 280.346457 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 28.346457 326.551181 
+L 1162.204724 326.551181 
+L 1162.204724 311.244094 
+L 28.346457 311.244094 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 28.346457 357.448819 
+L 1162.204724 357.448819 
+L 1162.204724 342.141732 
+L 28.346457 342.141732 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 28.346457 388.062992 
+L 1162.204724 388.062992 
+L 1162.204724 373.322835 
+L 28.346457 373.322835 
+z
+" clip-path="url(#p0dae569435)" style="fill: #e6e6e6"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 28.346457 419.244094 
+L 1162.204724 419.244094 
+L 1162.204724 403.937008 
+L 28.346457 403.937008 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 28.346457 449.858268 
+L 1162.204724 449.858268 
+L 1162.204724 435.11811 
+L 28.346457 435.11811 
+z
+" clip-path="url(#p0dae569435)" style="fill: #e6e6e6"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 28.346457 481.03937 
+L 1162.204724 481.03937 
+L 1162.204724 465.732283 
+L 28.346457 465.732283 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 28.346457 511.937008 
+L 1162.204724 511.937008 
+L 1162.204724 496.629921 
+L 28.346457 496.629921 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 28.346457 542.834646 
+L 1162.204724 542.834646 
+L 1162.204724 527.527559 
+L 28.346457 527.527559 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 28.346457 573.732283 
+L 1162.204724 573.732283 
+L 1162.204724 558.425197 
+L 28.346457 558.425197 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 28.346457 604.629921 
+L 1162.204724 604.629921 
+L 1162.204724 589.322835 
+L 28.346457 589.322835 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 28.346457 619.795276 
+L 1162.204724 619.795276 
+L 1162.204724 605.055118 
+L 28.346457 605.055118 
+z
+" clip-path="url(#p0dae569435)" style="fill: #e6e6e6"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 28.346457 635.527559 
+L 1162.204724 635.527559 
+L 1162.204724 620.220472 
+L 28.346457 620.220472 
+z
+" clip-path="url(#p0dae569435)" style="fill: #f7f7f7"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 955.275591 650.976378 
+L 1162.204724 650.976378 
+L 1162.204724 70.299213 
+L 955.275591 70.299213 
+L 955.275591 650.976378 
+z
+" clip-path="url(#p0dae569435)" style="fill: none; stroke: #1a6b2a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="44.414043" transform="rotate(-0 34.015748 44.414043)">Bilancie variantov</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #444444" x="34.015748" y="60.656623" transform="rotate(-0 34.015748 60.656623)">Výmera areálu 10 789 m² (PDF s. 4); regulatívy podľa potvrdenia MsÚ z 9. 1. 2026. Všetky hodnoty sú výstup skriptu vypocet/kapacita.py; náklady sú odhad bez DPH, bez kúpnej ceny areálu a bez dočasných modulov.</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="34.015748" y="83.55205" transform="rotate(-0 34.015748 83.55205)">Ukazovateľ</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="640.629921" y="83.55205" transform="rotate(-0 640.629921 83.55205)">Variant A</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="850.393701" y="83.55205" transform="rotate(-0 850.393701 83.55205)">Variant B</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="1060.15748" y="83.55205" transform="rotate(-0 1060.15748 83.55205)">Variant C (odporúčaný)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 6.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="105.015052" transform="rotate(-0 34.015748 105.015052)">PROGRAM</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="120.536625" transform="rotate(-0 34.015748 120.536625)">Počet bytov</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="120.536625" transform="rotate(-0 640.629921 120.536625)">121</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="120.536625" transform="rotate(-0 850.393701 120.536625)">138</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="120.536625" transform="rotate(-0 1060.15748 120.536625)">134</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="135.985444" transform="rotate(-0 34.015748 135.985444)">  z toho 2-izbové / 3-izbové / 4-izbové</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="135.985444" transform="rotate(-0 640.629921 135.985444)">53 / 46 / 22</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="135.985444" transform="rotate(-0 850.393701 135.985444)">70 / 48 / 20</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="135.985444" transform="rotate(-0 1060.15748 135.985444)">68 / 50 / 16</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="151.434263" transform="rotate(-0 34.015748 151.434263)">  bezbariérové byty (prízemie)</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="151.434263" transform="rotate(-0 640.629921 151.434263)">4</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="151.434263" transform="rotate(-0 850.393701 151.434263)">8</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="151.434263" transform="rotate(-0 1060.15748 151.434263)">10</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="166.883082" transform="rotate(-0 34.015748 166.883082)">Kapacita – osoby (bežné / najvyššie obsadenie)</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="166.883082" transform="rotate(-0 640.629921 166.883082)">531 / 652</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="166.883082" transform="rotate(-0 850.393701 166.883082)">584 / 722</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="166.883082" transform="rotate(-0 1060.15748 166.883082)">560 / 694</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="182.331901" transform="rotate(-0 34.015748 182.331901)">Rozdiel oproti cieľu 550 osôb</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="182.331901" transform="rotate(-0 640.629921 182.331901)">-19</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="182.331901" transform="rotate(-0 850.393701 182.331901)">+34</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="182.331901" transform="rotate(-0 1060.15748 182.331901)">+10</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="197.780719" transform="rotate(-0 34.015748 197.780719)">Priemerná podlahová plocha bytu s balkónom (limit 60 m²)</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="197.780719" transform="rotate(-0 640.629921 197.780719)">59,2 m²</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="197.780719" transform="rotate(-0 850.393701 197.780719)">58,2 m²</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="197.780719" transform="rotate(-0 1060.15748 197.780719)">58,0 m²</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="213.229538" transform="rotate(-0 34.015748 213.229538)">Občianska vybavenosť – podlažná plocha</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="213.229538" transform="rotate(-0 640.629921 213.229538)">1 305 m²</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="213.229538" transform="rotate(-0 850.393701 213.229538)">1 302 m²</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="213.229538" transform="rotate(-0 1060.15748 213.229538)">1 680 m²</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="228.678357" transform="rotate(-0 34.015748 228.678357)">Obchod v halách</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="228.678357" transform="rotate(-0 640.629921 228.678357)">1 952 m²</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="228.678357" transform="rotate(-0 850.393701 228.678357)">–</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="228.678357" transform="rotate(-0 1060.15748 228.678357)">–</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 6.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="244.054422" transform="rotate(-0 34.015748 244.054422)">PLOCHY</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="259.575995" transform="rotate(-0 34.015748 259.575995)">Podlažná plocha spolu</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="259.575995" transform="rotate(-0 640.629921 259.575995)">12 369 m²</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="259.575995" transform="rotate(-0 850.393701 259.575995)">11 381 m²</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="259.575995" transform="rotate(-0 1060.15748 259.575995)">11 434 m²</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="275.024814" transform="rotate(-0 34.015748 275.024814)">Zastavaná plocha · zastavanosť (limit 50 %)</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="275.024814" transform="rotate(-0 640.629921 275.024814)">3 254 m² · 30,2 %</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="275.024814" transform="rotate(-0 850.393701 275.024814)">2 602 m² · 24,1 %</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="275.024814" transform="rotate(-0 1060.15748 275.024814)">3 304 m² · 30,6 %</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="290.473633" transform="rotate(-0 34.015748 290.473633)">Zeleň (limit najmenej 20 %)</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="290.473633" transform="rotate(-0 640.629921 290.473633)">3 136 m² · 29,1 %</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="290.473633" transform="rotate(-0 850.393701 290.473633)">4 206 m² · 39,0 %</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="290.473633" transform="rotate(-0 1060.15748 290.473633)">3 419 m² · 31,7 %</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="305.922452" transform="rotate(-0 34.015748 305.922452)">Spevnené plochy</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="305.922452" transform="rotate(-0 640.629921 305.922452)">3 810 m²</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="305.922452" transform="rotate(-0 850.393701 305.922452)">2 871 m²</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="305.922452" transform="rotate(-0 1060.15748 305.922452)">2 750 m²</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="321.371271" transform="rotate(-0 34.015748 321.371271)">Ihriská a pobytové plochy · na dieťa</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="321.371271" transform="rotate(-0 640.629921 321.371271)">589 m² · 2,0 m²</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="321.371271" transform="rotate(-0 850.393701 321.371271)">1 111 m² · 3,7 m²</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="321.371271" transform="rotate(-0 1060.15748 321.371271)">1 316 m² · 4,4 m²</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="336.82009" transform="rotate(-0 34.015748 336.82009)">Záhrada materskej školy</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="336.82009" transform="rotate(-0 640.629921 336.82009)">–</text>
+   </g>
+   <g id="text_63">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="336.82009" transform="rotate(-0 850.393701 336.82009)">541 m²</text>
+   </g>
+   <g id="text_64">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="336.82009" transform="rotate(-0 1060.15748 336.82009)">275 m²</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="352.268908" transform="rotate(-0 34.015748 352.268908)">Najviac podlaží (limit 8)</text>
+   </g>
+   <g id="text_66">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="352.268908" transform="rotate(-0 640.629921 352.268908)">8 NP</text>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="352.268908" transform="rotate(-0 850.393701 352.268908)">5 NP</text>
+   </g>
+   <g id="text_68">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="352.268908" transform="rotate(-0 1060.15748 352.268908)">6 NP</text>
+   </g>
+   <g id="text_69">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="367.717727" transform="rotate(-0 34.015748 367.717727)">Hustota</text>
+   </g>
+   <g id="text_70">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="367.717727" transform="rotate(-0 640.629921 367.717727)">492 osôb/ha</text>
+   </g>
+   <g id="text_71">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="367.717727" transform="rotate(-0 850.393701 367.717727)">541 osôb/ha</text>
+   </g>
+   <g id="text_72">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="367.717727" transform="rotate(-0 1060.15748 367.717727)">519 osôb/ha</text>
+   </g>
+   <g id="text_73">
+    <text style="font-weight: 700; font-size: 6.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="383.093792" transform="rotate(-0 34.015748 383.093792)">PARKOVANIE</text>
+   </g>
+   <g id="text_74">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="398.615365" transform="rotate(-0 34.015748 398.615365)">Navrhnuté miesta · na byt</text>
+   </g>
+   <g id="text_75">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="398.615365" transform="rotate(-0 640.629921 398.615365)">115 · 0,95</text>
+   </g>
+   <g id="text_76">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="398.615365" transform="rotate(-0 850.393701 398.615365)">42 · 0,30</text>
+   </g>
+   <g id="text_77">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="398.615365" transform="rotate(-0 1060.15748 398.615365)">37 · 0,28</text>
+   </g>
+   <g id="text_78">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="414.064184" transform="rotate(-0 34.015748 414.064184)">Potreba podľa regulatívu mesta (2 na byt; A aj obchod – odhad)</text>
+   </g>
+   <g id="text_79">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="414.064184" transform="rotate(-0 640.629921 414.064184)">323</text>
+   </g>
+   <g id="text_80">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="414.064184" transform="rotate(-0 850.393701 414.064184)">276</text>
+   </g>
+   <g id="text_81">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="414.064184" transform="rotate(-0 1060.15748 414.064184)">268</text>
+   </g>
+   <g id="text_82">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="429.513003" transform="rotate(-0 34.015748 429.513003)">Chýba do regulatívu</text>
+   </g>
+   <g id="text_83">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="429.513003" transform="rotate(-0 640.629921 429.513003)">208</text>
+   </g>
+   <g id="text_84">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="429.513003" transform="rotate(-0 850.393701 429.513003)">234</text>
+   </g>
+   <g id="text_85">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="429.513003" transform="rotate(-0 1060.15748 429.513003)">231</text>
+   </g>
+   <g id="text_86">
+    <text style="font-weight: 700; font-size: 6.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="444.889068" transform="rotate(-0 34.015748 444.889068)">NÁKLADY – ODHAD, BEZ DPH</text>
+   </g>
+   <g id="text_87">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="460.410641" transform="rotate(-0 34.015748 460.410641)">Rekonštrukcia existujúcich podlaží (600 €/m²)</text>
+   </g>
+   <g id="text_88">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="460.410641" transform="rotate(-0 640.629921 460.410641)">1 370 784 €</text>
+   </g>
+   <g id="text_89">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="460.410641" transform="rotate(-0 850.393701 460.410641)">1 370 784 €</text>
+   </g>
+   <g id="text_90">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="460.410641" transform="rotate(-0 1060.15748 460.410641)">1 370 784 €</text>
+   </g>
+   <g id="text_91">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="475.85946" transform="rotate(-0 34.015748 475.85946)">Nadstavba (1 200 €/m²) a statika nadstavby</text>
+   </g>
+   <g id="text_92">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="475.85946" transform="rotate(-0 640.629921 475.85946)">4 206 305 €</text>
+   </g>
+   <g id="text_93">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="475.85946" transform="rotate(-0 850.393701 475.85946)">–</text>
+   </g>
+   <g id="text_94">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="475.85946" transform="rotate(-0 1060.15748 475.85946)">–</text>
+   </g>
+   <g id="text_95">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="491.308278" transform="rotate(-0 34.015748 491.308278)">Novostavby bytových domov (1 200 €/m²)</text>
+   </g>
+   <g id="text_96">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="491.308278" transform="rotate(-0 640.629921 491.308278)">6 237 696 €</text>
+   </g>
+   <g id="text_97">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="491.308278" transform="rotate(-0 850.393701 491.308278)">10 915 968 €</text>
+   </g>
+   <g id="text_98">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="491.308278" transform="rotate(-0 1060.15748 491.308278)">9 356 544 €</text>
+   </g>
+   <g id="text_99">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="506.757097" transform="rotate(-0 34.015748 506.757097)">Haly (sanácia / prestavba na vybavenosť)</text>
+   </g>
+   <g id="text_100">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="506.757097" transform="rotate(-0 640.629921 506.757097)">1 000 010 €</text>
+   </g>
+   <g id="text_101">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="506.757097" transform="rotate(-0 850.393701 506.757097)">–</text>
+   </g>
+   <g id="text_102">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="506.757097" transform="rotate(-0 1060.15748 506.757097)">692 783 €</text>
+   </g>
+   <g id="text_103">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="522.205916" transform="rotate(-0 34.015748 522.205916)">Búranie (vedľajšie objekty, haly)</text>
+   </g>
+   <g id="text_104">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="522.205916" transform="rotate(-0 640.629921 522.205916)">25 000 €</text>
+   </g>
+   <g id="text_105">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="522.205916" transform="rotate(-0 850.393701 522.205916)">317 800 €</text>
+   </g>
+   <g id="text_106">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="522.205916" transform="rotate(-0 1060.15748 522.205916)">114 955 €</text>
+   </g>
+   <g id="text_107">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="537.654735" transform="rotate(-0 34.015748 537.654735)">Areálové úpravy, siete a prípojky</text>
+   </g>
+   <g id="text_108">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="537.654735" transform="rotate(-0 640.629921 537.654735)">472 580 €</text>
+   </g>
+   <g id="text_109">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="537.654735" transform="rotate(-0 850.393701 537.654735)">472 580 €</text>
+   </g>
+   <g id="text_110">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="537.654735" transform="rotate(-0 1060.15748 537.654735)">472 580 €</text>
+   </g>
+   <g id="text_111">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="553.103554" transform="rotate(-0 34.015748 553.103554)">Projekt, dozor, riadenie a rezerva</text>
+   </g>
+   <g id="text_112">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="553.103554" transform="rotate(-0 640.629921 553.103554)">3 341 406 €</text>
+   </g>
+   <g id="text_113">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="553.103554" transform="rotate(-0 850.393701 553.103554)">3 282 360 €</text>
+   </g>
+   <g id="text_114">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="553.103554" transform="rotate(-0 1060.15748 553.103554)">3 013 919 €</text>
+   </g>
+   <g id="text_115">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="568.552373" transform="rotate(-0 34.015748 568.552373)">Spolu (dolný odhad)</text>
+   </g>
+   <g id="text_116">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="568.552373" transform="rotate(-0 640.629921 568.552373)">16 653 781 €</text>
+   </g>
+   <g id="text_117">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="568.552373" transform="rotate(-0 850.393701 568.552373)">16 359 492 €</text>
+   </g>
+   <g id="text_118">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="568.552373" transform="rotate(-0 1060.15748 568.552373)">15 021 565 €</text>
+   </g>
+   <g id="text_119">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="584.001192" transform="rotate(-0 34.015748 584.001192)">Spolu (horný odhad +30 %)</text>
+   </g>
+   <g id="text_120">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="584.001192" transform="rotate(-0 640.629921 584.001192)">21 649 915 €</text>
+   </g>
+   <g id="text_121">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="584.001192" transform="rotate(-0 850.393701 584.001192)">21 267 340 €</text>
+   </g>
+   <g id="text_122">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="584.001192" transform="rotate(-0 1060.15748 584.001192)">19 528 034 €</text>
+   </g>
+   <g id="text_123">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="599.450011" transform="rotate(-0 34.015748 599.450011)">Na byt (dolný – horný odhad)</text>
+   </g>
+   <g id="text_124">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="599.450011" transform="rotate(-0 640.629921 599.450011)">137 635 – 178 925 €</text>
+   </g>
+   <g id="text_125">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="599.450011" transform="rotate(-0 850.393701 599.450011)">118 547 – 154 111 €</text>
+   </g>
+   <g id="text_126">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="599.450011" transform="rotate(-0 1060.15748 599.450011)">112 101 – 145 732 €</text>
+   </g>
+   <g id="text_127">
+    <text style="font-weight: 700; font-size: 6.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="614.826076" transform="rotate(-0 34.015748 614.826076)">ČAS</text>
+   </g>
+   <g id="text_128">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="630.347649" transform="rotate(-0 34.015748 630.347649)">Prvé trvalé byty (mesiac od rozhodnutia)</text>
+   </g>
+   <g id="text_129">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="630.347649" transform="rotate(-0 640.629921 630.347649)">24.</text>
+   </g>
+   <g id="text_130">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="630.347649" transform="rotate(-0 850.393701 630.347649)">25.</text>
+   </g>
+   <g id="text_131">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="630.347649" transform="rotate(-0 1060.15748 630.347649)">16.</text>
+   </g>
+   <g id="text_132">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="34.015748" y="645.796467" transform="rotate(-0 34.015748 645.796467)">Dočasné bývanie v areáli</text>
+   </g>
+   <g id="text_133">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="640.629921" y="645.796467" transform="rotate(-0 640.629921 645.796467)">nie – mimo areálu</text>
+   </g>
+   <g id="text_134">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="850.393701" y="645.796467" transform="rotate(-0 850.393701 645.796467)">nie – mimo areálu</text>
+   </g>
+   <g id="text_135">
+    <text style="font-size: 6.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle" x="1060.15748" y="645.796467" transform="rotate(-0 1060.15748 645.796467)">áno – moduly</text>
+   </g>
+   <g id="text_136">
+    <text style="font-size: 5.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #555555" x="34.015748" y="661.448446" transform="rotate(-0 34.015748 661.448446)">Zdroje jednotkových cien: 600 a 1 200 €/m² sú údaje dlžníka bez rozpočtu a ponúk (PDF s. 8, 12, 18) – len referencia; statika 685 025 €, haly do 1 000 000 €, búranie do 25 000 €, areál a siete 472 580 €</text>
+   </g>
+   <g id="text_137">
+    <text style="font-size: 5.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #555555" x="34.015748" y="671.936635" transform="rotate(-0 34.015748 671.936635)">(PDF s. 12); novostavba 1 200 €/m² a búranie hál 150 €/m² sú odhad štúdie; vedľajšie náklady a rezerva 25,1 % stavebných nákladov podľa pomeru v PDF s. 12.</text>
+   </g>
+   <g id="patch_25">
+    <path d="M 748.346457 824.88189 
+L 1173.543307 824.88189 
+L 1173.543307 728.503937 
+L 748.346457 728.503937 
+z
+" clip-path="url(#p0dae569435)" style="fill: #ffffff; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 748.346457 751.181102 
+L 1173.543307 751.181102 
+L 1173.543307 728.503937 
+L 748.346457 728.503937 
+z
+" clip-path="url(#p0dae569435)" style="fill: #222222; stroke: #222222; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_138">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="960.944882" y="742.607168" transform="rotate(-0 960.944882 742.607168)">HMOTOVÁ ŠTÚDIA – NIE JE PROJEKTOVÁ DOKUMENTÁCIA</text>
+   </g>
+   <g id="text_139">
+    <text style="font-size: 7.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="756.850394" y="769.463548" transform="rotate(-0 756.850394 769.463548)">Sociálne nájomné bývanie – areál Levočská 11, Stará Ľubovňa</text>
+   </g>
+   <g id="text_140">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="756.850394" y="789.01643" transform="rotate(-0 756.850394 789.01643)">Tabuľka bilancií – varianty A, B, C</text>
+   </g>
+   <g id="text_141">
+    <text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="756.850394" y="806.524652" transform="rotate(-0 756.850394 806.524652)">Výkres č. 7   ·   –   ·   12/2026</text>
+   </g>
+   <g id="text_142">
+    <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #555555" x="756.850394" y="819.127499" transform="rotate(-0 756.850394 819.127499)">Hranica areálu a polohy budov sú orientačné (OpenStreetMap, výmera podľa LV).</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0dae569435">
+   <rect x="0" y="0" width="1190.551181" height="841.889764"/>
+  </clipPath>
+ </defs>
+</svg>

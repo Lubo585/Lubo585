@@ -1,0 +1,29 @@
+{
+ "stiahnute": "2026-12-03",
+ "stred_wgs84": [
+  49.295802,
+  20.690476
+ ],
+ "zaznam": [
+  {
+   "subor": "sat-01-areal.png",
+   "url": "https://www.google.com/maps/@49.295802,20.690476,350m/data=!3m1!1e3",
+   "prava": "Snímky © 2026 Airbus, CNES / Airbus, Eurosense/Geodis Slovakia, Maxar Technologies, Údaje máp © 2026"
+  },
+  {
+   "subor": "sat-02-okolie.png",
+   "url": "https://www.google.com/maps/@49.295802,20.690476,1400m/data=!3m1!1e3",
+   "prava": "Snímky © 2026 Airbus, CNES / Airbus, Eurosense/Geodis Slovakia, Maxar Technologies, Údaje máp © 2026 Google"
+  },
+  {
+   "subor": "sat-03-detail.png",
+   "url": "https://www.google.com/maps/@49.295802,20.690476,170m/data=!3m1!1e3",
+   "prava": "Snímky © 2026 Airbus, CNES / Airbus, Maxar Technologies, Údaje máp © 2026 Google"
+  },
+  {
+   "subor": "sat-04-mesto.png",
+   "url": "https://www.google.com/maps/@49.295802,20.690476,4000m/data=!3m1!1e3",
+   "prava": "Snímky © 2026 Airbus, CNES / Airbus, Eurosense/Geodis Slovakia, Landsat / Copernicus, Maxar Technologies, Údaje máp © 2026 Google"
+  }
+ ]
+}

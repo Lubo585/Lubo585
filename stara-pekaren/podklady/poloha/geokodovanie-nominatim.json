@@ -1,0 +1,283 @@
+{
+ "Tatranská 21, Stará Ľubovňa": [
+  {
+   "lat": 49.2970961,
+   "lon": 20.6802493,
+   "name": "1067/21, Tatranská, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "yes",
+   "cat": "building",
+   "osm": "w1160409640"
+  }
+ ],
+ "Vsetínska 36, Stará Ľubovňa": [
+  {
+   "lat": 49.2931545,
+   "lon": 20.6777343,
+   "name": "1038/36, Vsetínska, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "yes",
+   "cat": "building",
+   "osm": "w62039337"
+  }
+ ],
+ "Komenského 8, Stará Ľubovňa": [
+  {
+   "lat": 49.2969971,
+   "lon": 20.678826,
+   "name": "1071/8, Komenského, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "school",
+   "cat": "building",
+   "osm": "w62038580"
+  }
+ ],
+ "Za vodou 14, Stará Ľubovňa": [
+  {
+   "lat": 49.2977396,
+   "lon": 20.6922204,
+   "name": "1298/14, Za Vodou, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "yes",
+   "cat": "building",
+   "osm": "w62035895"
+  }
+ ],
+ "Štúrova 3, Stará Ľubovňa": [
+  {
+   "lat": 49.2945235,
+   "lon": 20.6877269,
+   "name": "383/3, Štúrova, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "yes",
+   "cat": "building",
+   "osm": "w62037638"
+  }
+ ],
+ "Levočská 22, Stará Ľubovňa": [
+  {
+   "lat": 49.2935166,
+   "lon": 20.6888628,
+   "name": "356/22, Levočská, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "yes",
+   "cat": "building",
+   "osm": "w62037682"
+  }
+ ],
+ "Levočská 24, Stará Ľubovňa": [
+  {
+   "lat": 49.3012793,
+   "lon": 20.6896615,
+   "name": "Levočská, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "residential",
+   "cat": "highway",
+   "osm": "w26823090"
+  },
+  {
+   "lat": 49.2980875,
+   "lon": 20.6985984,
+   "name": "Levočská, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "tertiary",
+   "cat": "highway",
+   "osm": "w1243491384"
+  }
+ ],
+ "Levočská 40, Stará Ľubovňa": [
+  {
+   "lat": 49.287685,
+   "lon": 20.6889316,
+   "name": "374/40, Levočská, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "yes",
+   "cat": "building",
+   "osm": "w62037817"
+  }
+ ],
+ "Levočská 6, Stará Ľubovňa": [
+  {
+   "lat": 49.2998619,
+   "lon": 20.6894556,
+   "name": "Základná škola Levočská, 340/6, Levočská, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "school",
+   "cat": "amenity",
+   "osm": "w62037099"
+  }
+ ],
+ "Okružná 9, Stará Ľubovňa": [
+  {
+   "lat": 49.2984603,
+   "lon": 20.6856873,
+   "name": "838/9, Okružná, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "yes",
+   "cat": "building",
+   "osm": "w62036788"
+  }
+ ],
+ "Farbiarska 35, Stará Ľubovňa": [
+  {
+   "lat": 49.3031937,
+   "lon": 20.6884126,
+   "name": "35/7, Farbiarska, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "office",
+   "cat": "building",
+   "osm": "w1027669842"
+  },
+  {
+   "lat": 49.3034756,
+   "lon": 20.6918648,
+   "name": "56/35, Farbiarska, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "yes",
+   "cat": "building",
+   "osm": "w62035131"
+  }
+ ],
+ "Farbiarska 57, Stará Ľubovňa": [
+  {
+   "lat": 49.3030404,
+   "lon": 20.6880948,
+   "name": "1653/57, Farbiarska, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "office",
+   "cat": "building",
+   "osm": "w62035140"
+  },
+  {
+   "lat": 49.303511,
+   "lon": 20.6919863,
+   "name": "57/37, Farbiarska, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "yes",
+   "cat": "building",
+   "osm": "w62035215"
+  }
+ ],
+ "Levočská 7, Stará Ľubovňa": [
+  {
+   "lat": 49.3001692,
+   "lon": 20.6904397,
+   "name": "341/7, Levočská, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "retail",
+   "cat": "building",
+   "osm": "w62036396"
+  }
+ ],
+ "Levočská 11, Stará Ľubovňa": [
+  {
+   "lat": 49.2957609,
+   "lon": 20.6902658,
+   "name": "345/11, Levočská, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "yes",
+   "cat": "building",
+   "osm": "w62036930"
+  }
+ ],
+ "Námestie gen. Štefánika 1, Stará Ľubovňa": [
+  {
+   "lat": 49.2993438,
+   "lon": 20.6870905,
+   "name": "526/1, Námestie gen. Štefánika, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "office",
+   "cat": "building",
+   "osm": "w62036802"
+  }
+ ],
+ "Továrenská 1, Stará Ľubovňa": [
+  {
+   "lat": 49.3079346,
+   "lon": 20.6830861,
+   "name": "821/1, Továrenská, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "yes",
+   "cat": "building",
+   "osm": "w61905161"
+  }
+ ],
+ "Námestie svätého Mikuláša, Stará Ľubovňa": [],
+ "Obrancov mieru 3, Stará Ľubovňa": [
+  {
+   "lat": 49.2975195,
+   "lon": 20.687879,
+   "name": "510/3, Obrancov mieru, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "yes",
+   "cat": "building",
+   "osm": "w62036841"
+  }
+ ],
+ "Kolačkov 31, Kolačkov": [
+  {
+   "lat": 49.2625789,
+   "lon": 20.6287093,
+   "name": "Kolačkov, okres Stará Ľubovňa, Prešovský kraj, 065 11, Slovensko",
+   "type": "village",
+   "cat": "place",
+   "osm": "n26037487"
+  }
+ ],
+ "Kolačkov, okres Stará Ľubovňa": [
+  {
+   "lat": 49.2625789,
+   "lon": 20.6287093,
+   "name": "Kolačkov, okres Stará Ľubovňa, Prešovský kraj, Slovensko",
+   "type": "administrative",
+   "cat": "boundary",
+   "osm": "r2276218"
+  },
+  {
+   "lat": 49.2625789,
+   "lon": 20.6287093,
+   "name": "Kolačkov, okres Stará Ľubovňa, Prešovský kraj, 065 11, Slovensko",
+   "type": "village",
+   "cat": "place",
+   "osm": "n26037487"
+  }
+ ],
+ "17. novembra 6, Stará Ľubovňa": [
+  {
+   "lat": 49.3021221,
+   "lon": 20.6861732,
+   "name": "537/6, 17. novembra, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "school",
+   "cat": "building",
+   "osm": "w839469268"
+  },
+  {
+   "lat": 49.3018022,
+   "lon": 20.6858535,
+   "name": "541/6, 17. novembra, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "school",
+   "cat": "building",
+   "osm": "w867057333"
+  }
+ ],
+ "Jarmočná 108, Stará Ľubovňa": [
+  {
+   "lat": 49.304376,
+   "lon": 20.6994843,
+   "name": "Stredná odborná škola hotelových služieb a remesiel, 253/108, Jarmočná, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "school",
+   "cat": "amenity",
+   "osm": "w62035165"
+  }
+ ],
+ "Podsadek 140, Stará Ľubovňa": [
+  {
+   "lat": 49.308707,
+   "lon": 20.7078368,
+   "name": "Základná škola Podsadek, 1245/140, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "school",
+   "cat": "amenity",
+   "osm": "w706128601"
+  }
+ ],
+ "Mierová 90, Stará Ľubovňa": [
+  {
+   "lat": 49.298527,
+   "lon": 20.6819936,
+   "name": "1284/90, Mierová, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "yes",
+   "cat": "building",
+   "osm": "w62038604"
+  }
+ ],
+ "Obrancov mieru 23, Stará Ľubovňa": [
+  {
+   "lat": 49.2976752,
+   "lon": 20.6886654,
+   "name": "Poliklinika, 1500/23, Obrancov mieru, Podsadek, Stará Ľubovňa, okres Stará Ľubovňa, Prešovský kraj, 064 01, Slovensko",
+   "type": "hospital",
+   "cat": "building",
+   "osm": "w62036829"
+  }
+ ]
+}

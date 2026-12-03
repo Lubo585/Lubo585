@@ -1,0 +1,121 @@
+{
+ "deti_6_14": {
+  "hodnota": 156,
+  "vypocet": "deti 6–9 + deti 10–14 (kapacita.json, deti_podla_veku)"
+ },
+ "zs_levocska_po_prichode": {
+  "hodnota": 467,
+  "vypocet": "žiaci ZŠ Levočská 6 + deti 6–14"
+ },
+ "zs_levocska_narast_pct": {
+  "hodnota": 50.2,
+  "vypocet": "deti 6–14 / žiaci ZŠ Levočská 6"
+ },
+ "zs_levocska_ziakov_na_triedu": {
+  "hodnota": 18.3,
+  "vypocet": "žiaci / triedy ZŠ Levočská 6"
+ },
+ "zs_tried_naviac_odhad": {
+  "hodnota": 8.5,
+  "vypocet": "odhad – deti 6–14 / priemerný počet žiakov na triedu ZŠ Levočská 6"
+ },
+ "ms_tried_odhad": {
+  "hodnota": 3,
+  "vypocet": "program materskej školy – 3 triedy (kapacita.json, vybavenost_program)"
+ },
+ "chyba_do_1_stojiska_na_byt_C": {
+  "hodnota": 97,
+  "vypocet": "byty − navrhnuté miesta (variant C)"
+ },
+ "podlahova_plocha_novostavby_C_m2": {
+  "hodnota": 6268.8,
+  "vypocet": "podlahová plocha bytov vrátane balkónov v novostavbách (variant C)"
+ },
+ "podlahova_plocha_rekonstrukcie_C_m2": {
+  "hodnota": 1498.4,
+  "vypocet": "podlahová plocha bytov vrátane balkónov v domoch A a B (variant C)"
+ },
+ "strop_opravnenych_nakladov_C_s_dph_eur": {
+  "hodnota": 12746464,
+  "vypocet": "podlahová plocha × oprávnený náklad na m² podľa vyhlášky č. 181/2019 Z. z. (s DPH)"
+ },
+ "dotacia_md_max_pct": {
+  "hodnota": 50,
+  "vypocet": "základná dotácia + zvýšenie v najmenej rozvinutom okrese"
+ },
+ "rozdiel_polohy_m": {
+  "hodnota": 50,
+  "vypocet": "rozdiel zemepisnej šírky × 111,2 km na stupeň, zaokrúhlené na 5 m"
+ },
+ "najvacsi_byt_s_balkonom_m2": {
+  "hodnota": 78.0,
+  "vypocet": "4-izbový byt + balkón"
+ },
+ "plochy_bytov_s_balkonom_m2": {
+  "hodnota": {
+   "2i-s": 45.0,
+   "2i": 53.0,
+   "2i-bb": 64.1,
+   "3i-m": 52.8,
+   "3i": 65.0,
+   "4i": 78.0
+  },
+  "vypocet": "plocha bytu + balkón (kapacita.json, typy_bytov a limity_zakon)"
+ },
+ "etapy_1_2_bytov": {
+  "hodnota": 107,
+  "vypocet": "byty hotové po etape 2 (variant C)"
+ },
+ "etapy_1_2_osob": {
+  "hodnota": 447,
+  "vypocet": "osoby v trvalých bytoch po etape 2 (variant C)"
+ },
+ "podiel_4i_C_pct": {
+  "hodnota": 11.9,
+  "vypocet": "4-izbové byty / byty (variant C)"
+ },
+ "naklady_C_mil_dolny": {
+  "hodnota": 15.0,
+  "vypocet": "zaokrúhlenie"
+ },
+ "naklady_C_mil_horny": {
+  "hodnota": 19.5,
+  "vypocet": "zaokrúhlenie"
+ },
+ "naklady_A_mil_dolny": {
+  "hodnota": 16.7,
+  "vypocet": "zaokrúhlenie"
+ },
+ "naklady_A_mil_horny": {
+  "hodnota": 21.6,
+  "vypocet": "zaokrúhlenie"
+ },
+ "naklady_B_mil_dolny": {
+  "hodnota": 16.4,
+  "vypocet": "zaokrúhlenie"
+ },
+ "naklady_B_mil_horny": {
+  "hodnota": 21.3,
+  "vypocet": "zaokrúhlenie"
+ },
+ "rozdiel_kapacity_A": {
+  "hodnota": -19,
+  "vypocet": "kapacita − cieľ"
+ },
+ "rozdiel_kapacity_B": {
+  "hodnota": 34,
+  "vypocet": "kapacita − cieľ"
+ },
+ "rozdiel_kapacity_C": {
+  "hodnota": 10,
+  "vypocet": "kapacita − cieľ"
+ },
+ "max_zastavana_m2": {
+  "hodnota": 5394.5,
+  "vypocet": "50 % výmery"
+ },
+ "hpp_vybavenost_haly_C_m2": {
+  "hodnota": 1352,
+  "vypocet": "plocha skrátených hál (variant C)"
+ }
+}

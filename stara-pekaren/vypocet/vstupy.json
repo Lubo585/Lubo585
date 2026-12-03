@@ -1,0 +1,1695 @@
+{
+ "_poznamka": "Vstupy kapacitného výpočtu. Každá hodnota má pole 'zdroj'. Typy zdroja: 'PDF s. N', 'predpis', 'web', 'odhad' (návrh štúdie). Sumy bez DPH. Súradnice v lokálnom systéme (u, v) z podklady/geometria.json, obdĺžniky ako [u0, u1, v0, v1] v metroch.",
+ "areal": {
+  "vymera_m2": {
+   "hodnota": 10789,
+   "zdroj": "PDF s. 4"
+  },
+  "regulativy": {
+   "max_podlazi": {
+    "hodnota": 8,
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1 (zhodne PDF s. 4)"
+   },
+   "max_zastavanost_pct": {
+    "hodnota": 50,
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1 (zhodne PDF s. 4)"
+   },
+   "min_zelen_pct": {
+    "hodnota": 20,
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1 (zhodne PDF s. 4)"
+   },
+   "parkovanie_na_byt": {
+    "hodnota": 2,
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1 (zhodne PDF s. 4)"
+   }
+  },
+  "uzemny_plan": {
+   "dokument": {
+    "hodnota": "Územnoplánovacia dokumentácia mesta Stará Ľubovňa v znení Zmien a doplnkov č. 1, 2, 3 a 4",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1"
+   },
+   "urbanisticky_obvod": {
+    "hodnota": "V06",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1"
+   },
+   "funkcne_vyuzitie": {
+    "hodnota": "polyfunkčná plocha pre obytnú zástavbu bytových domov a občianskej vybavenosti v rozsahu návrh",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1"
+   },
+   "povaha_dokumentu": {
+    "hodnota": "územnoplánovacia informácia vydaná na žiadosť; nenahrádza rozhodnutia, vyjadrenia, súhlasy ani záväzné stanoviská (nie je to územné rozhodnutie)",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 2"
+   },
+   "ziadatel": {
+    "hodnota": "Harajčik architekti s. r. o., Trnava (žiadosť zo 7. 1. 2026)",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1"
+   },
+   "lokalita_upn": {
+    "hodnota": "regulatív 2.13.7.4, lokalita 4/2024-08 – ul. Levočská (bývalá pekáreň)",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 2"
+   },
+   "vodny_tok": {
+    "hodnota": "areál leží na ľavom brehu vodohospodársky významného vodného toku Jakubianka (ID toku 3-01-03-625), v potvrdení údaj „v 1,300“; koryto upravené s kapacitou na Q100",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 2"
+   }
+  },
+  "regulativy_dalsie": [
+   {
+    "regulativ": "polyfunkčná plocha – najmenej dve funkcie, ktoré sa vzájomne dopĺňajú",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "bývanie + občianska vybavenosť (materská škola, komunitné centrum, ambulancia, terénna sociálna práca); vo variante A aj obchod"
+   },
+   {
+    "regulativ": "najviac 8 NP vrátane podkrovia; ustúpené podlažie je neprípustné",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "hmoty sú bez ustúpených podlaží a bez podkrovia; odporúčaný variant má najviac 6 NP"
+   },
+   {
+    "regulativ": "zastavanosť pozemnými stavbami do 50 % z plochy pozemku",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "počíta skript z výmery 10 789 m²"
+   },
+   {
+    "regulativ": "parkovanie: 2 státia na 1 byt, resp. 1 garážové + 1 exteriérové státie na 1 byt; pre nebytové priestory podľa príslušnej STN",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "nesplnené vo všetkých variantoch – pozri kapitolu o parkovaní"
+   },
+   {
+    "regulativ": "zeleň najmenej 20 % z plochy pozemku stavby; zelená strecha ani stena sa nezapočítava",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "započítaná len zeleň na teréne"
+   },
+   {
+    "regulativ": "mobiliár ako príslušenstvo bytového domu",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "rieši projekt; plochy sú v pobytových plochách"
+   },
+   {
+    "regulativ": "detské ihrisko ako súčasť zámeru",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "ihriská sú súčasťou všetkých variantov"
+   },
+   {
+    "regulativ": "prestrešené a uzamykateľné stojisko na odpad ako súčasť zámeru",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "stojiská sú zakreslené v situácii (poloha a veľkosť sú odhad)"
+   },
+   {
+    "regulativ": "pred výstavbou posúdenie hlukovej záťaže chráneného obytného prostredia z cestnej dopravy",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "hluková štúdia je úlohou projektu; domy A, B a N1 sú najbližšie k Levočskej ulici"
+   },
+   {
+    "regulativ": "nepoužívať ako prevládajúce neobvyklé farebné odtiene (modrá, zelená, fialová, červená, čierna); jednotné farebné riešenie celku",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1",
+    "studia": "rieši projekt; farby vo výkresoch štúdie sú len grafické značky"
+   },
+   {
+    "regulativ": "pri podnikateľských aktivitách na plochách občianskej vybavenosti a polyfunkčných plochách zabezpečiť statickú dopravu podľa STN 73 6110 vždy na vlastnom pozemku",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 1 – 2",
+    "studia": "stojiská pre vybavenosť určí projekt; v bilancii nie sú započítané (okrem odhadu pre obchod vo variante A)"
+   },
+   {
+    "regulativ": "technické napojenie na existujúce uličné rozvody",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 2",
+    "studia": "kapacity prípojok overí projekt; areál má podľa PDF s. 18 septik"
+   },
+   {
+    "regulativ": "pred vypracovaním projektovej dokumentácie prerokovať technický návrh komunikácie na ľavom brehu Jakubianky so Slovenským vodohospodárskym podnikom, š. p.",
+    "zdroj": "Potvrdenie MsÚ Stará Ľubovňa o funkčnom využití pozemku č. MsÚ-SL-151/195/2025 z 9. 1. 2026, s. 2",
+    "studia": "týka sa obslužnej komunikácie a východného okraja areálu (domy N3 – N5); odstup od brehovej čiary nie je zameraný"
+   }
+  ]
+ },
+ "ciel": {
+  "osoby": {
+   "hodnota": 550,
+   "zdroj": "zadanie (cca 550 obyvateľov); „približne 550 obyvateľov“ uvádza aj tlačová správa MV SR z 2. 12. 2026 (podklady/situacia-kolackov.md, U2)"
+  },
+  "deti": {
+   "hodnota": 300,
+   "zdroj": "zadanie (cca 300 detí)"
+  },
+  "unimobunky_stat": {
+   "hodnota": 120,
+   "zdroj": "zadanie (štát pripravuje 120 unimobuniek) – overenie v podklady/situacia-kolackov.md"
+  },
+  "kontext_smark_2025": {
+   "obyvatelia_osady": 555,
+   "obydlia": 80,
+   "zdroj": "web – Sociografické mapovanie rómskych komunít 2025 (SMARK), Úrad splnomocnenca vlády SR pre rómske komunity: osada Kolačkov 555 obyvateľov so súčasným pobytom, 80 obydlí (všetko chatrče); obydlie nie je domácnosť"
+  }
+ },
+ "domacnosti": {
+  "scenare_priemer_osob": {
+   "hodnota": [
+    4.0,
+    4.6,
+    5.5
+   ],
+   "zdroj": "zadanie; 4,6 ≈ 550 / 120 unimobuniek"
+  },
+  "model_rozdelenia": {
+   "hodnota": "posunuté Poissonovo rozdelenie: veľkosť = 1 + Poisson(priemer − 1)",
+   "zdroj": "odhad – skutočná štruktúra domácností nie je známa; po sčítaní domácností nahradiť skutočnými údajmi"
+  },
+  "priradenie_bytu": {
+   "hodnota": {
+    "1-3": "2-izbový",
+    "4-5": "3-izbový",
+    "6-8": "4-izbový",
+    "9+": "4-izbový + 2-izbový (prepojená dvojica bytov)"
+   },
+   "zdroj": "odhad – návrh štúdie"
+  }
+ },
+ "deti_vek": {
+  "_poznamka": "Podiely vekových skupín medzi deťmi 0–17 r. Odhad; pozri studia/02-poloha-a-skoly.md.",
+  "podiely": {
+   "0-2 (jasle / doma)": 0.16,
+   "3-5 (MŠ)": 0.16,
+   "6-9 (ZŠ 1. stupeň)": 0.23,
+   "10-14 (ZŠ 2. stupeň)": 0.29,
+   "15-17 (SŠ)": 0.16
+  },
+  "zdroj": "odhad – lineárny prepočet vekových pásiem marginalizovaných rómskych komunít (0–6 r. cca 14 %, 7–15 r. cca 19 %, 16–24 r. cca 17 % populácie; EU SILC MRK 2020, graf 4) na deti 0–17 r.; skutočné údaje o osade nie sú zverejnené"
+ },
+ "modul": {
+  "dom_A_podorys_m": {
+   "hodnota": [
+    24.8,
+    13.1
+   ],
+   "zdroj": "PDF s. 9"
+  },
+  "dom_B_podorys_m": {
+   "hodnota": [
+    25.0,
+    13.1
+   ],
+   "zdroj": "PDF s. 10"
+  },
+  "dom_A_NP_dnes": {
+   "hodnota": 3,
+   "zdroj": "PDF s. 4 (administratívna budova 3 NP) + odvodenie z PDF s. 12: 3 521 280 € / 1 200 €/m² = 2 934,4 m² = 5 × 324,88 + 4 × 327,50 – potvrdiť"
+  },
+  "dom_B_NP_dnes": {
+   "hodnota": 4,
+   "zdroj": "PDF s. 4 (sklad 4 NP) + rovnaké odvodenie – potvrdiť"
+  },
+  "velka_hala_m2": {
+   "hodnota": 1344,
+   "zdroj": "PDF s. 7"
+  },
+  "mala_hala_m2": {
+   "hodnota": 608,
+   "zdroj": "PDF s. 7"
+  },
+  "konstrukcna_vyska_m": {
+   "hodnota": 3.1,
+   "zdroj": "odhad pre nové bytové podlažia; výšky existujúcich podlaží nie sú známe"
+  },
+  "vyska_haly_m": {
+   "hodnota": 6.0,
+   "zdroj": "odhad – výška hál nie je v podkladoch"
+  },
+  "nova_sekcia_podorys_m": {
+   "hodnota": [
+    24.8,
+    13.1
+   ],
+   "zdroj": "odhad – nové sekcie preberajú modul domu A (PDF s. 9), aby platili rovnaké pôdorysy"
+  },
+  "raster_skeletu_m": {
+   "hodnota": [
+    6.0,
+    6.0
+   ],
+   "zdroj": "odhad – z rozmerov 24,80 × 13,10 m (4 × 2 polia po 6,0 m); overiť zameraním"
+  }
+ },
+ "typy_bytov": {
+  "2i-s": {
+   "nazov": "2-izbový malý",
+   "izby": 2,
+   "plocha_m2": 41.0,
+   "osoby": 3,
+   "osoby_max": 4,
+   "bezbarierovy": false,
+   "zdroj": "odhad – delenie južného traktu modulu na tri byty (3 × 41,0 = 2 × 61,5 m²)"
+  },
+  "2i": {
+   "nazov": "2-izbový",
+   "izby": 2,
+   "plocha_m2": 49.0,
+   "osoby": 3,
+   "osoby_max": 4,
+   "bezbarierovy": false,
+   "zdroj": "odhad – delenie traktu modulu (južný trakt 2 × 61,5 m² z PDF s. 9 = 74,0 + 49,0; v severnom trakte 46,2 m²)"
+  },
+  "2i-bb": {
+   "nazov": "2-izbový bezbariérový",
+   "izby": 2,
+   "plocha_m2": 60.1,
+   "osoby": 3,
+   "osoby_max": 4,
+   "bezbarierovy": true,
+   "zdroj": "odhad – byt 60,1 m² z PDF s. 9 riešený s 2 izbami a väčšou hygienou"
+  },
+  "3i-m": {
+   "nazov": "3-izbový malý",
+   "izby": 3,
+   "plocha_m2": 48.8,
+   "osoby": 4,
+   "osoby_max": 5,
+   "bezbarierovy": false,
+   "zdroj": "PDF s. 10 (byty č. 1 a 2 domu B: 48,7 a 48,9 m²; priemer 48,8)"
+  },
+  "3i": {
+   "nazov": "3-izbový",
+   "izby": 3,
+   "plocha_m2": 61.0,
+   "osoby": 5,
+   "osoby_max": 6,
+   "bezbarierovy": false,
+   "zdroj": "PDF s. 9 a 10 (60,1 – 62,0 m²; v jednotlivých typoch podlaží sa počíta presná plocha)"
+  },
+  "4i": {
+   "nazov": "4-izbový",
+   "izby": 4,
+   "plocha_m2": 74.0,
+   "osoby": 7,
+   "osoby_max": 8,
+   "bezbarierovy": false,
+   "zdroj": "odhad – delenie traktu modulu (74,0 + 49,0 = 2 × 61,5 m²; 74,0 + 46,2 = 2 × 60,1 m²); s balkónom 78,0 m² ≤ 80 m²"
+  }
+ },
+ "typy_podlazi": {
+  "P": {
+   "popis": "4 × 3-izbový (pôvodné riešenie domu A)",
+   "byty": [
+    [
+     "3i",
+     60.1
+    ],
+    [
+     "3i",
+     60.1
+    ],
+    [
+     "3i",
+     61.5
+    ],
+    [
+     "3i",
+     61.5
+    ]
+   ],
+   "zdroj": "PDF s. 9"
+  },
+  "Q": {
+   "popis": "podlažie veľkých bytov – 4 byty: 2 × 4-izbový, 2 × 2-izbový (susediace dvojice 4-izbový + 2-izbový pre viacgeneračné rodiny)",
+   "byty": [
+    [
+     "4i",
+     74.0
+    ],
+    [
+     "2i",
+     46.2
+    ],
+    [
+     "4i",
+     74.0
+    ],
+    [
+     "2i",
+     49.0
+    ]
+   ],
+   "zdroj": "odhad – úprava pôdorysu z PDF s. 9 pri zachovaní plochy 243,2 m² (južný trakt 74,0 + 49,0 = 2 × 61,5 m²; severný trakt 74,0 + 46,2 = 2 × 60,1 m²)"
+  },
+  "R": {
+   "popis": "podlažie menších bytov – 5 bytov: 2 × 3-izbový, 3 × 2-izbový malý",
+   "byty": [
+    [
+     "3i",
+     60.1
+    ],
+    [
+     "3i",
+     60.1
+    ],
+    [
+     "2i-s",
+     41.0
+    ],
+    [
+     "2i-s",
+     41.0
+    ],
+    [
+     "2i-s",
+     41.0
+    ]
+   ],
+   "zdroj": "odhad – úprava pôdorysu z PDF s. 9 pri zachovaní plochy 243,2 m²"
+  },
+  "Z": {
+   "popis": "prízemie – 4 byty: 2 × 2-izbový bezbariérový, 2 × 3-izbový",
+   "byty": [
+    [
+     "2i-bb",
+     60.1
+    ],
+    [
+     "2i-bb",
+     60.1
+    ],
+    [
+     "3i",
+     61.5
+    ],
+    [
+     "3i",
+     61.5
+    ]
+   ],
+   "zdroj": "odhad – pôdorys z PDF s. 9"
+  },
+  "BB": {
+   "popis": "podlažie domu B: 2 × 3-izbový malý, 2 × 3-izbový",
+   "byty": [
+    [
+     "3i-m",
+     48.7
+    ],
+    [
+     "3i-m",
+     48.9
+    ],
+    [
+     "3i",
+     62.0
+    ],
+    [
+     "3i",
+     62.0
+    ]
+   ],
+   "zdroj": "PDF s. 10"
+  }
+ },
+ "vybavenost_program": {
+  "_poznamka": "Čisté úžitkové plochy (odhad štúdie). Normové podklady v podklady/pravny-ramec.md.",
+  "polozky": [
+   {
+    "kod": "KC",
+    "nazov": "Komunitné centrum (spoločenská miestnosť, klubovňa, učebňa, kuchynka, kancelária, sklad, hygiena, stredisko osobnej hygieny a práčovňa)",
+    "plocha_m2": 260,
+    "zdroj": "odhad – horná hranica typu komunitného centra s maximálnymi nárokmi (200 – 250 m² úžitkovej plochy podľa parametrov MV SR pre OP ĽZ z roku 2016) zaokrúhlená nahor"
+   },
+   {
+    "kod": "TSP",
+    "nazov": "Terénna sociálna práca a správa domov (2 kancelárie, poradenská miestnosť, zázemie, domovník)",
+    "plocha_m2": 90,
+    "zdroj": "odhad"
+   },
+   {
+    "kod": "AMB",
+    "nazov": "Ambulancia (všeobecný lekár pre deti a dorast + sesterská / asistent osvety zdravia, čakáreň, hygiena)",
+    "plocha_m2": 110,
+    "zdroj": "odhad – ambulancia min. 13 m², prípravovňa 10 m², čakáreň 10 m² (vyhláška MZ SR č. 236/2025 Z. z.) × 2 pracoviská + hygiena a zázemie"
+   },
+   {
+    "kod": "MS",
+    "nazov": "Materská škola / detské centrum – 3 triedy, spolu do 60 detí",
+    "plocha_m2": 500,
+    "zdroj": "odhad – herňa a spálňa najmenej 3 m² na dieťa (§ 2 ods. 2 vyhlášky MZ SR č. 75/2023 Z. z.) + jedáleň, šatne, hygiena, výdajňa, zázemie; spolu cca 8 m² na dieťa"
+   },
+   {
+    "kod": "IHR",
+    "nazov": "Ihriská a pobytové plochy (detské ihrisko, ihrisko pre najmenších, multifunkčné ihrisko)",
+    "plocha_m2": 1200,
+    "zdroj": "odhad – cieľ najmenej 4 m² na dieťa (300 detí); odporúčací ukazovateľ Štandardov minimálnej vybavenosti obcí (2010) je 0,8 + 0,7 m² na obyvateľa"
+   }
+  ]
+ },
+ "naklady": {
+  "_poznamka": "Jednotkové ceny z PDF sú údaje dlžníka bez rozpočtu a ponúk (PDF s. 12, 18). V štúdii slúžia len ako referencia a celý výsledok je ODHAD.",
+  "rekonstrukcia_eur_m2": {
+   "hodnota": 600,
+   "zdroj": "PDF s. 8, s. 12 (údaj dlžníka)"
+  },
+  "nadstavba_eur_m2": {
+   "hodnota": 1200,
+   "zdroj": "PDF s. 8, s. 12 (údaj dlžníka)"
+  },
+  "novostavba_eur_m2": {
+   "hodnota": 1200,
+   "zdroj": "odhad – použitá cena dlžníka za nové podlažia (PDF s. 8); novostavba so základmi môže byť drahšia"
+  },
+  "hala_na_vybavenost_eur_m2": {
+   "hodnota": 512.3,
+   "zdroj": "odhad – 1 000 000 € / 1 952 m² (PDF s. 7: sanácia oboch hál a parkovisko do 1,0 mil. €)"
+  },
+  "buranie_vedlajsich_eur": {
+   "hodnota": 25000,
+   "zdroj": "PDF s. 7, s. 12 (búranie a sanácia do 25 000 €)"
+  },
+  "buranie_hal_eur_m2": {
+   "hodnota": 150,
+   "zdroj": "odhad bez podkladu – búranie jednopodlažnej haly vrátane odvozu"
+  },
+  "statika_nadstavby_eur": {
+   "hodnota": 685025,
+   "zdroj": "PDF s. 12 (statika nadstavby, plochy a prípojky domov) – len variant s nadstavbou na 8 NP"
+  },
+  "areal_siete_eur": {
+   "hodnota": 472580,
+   "zdroj": "PDF s. 12 (siete, prípojky a príspevok nájomcom) – referencia"
+  },
+  "vedlajsie_a_rezerva_pct": {
+   "hodnota": 25.1,
+   "zdroj": "odhad – pomer z PDF s. 12: 1 750 137 € / 6 973 791 € (projekt, dozor, riadenie, rezerva 10 %, marketing, provízie)"
+  },
+  "citlivost_horny_odhad_pct": {
+   "hodnota": 30,
+   "zdroj": "odhad – prirážka pre horný scenár (ceny bez ponúk, PDF s. 18)"
+  },
+  "moduly": {
+   "hodnota": null,
+   "zdroj": "nezapočítané – dočasné modulové bývanie zabezpečuje štát (zadanie)"
+  }
+ },
+ "cas": {
+  "_poznamka": "Mesiace od rozhodnutia štátu o kúpe (M0). Všetko odhad; PDF s. 13 uvádza 18 mesiacov stavby domov a do 10 mesiacov sanácie hál.",
+  "priprava_mes": {
+   "hodnota": 6,
+   "zdroj": "odhad – projekt a stavebné povolenie (územné rozhodnutie je podľa PDF s. 4 platné)"
+  },
+  "rekonstrukcia_domov_mes": {
+   "hodnota": 10,
+   "zdroj": "odhad podľa PDF s. 13 (sanácia hál do 10 mesiacov)"
+  },
+  "stavba_domov_mes": {
+   "hodnota": 18,
+   "zdroj": "PDF s. 13 (stavba bytových domov 18 mesiacov)"
+  },
+  "buranie_hal_mes": {
+   "hodnota": 3,
+   "zdroj": "odhad podľa PDF s. 13 (búranie vedľajších objektov 02 – 04/2027)"
+  },
+  "osadenie_modulov_mes": {
+   "hodnota": 3,
+   "zdroj": "odhad – závisí od dodávky štátu"
+  }
+ },
+ "parkovanie": {
+  "stojisko_m": {
+   "hodnota": [
+    2.5,
+    5.0
+   ],
+   "zdroj": "odhad – bežné kolmé stojisko; overiť podľa STN 73 6056"
+  },
+  "obchod_potreba_miest": {
+   "hodnota": 81,
+   "zdroj": "odhad úmerou z PDF s. 3: (210 − 2 × 48) miest na 2 744 m² obchodu a kancelárií → 1 952 m² hál"
+  },
+  "plocha_na_stojisko_m2": {
+   "hodnota": 25,
+   "zdroj": "odhad – stojisko 2,5 × 5,0 m a podiel príjazdovej komunikácie; overiť podľa STN 73 6056"
+  },
+  "odpad_stojisko_m": {
+   "hodnota": [
+    4.0,
+    3.0
+   ],
+   "zdroj": "odhad – prestrešené stojisko na kontajnery; veľkosť a počet určí projekt"
+  }
+ },
+ "moduly": {
+  "rozmer_m": {
+   "hodnota": [
+    6.06,
+    2.44
+   ],
+   "zdroj": "odhad – bežný obytný kontajner 20'; typ dodá štát"
+  },
+  "pocet": {
+   "hodnota": 120,
+   "zdroj": "zadanie"
+  },
+  "podlazia": {
+   "hodnota": 2,
+   "zdroj": "odhad – zostava v dvoch úrovniach; jednoúrovňová zostava vyžaduje dvojnásobnú plochu"
+  }
+ },
+ "existujuce": {
+  "DA": {
+   "nazov": "Dom A (administratívna budova)",
+   "obd": [
+    -17.3,
+    -4.2,
+    -6.0,
+    18.8
+   ],
+   "plocha_m2": 324.88,
+   "zdroj": "PDF s. 9 (rozmery); poloha podľa OSM – orientačne"
+  },
+  "VH": {
+   "nazov": "Veľká hala",
+   "obd": [
+    -4.2,
+    67.8,
+    0.0,
+    18.667
+   ],
+   "plocha_m2": 1344.0,
+   "zdroj": "PDF s. 7 (plocha); poloha podľa OSM – orientačne"
+  },
+  "MH": {
+   "nazov": "Malá hala",
+   "obd": [
+    19.7,
+    67.8,
+    18.667,
+    31.307
+   ],
+   "plocha_m2": 608.0,
+   "zdroj": "PDF s. 7 (plocha); poloha podľa OSM – orientačne"
+  },
+  "DB": {
+   "nazov": "Dom B (sklad)",
+   "obd": [
+    67.8,
+    80.9,
+    3.4,
+    28.4
+   ],
+   "plocha_m2": 327.5,
+   "zdroj": "PDF s. 10 (rozmery); poloha podľa OSM – orientačne"
+  }
+ },
+ "varianty": {
+  "A": {
+   "nazov": "A – haly ostávajú (obchod), domy A a B na 8 NP, nové domy na parkovisku",
+   "objekty": [
+    {
+     "kod": "DA",
+     "stav": "nadstavba",
+     "np": 8,
+     "np_dnes": 3,
+     "podlazia": [
+      "vyb",
+      "vyb",
+      "Q",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "materská škola / detské centrum (1. a 2. NP – priliehajú k hale)"
+    },
+    {
+     "kod": "DB",
+     "stav": "nadstavba",
+     "np": 8,
+     "np_dnes": 4,
+     "podlazia": [
+      "vyb",
+      "vyb",
+      "BB",
+      "BB",
+      "BB",
+      "BB",
+      "BB",
+      "BB"
+     ],
+     "funkcia_1np": "komunitné centrum (1. NP), terénna sociálna práca a ambulancia (2. NP)"
+    },
+    {
+     "kod": "VH",
+     "stav": "ponechaná",
+     "np": 1,
+     "podlazia": [
+      "obchod"
+     ],
+     "funkcia_1np": "obchod"
+    },
+    {
+     "kod": "MH",
+     "stav": "ponechaná",
+     "np": 1,
+     "podlazia": [
+      "obchod"
+     ],
+     "funkcia_1np": "obchod"
+    },
+    {
+     "kod": "N4",
+     "stav": "novostavba",
+     "np": 8,
+     "obd": [
+      30.0,
+      54.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ]
+    },
+    {
+     "kod": "N3",
+     "stav": "novostavba",
+     "np": 8,
+     "obd": [
+      60.0,
+      84.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ]
+    }
+   ],
+   "komunikacie": [
+    [
+     84.5,
+     90.5,
+     1.0,
+     47.0
+    ],
+    [
+     -21.0,
+     92.0,
+     47.0,
+     52.5
+    ],
+    [
+     100.5,
+     106.5,
+     10.0,
+     76.0
+    ],
+    [
+     0.0,
+     25.0,
+     57.5,
+     63.5
+    ]
+   ],
+   "parkoviska": [
+    {
+     "obd": [
+      -16.0,
+      18.0,
+      42.0,
+      47.0
+     ],
+     "miest": 13
+    },
+    {
+     "obd": [
+      20.0,
+      65.0,
+      42.0,
+      47.0
+     ],
+     "miest": 18
+    },
+    {
+     "obd": [
+      90.5,
+      95.5,
+      8.0,
+      45.5
+     ],
+     "miest": 15
+    },
+    {
+     "obd": [
+      95.5,
+      100.5,
+      11.0,
+      73.5
+     ],
+     "miest": 25
+    },
+    {
+     "obd": [
+      106.5,
+      111.5,
+      14.0,
+      74.0
+     ],
+     "miest": 24
+    },
+    {
+     "obd": [
+      0.0,
+      25.0,
+      52.5,
+      57.5
+     ],
+     "miest": 10
+    },
+    {
+     "obd": [
+      0.0,
+      25.0,
+      63.5,
+      68.5
+     ],
+     "miest": 10
+    }
+   ],
+   "ihriska": [
+    {
+     "nazov": "detské ihrisko",
+     "obd": [
+      -14.0,
+      17.0,
+      21.0,
+      40.0
+     ]
+    }
+   ],
+   "ms_zahrada": [],
+   "buranie": [
+    "vedlajsie"
+   ],
+   "obchod_m2": 1952,
+   "docasne_moduly_v_areali": false,
+   "cas": {
+    "byty_od_mes": 24,
+    "popis": "príprava 6 mes. + stavba 18 mes. (PDF s. 13); obyvatelia čakajú v dočasnom bývaní mimo areálu"
+   },
+   "odpad": [
+    [
+     25.4,
+     29.4,
+     53.5,
+     56.5
+    ],
+    [
+     55.4,
+     59.4,
+     53.5,
+     56.5
+    ],
+    [
+     18.0,
+     20.0,
+     42.0,
+     47.0
+    ]
+   ]
+  },
+  "B": {
+   "nazov": "B – haly nahradené, viac nižších domov (3 – 5 NP)",
+   "objekty": [
+    {
+     "kod": "DA",
+     "stav": "rekonštrukcia",
+     "np": 3,
+     "np_dnes": 3,
+     "podlazia": [
+      "vyb",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "komunitné centrum"
+    },
+    {
+     "kod": "DB",
+     "stav": "rekonštrukcia",
+     "np": 4,
+     "np_dnes": 4,
+     "podlazia": [
+      "vyb",
+      "BB",
+      "BB",
+      "BB"
+     ],
+     "funkcia_1np": "terénna sociálna práca, ambulancia"
+    },
+    {
+     "kod": "S1",
+     "stav": "novostavba",
+     "np": 4,
+     "obd": [
+      11.3,
+      24.4,
+      0.0,
+      24.8
+     ],
+     "podlazia": [
+      "vyb",
+      "Q",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "materská škola"
+    },
+    {
+     "kod": "S2",
+     "stav": "novostavba",
+     "np": 4,
+     "obd": [
+      39.9,
+      53.0,
+      0.0,
+      24.8
+     ],
+     "podlazia": [
+      "vyb",
+      "Q",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "materská škola"
+    },
+    {
+     "kod": "N5",
+     "stav": "novostavba",
+     "np": 5,
+     "obd": [
+      0.0,
+      24.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R"
+     ]
+    },
+    {
+     "kod": "N4",
+     "stav": "novostavba",
+     "np": 5,
+     "obd": [
+      30.0,
+      54.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R"
+     ]
+    },
+    {
+     "kod": "N3",
+     "stav": "novostavba",
+     "np": 5,
+     "obd": [
+      60.0,
+      84.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R"
+     ]
+    },
+    {
+     "kod": "N1",
+     "stav": "novostavba",
+     "np": 5,
+     "obd": [
+      99.5,
+      112.6,
+      14.0,
+      38.8
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R"
+     ]
+    }
+   ],
+   "komunikacie": [
+    [
+     84.5,
+     90.5,
+     1.0,
+     47.0
+    ],
+    [
+     -21.0,
+     92.0,
+     47.0,
+     52.5
+    ]
+   ],
+   "parkoviska": [
+    {
+     "obd": [
+      -16.0,
+      0.0,
+      42.0,
+      47.0
+     ],
+     "miest": 6
+    },
+    {
+     "obd": [
+      62.0,
+      84.5,
+      42.0,
+      47.0
+     ],
+     "miest": 9
+    },
+    {
+     "obd": [
+      90.5,
+      95.5,
+      12.0,
+      45.0
+     ],
+     "miest": 13
+    },
+    {
+     "obd": [
+      94.0,
+      112.0,
+      62.0,
+      67.0
+     ],
+     "miest": 7
+    },
+    {
+     "obd": [
+      94.0,
+      112.0,
+      70.0,
+      75.0
+     ],
+     "miest": 7
+    }
+   ],
+   "ihriska": [
+    {
+     "nazov": "detské ihrisko",
+     "obd": [
+      0.0,
+      32.0,
+      35.0,
+      46.0
+     ]
+    },
+    {
+     "nazov": "ihrisko pre najmenších",
+     "obd": [
+      36.0,
+      60.0,
+      35.0,
+      46.0
+     ]
+    },
+    {
+     "nazov": "multifunkčné ihrisko",
+     "obd": [
+      -16.0,
+      -1.0,
+      21.0,
+      40.0
+     ]
+    },
+    {
+     "nazov": "pobytová plocha",
+     "obd": [
+      96.0,
+      111.0,
+      44.0,
+      58.0
+     ]
+    }
+   ],
+   "ms_zahrada": [
+    [
+     24.4,
+     39.9,
+     1.0,
+     24.8
+    ],
+    [
+     11.3,
+     53.0,
+     26.0,
+     33.0
+    ]
+   ],
+   "komunikacie_dalsie": [
+    [
+     94.0,
+     112.0,
+     67.0,
+     70.0
+    ]
+   ],
+   "buranie": [
+    "vedlajsie",
+    "VH",
+    "MH"
+   ],
+   "obchod_m2": 0,
+   "docasne_moduly_v_areali": false,
+   "cas": {
+    "byty_od_mes": 25,
+    "popis": "príprava 6 mes. + búranie hál 3 mes. + stavba 16 mes.; obyvatelia čakajú v dočasnom bývaní mimo areálu"
+   },
+   "odpad": [
+    [
+     25.4,
+     29.4,
+     53.5,
+     56.5
+    ],
+    [
+     55.4,
+     59.4,
+     53.5,
+     56.5
+    ],
+    [
+     60.0,
+     62.0,
+     42.0,
+     47.0
+    ],
+    [
+     91.0,
+     95.0,
+     8.0,
+     11.5
+    ]
+   ]
+  },
+  "C": {
+   "nazov": "C – etapy: dočasné moduly ihneď, haly ako vybavenosť, trvalé byty po etapách",
+   "objekty": [
+    {
+     "kod": "DA",
+     "stav": "rekonštrukcia",
+     "np": 3,
+     "np_dnes": 3,
+     "podlazia": [
+      "Z",
+      "R",
+      "R"
+     ],
+     "funkcia_1np": "byty (bezbariérové a univerzálne navrhnuté)",
+     "etapa": 1
+    },
+    {
+     "kod": "DB",
+     "stav": "rekonštrukcia",
+     "np": 4,
+     "np_dnes": 4,
+     "podlazia": [
+      "vyb",
+      "BB",
+      "BB",
+      "BB"
+     ],
+     "funkcia_1np": "terénna sociálna práca, ambulancia",
+     "etapa": 1
+    },
+    {
+     "kod": "VH",
+     "stav": "prestavba na vybavenosť (skrátená)",
+     "np": 1,
+     "podlazia": [
+      "vyb"
+     ],
+     "funkcia_1np": "komunitné centrum, viacúčelová hala (krytá herňa, telocvičňa), dielne, sklad; v etape 0 jedáleň, hygiena a výdaj pomoci",
+     "etapa": 0,
+     "obd": [
+      7.8,
+      55.8,
+      0.0,
+      18.667
+     ]
+    },
+    {
+     "kod": "MH",
+     "stav": "prestavba na vybavenosť (skrátená)",
+     "np": 1,
+     "podlazia": [
+      "vyb"
+     ],
+     "funkcia_1np": "materská škola / detské centrum",
+     "etapa": 1,
+     "obd": [
+      19.7,
+      55.8,
+      18.667,
+      31.307
+     ]
+    },
+    {
+     "kod": "N5",
+     "stav": "novostavba",
+     "np": 6,
+     "obd": [
+      0.0,
+      24.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ],
+     "etapa": 2
+    },
+    {
+     "kod": "N4",
+     "stav": "novostavba",
+     "np": 6,
+     "obd": [
+      30.0,
+      54.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ],
+     "etapa": 2
+    },
+    {
+     "kod": "N3",
+     "stav": "novostavba",
+     "np": 6,
+     "obd": [
+      60.0,
+      84.8,
+      57.5,
+      70.6
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ],
+     "etapa": 2
+    },
+    {
+     "kod": "N1",
+     "stav": "novostavba",
+     "np": 6,
+     "obd": [
+      99.5,
+      112.6,
+      14.0,
+      38.8
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ],
+     "etapa": 3
+    }
+   ],
+   "rezerva": [
+    {
+     "kod": "N2",
+     "stav": "rezervná sekcia (nezapočítaná)",
+     "np": 6,
+     "obd": [
+      99.5,
+      112.6,
+      46.0,
+      70.8
+     ],
+     "podlazia": [
+      "Z",
+      "Q",
+      "Q",
+      "R",
+      "R",
+      "R"
+     ]
+    }
+   ],
+   "komunikacie": [
+    [
+     84.5,
+     90.5,
+     1.0,
+     47.0
+    ],
+    [
+     -21.0,
+     92.0,
+     47.0,
+     52.5
+    ]
+   ],
+   "parkoviska": [
+    {
+     "obd": [
+      20.0,
+      65.0,
+      42.0,
+      47.0
+     ],
+     "miest": 18
+    },
+    {
+     "obd": [
+      67.5,
+      84.5,
+      42.0,
+      47.0
+     ],
+     "miest": 6
+    },
+    {
+     "obd": [
+      90.5,
+      95.5,
+      12.0,
+      45.0
+     ],
+     "miest": 13
+    }
+   ],
+   "ihriska": [
+    {
+     "nazov": "detské ihrisko",
+     "obd": [
+      -14.0,
+      17.0,
+      21.0,
+      45.0
+     ]
+    },
+    {
+     "nazov": "multifunkčné ihrisko",
+     "obd": [
+      96.0,
+      111.0,
+      46.0,
+      74.0
+     ]
+    },
+    {
+     "nazov": "ihrisko pre najmenších",
+     "obd": [
+      86.5,
+      94.5,
+      54.0,
+      73.0
+     ]
+    }
+   ],
+   "ms_zahrada": [
+    [
+     20.0,
+     55.8,
+     32.5,
+     41.0
+    ]
+   ],
+   "buranie": [
+    "vedlajsie"
+   ],
+   "obchod_m2": 0,
+   "docasne_moduly_v_areali": true,
+   "moduly_zony": {
+    "etapa_0_1_2": [
+     [
+      91.0,
+      113.2,
+      12.5,
+      74.0
+     ]
+    ],
+    "etapa_3": [
+     [
+      91.0,
+      113.2,
+      44.0,
+      74.0
+     ]
+    ]
+   },
+   "etapy": [
+    {
+     "kod": 0,
+     "nazov": "Etapa 0 – dočasné bývanie",
+     "od_mes": 0,
+     "do_mes": 3,
+     "popis": "120 modulov v dvoch úrovniach na dvore za domom B; hygiena, jedáleň, výdaj pomoci, učebne a sociálna práca vo veľkej hale; búranie vedľajších objektov",
+     "bytov_hotovych": 0,
+     "objekty": [
+      "VH"
+     ]
+    },
+    {
+     "kod": 1,
+     "nazov": "Etapa 1 – rekonštrukcia domov A a B, materská škola",
+     "od_mes": 0,
+     "do_mes": 16,
+     "popis": "projekt a povolenie 6 mes., rekonštrukcia existujúcich podlaží 10 mes.; prvé trvalé byty, ambulancia a terénna sociálna práca v dome B, materská škola v malej hale, komunitné centrum vo veľkej hale",
+     "bytov_hotovych": null,
+     "objekty": [
+      "DA",
+      "DB",
+      "MH"
+     ]
+    },
+    {
+     "kod": 2,
+     "nazov": "Etapa 2 – nové domy N3, N4, N5",
+     "od_mes": 6,
+     "do_mes": 24,
+     "popis": "tri nové sekcie na východnej strane areálu (mimo zóny modulov); po dokončení sa odstráni väčšina modulov",
+     "bytov_hotovych": null,
+     "objekty": [
+      "N3",
+      "N4",
+      "N5"
+     ]
+    },
+    {
+     "kod": 3,
+     "nazov": "Etapa 3 – nový dom N1, dokončenie areálu",
+     "od_mes": 24,
+     "do_mes": 38,
+     "popis": "zvyšné moduly sa sústredia do severovýchodného rohu, na uvoľnenej ploche vznikne N1; po nasťahovaní odstránenie modulov, ihriská a zeleň",
+     "bytov_hotovych": null,
+     "objekty": [
+      "N1"
+     ]
+    }
+   ],
+   "cas": {
+    "byty_od_mes": 16,
+    "popis": "dočasné bývanie v areáli do 3 mes.; prvé trvalé byty v 16. mes., posledné v 38. mes."
+   },
+   "dvory": [
+    {
+     "nazov": "dvor pri dome A",
+     "obd": [
+      -4.2,
+      7.8,
+      0.0,
+      18.667
+     ]
+    },
+    {
+     "nazov": "dvor pri dome B",
+     "obd": [
+      55.8,
+      67.8,
+      0.0,
+      31.307
+     ]
+    }
+   ],
+   "_poznamka_haly": "Krajné polia hál pri domoch A a B (12 m = 2 polia predpokladaného rastra 6 m) sa odstránia, aby byty na 1. a 2. NP mali denné svetlo – odhad; statiku skeletu po odstránení polí overí projekt.",
+   "odpad": [
+    [
+     25.4,
+     29.4,
+     53.5,
+     56.5
+    ],
+    [
+     55.4,
+     59.4,
+     53.5,
+     56.5
+    ],
+    [
+     65.0,
+     67.5,
+     42.0,
+     47.0
+    ],
+    [
+     91.0,
+     95.0,
+     8.0,
+     11.5
+    ]
+   ]
+  }
+ },
+ "limity_zakon": {
+  "max_plocha_bytu_m2": {
+   "hodnota": 80,
+   "zdroj": "predpis – § 22 ods. 1 zákona č. 443/2010 Z. z. v znení účinnom od 1. 1. 2026 (podlahová plocha vrátane balkónov a lodžií, § 2 ods. 1 písm. f))"
+  },
+  "max_priemerna_plocha_m2": {
+   "hodnota": 60,
+   "zdroj": "predpis – § 8 ods. 1 a § 11 ods. 1 písm. b) zákona č. 443/2010 Z. z."
+  },
+  "univerzalne_byty_pct": {
+   "hodnota": 15,
+   "zdroj": "predpis – § 11 ods. 1 písm. d) zákona č. 443/2010 Z. z. (budova s výťahom; použije sa na žiadosti od 15. 1. 2027, podľa znenia od 1. 1. 2027 od 15. 1. 2028)"
+  },
+  "vytah_od_np": {
+   "hodnota": 5,
+   "zdroj": "predpis – § 33 ods. 2 vyhlášky č. 532/2002 Z. z. (bytový dom s viac ako štyrmi nadzemnými podlažiami)"
+  },
+  "min_stojisk_na_byt_vyhlaska": {
+   "hodnota": 1,
+   "zdroj": "predpis – § 44 ods. 1 vyhlášky č. 532/2002 Z. z. (najmenej 1 garážové stojisko na byt, inak zodpovedajúca odstavná plocha)"
+  },
+  "opravneny_naklad_vystavba_eur_m2_s_dph": {
+   "hodnota": 1670,
+   "zdroj": "predpis – príloha č. 2 vyhlášky MDV SR č. 181/2019 Z. z. v znení č. 265/2025 Z. z. (mesto nad 10 000 obyvateľov; výstavba, nadstavba, kúpa)"
+  },
+  "opravneny_naklad_uprava_eur_m2_s_dph": {
+   "hodnota": 1520,
+   "zdroj": "predpis – tamže (stavebná úprava budovy)"
+  },
+  "balkon_m2": {
+   "hodnota": 4.0,
+   "zdroj": "odhad – balkón alebo lodžia každého bytu; PDF s. 9 uvádza 5,4 – 5,7 m², štúdia ich zmenšuje kvôli limitu plochy"
+  }
+ },
+ "miestnosti": {
+  "_poznamka": "Plochy miestností typických bytov (m²) – schéma, presné dispozície určí projekt. Hĺbka traktu 5,3 m (odhad z pôdorysu 24,80 × 13,10 m: dva trakty + stredná chodba). schema = dvojzonova: obývacia izba cez celú hĺbku traktu, izby pri fasáde, príslušenstvo pri chodbe; stredovy_pas: príslušenstvo v páse medzi izbami.",
+  "4i": {
+   "fasada": [
+    [
+     "Obývacia izba s kuchyňou",
+     21.6
+    ],
+    [
+     "Spálňa",
+     12.4
+    ],
+    [
+     "Izba",
+     9.6
+    ],
+    [
+     "Izba",
+     9.2
+    ]
+   ],
+   "vnutro": [
+    [
+     "Predsieň a chodba",
+     11.6
+    ],
+    [
+     "Kúpeľňa",
+     4.6
+    ],
+    [
+     "WC",
+     1.4
+    ],
+    [
+     "WC s umývadlom",
+     1.6
+    ],
+    [
+     "Komora",
+     2.0
+    ]
+   ],
+   "zdroj": "odhad – návrh štúdie; obytné miestnosti ≥ 8 m² (§ 2 ods. 1 písm. c) zákona č. 443/2010 Z. z.)",
+   "schema": "dvojzonova"
+  },
+  "3i": {
+   "fasada": [
+    [
+     "Obývacia izba s kuchyňou",
+     25.6
+    ],
+    [
+     "Spálňa",
+     12.3
+    ],
+    [
+     "Izba",
+     9.5
+    ]
+   ],
+   "vnutro": [
+    [
+     "Predsieň",
+     4.6
+    ],
+    [
+     "Kúpeľňa",
+     6.8
+    ],
+    [
+     "WC",
+     1.3
+    ]
+   ],
+   "zdroj": "PDF s. 9 (byt č. 1: 25,6 + 12,3 + 9,5 + 6,8 + 4,6 m²; WC 1,3 m² je dopočet do 60,1 m²)",
+   "schema": "dvojzonova"
+  },
+  "2i": {
+   "fasada": [
+    [
+     "Obývacia izba s kuchyňou",
+     24.0
+    ],
+    [
+     "Spálňa",
+     15.5
+    ]
+   ],
+   "vnutro": [
+    [
+     "Predsieň",
+     3.6
+    ],
+    [
+     "Kúpeľňa",
+     4.5
+    ],
+    [
+     "WC",
+     1.4
+    ]
+   ],
+   "schema": "dvojzonova",
+   "zdroj": "odhad – návrh štúdie"
+  },
+  "2i-s": {
+   "fasada": [
+    [
+     "Obývacia izba s kuchyňou",
+     20.0
+    ],
+    [
+     "Spálňa",
+     12.6
+    ]
+   ],
+   "vnutro": [
+    [
+     "Predsieň",
+     3.2
+    ],
+    [
+     "Kúpeľňa",
+     3.8
+    ],
+    [
+     "WC",
+     1.4
+    ]
+   ],
+   "schema": "dvojzonova",
+   "zdroj": "odhad – návrh štúdie"
+  },
+  "2i-bb": {
+   "fasada": [
+    [
+     "Obývacia izba s kuchyňou",
+     24.0
+    ],
+    [
+     "Spálňa",
+     18.1
+    ]
+   ],
+   "vnutro": [
+    [
+     "Predsieň s priestorom na otáčanie vozíka",
+     8.0
+    ],
+    [
+     "Bezbariérová kúpeľňa",
+     7.5
+    ],
+    [
+     "WC",
+     2.5
+    ]
+   ],
+   "schema": "stredovy_pas",
+   "zdroj": "odhad – návrh štúdie; manévrovací priestor 1,5 m podľa § 57 a prílohy vyhlášky č. 532/2002 Z. z. overí projekt"
+  },
+  "hlbka_traktu_m": 5.3
+ },
+ "slnko": {
+  "zemepisna_sirka_stupne": 49.3,
+  "zdroj": "výpočet – výška Slnka na poludnie v deň rovnodennosti = 90° − zemepisná šírka; orientačná pomôcka, nenahrádza posúdenie preslnenia podľa STN 73 4301"
+ }
+}

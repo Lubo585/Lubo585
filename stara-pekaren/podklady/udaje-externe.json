@@ -1,0 +1,317 @@
+{
+ "_poznamka": "Údaje z verejných zdrojov použité v textoch štúdie (mimo výpočtu kapacity). Podrobnosti a odkazy: podklady/skoly-a-sluzby-reserse.md, podklady/situacia-kolackov.md, podklady/pravny-ramec.md. Stav k 3. 12. 2026.",
+ "skoly": {
+  "zs-levocska": {
+   "ziaci": 311,
+   "rok": "2026/27",
+   "tried": 17,
+   "ziaci_2025_26": 318,
+   "zdroj": "web – mesto Stará Ľubovňa (1. 9. 2026) a zslevocskasl.edupage.org; CVTI zs_z.xls k 15. 9. 2025"
+  },
+  "zs-komenskeho": {
+   "ziaci": 775,
+   "rok": "2026/27",
+   "ziaci_2025_26": 752,
+   "zdroj": "web – mesto Stará Ľubovňa (1. 9. 2026); CVTI zs_z.xls"
+  },
+  "zs-zavodou": {
+   "ziaci": 182,
+   "rok": "2026/27",
+   "ziaci_2025_26": 174,
+   "zdroj": "web – mesto Stará Ľubovňa (1. 9. 2026); CVTI zs_z.xls"
+  },
+  "zs-podsadek": {
+   "ziaci": 455,
+   "rok": "2026/27",
+   "ziaci_2025_26": 447,
+   "zdroj": "web – mesto Stará Ľubovňa (1. 9. 2026); CVTI zs_z.xls a speczs_z.xls (352 + 95 v špeciálnych triedach)"
+  },
+  "sp-levocska22": {
+   "ziaci": 95,
+   "rok": "2025/26",
+   "zdroj": "web – CVTI speczs_z.xls (špeciálne triedy ZŠ Podsadek)"
+  },
+  "zs-cirkevna": {
+   "ziaci": 362,
+   "rok": "2025/26",
+   "zdroj": "web – CVTI zs_z.xls"
+  },
+  "ms-tatranska": {
+   "ziaci": 279,
+   "rok": "2025/26",
+   "tried": 12,
+   "zdroj": "web – CVTI ms_z.xls (vrátane elokovaného pracoviska); správa školy 2024/25"
+  },
+  "ms-zavodou": {
+   "ziaci": 110,
+   "rok": "2024/25",
+   "tried": 4,
+   "zdroj": "web – správa MŠ Tatranská 2024/25 (počet je súčasťou údaja MŠ Tatranská)"
+  },
+  "ms-vsetinska": {
+   "ziaci": 257,
+   "rok": "2025/26",
+   "zdroj": "web – CVTI ms_z.xls (vrátane elokovaného pracoviska)"
+  },
+  "ms-komenskeho": {
+   "ziaci": 67,
+   "rok": "2024/25",
+   "tried": 3,
+   "zdroj": "web – správa MŠ Vsetínska 2024/25 (počet je súčasťou údaja MŠ Vsetínska)"
+  },
+  "ms-cirkevna": {
+   "ziaci": 90,
+   "rok": "2025/26",
+   "tried": 4,
+   "zdroj": "web – CVTI ms_z.xls"
+  },
+  "sp-anny": {
+   "ziaci": 48,
+   "rok": "2025/26",
+   "zdroj": "web – CVTI speczs_z.xls"
+  },
+  "sp-internatna": {
+   "ziaci": 115,
+   "rok": "2025/26",
+   "zdroj": "web – CVTI SPECSS_Z.xls"
+  },
+  "ss-gtv": {
+   "ziaci": 346,
+   "rok": "2025/26",
+   "zdroj": "web – CVTI GYM_Z.xls"
+  },
+  "ss-cgsm": {
+   "ziaci": 214,
+   "rok": "2025/26",
+   "zdroj": "web – CVTI GYM_Z.xls"
+  },
+  "ss-jarmocna": {
+   "ziaci": 753,
+   "rok": "2025/26",
+   "zdroj": "web – CVTI SOS_Z.xls"
+  }
+ },
+ "mesto": {
+  "mestske_zs_ziaci_2026_27": {
+   "hodnota": 1723,
+   "zdroj": "web – mesto Stará Ľubovňa, 1. 9. 2026"
+  },
+  "mestske_ms_deti_2025_26": {
+   "hodnota": 535,
+   "zdroj": "web – lms.sk"
+  },
+  "mestske_ms_deti_2026_27": {
+   "hodnota": 560,
+   "zdroj": "web – lms.sk"
+  },
+  "skolsky_obvod_zs": {
+   "hodnota": "ZŠ Levočská 6",
+   "zdroj": "predpis – VZN mesta Stará Ľubovňa č. 9/2026, účinné od 1. 9. 2026"
+  },
+  "skolsky_obvod_ms": {
+   "hodnota": "MŠ Tatranská 21",
+   "zdroj": "predpis – VZN mesta Stará Ľubovňa č. 10/2026"
+  },
+  "kapacity_ms_smark": {
+   "hodnota": "Dostatočné kapacity spádovej MŠ: Nie",
+   "zdroj": "web – Sociografické mapovanie rómskych komunít 2025 (SMARK), Úrad splnomocnenca vlády SR pre rómske komunity"
+  },
+  "mhd_linka_1_spojov": {
+   "hodnota": 13,
+   "zdroj": "web – cestovný poriadok MHD Stará Ľubovňa (dopravca DZS-M.K.TRANS), linka 1 cez Levočskú ulicu, pracovný deň"
+  },
+  "linka_kolackov_spojov": {
+   "hodnota": 14,
+   "zdroj": "web – cestovný poriadok linky 072813 Stará Ľubovňa – Kolačkov, pracovný deň"
+  },
+  "linka_kolackov_min_tam": {
+   "hodnota": 13,
+   "zdroj": "web – cestovný poriadok linky 072813, zo zastávky „nemocnica“"
+  },
+  "linka_kolackov_min_spat": {
+   "hodnota": 18,
+   "zdroj": "web – cestovný poriadok linky 072813"
+  }
+ },
+ "kolackov": {
+  "zs_ziaci": {
+   "hodnota": 188,
+   "zdroj": "web – CVTI zs_z.xls a speczs_z.xls, 2025/26 (101 v bežných a 87 v špeciálnych triedach)"
+  },
+  "zs_bezne": {
+   "hodnota": 101,
+   "zdroj": "web – CVTI zs_z.xls, 2025/26"
+  },
+  "zs_specialne": {
+   "hodnota": 87,
+   "zdroj": "web – CVTI speczs_z.xls, 2025/26"
+  },
+  "ms_deti": {
+   "hodnota": 55,
+   "zdroj": "web – CVTI ms_z.xls, 2025/26"
+  },
+  "nova_lubovna_ziaci": {
+   "hodnota": 292,
+   "zdroj": "web – zssmsnovalubovna.edupage.org, 2026/27"
+  },
+  "nova_lubovna_z_kolackova": {
+   "hodnota": 45,
+   "zdroj": "web – zssmsnovalubovna.edupage.org, 2026/27"
+  },
+  "osada_obyvatelia_smark": {
+   "hodnota": 555,
+   "zdroj": "web – SMARK 2025"
+  },
+  "osada_obydlia_smark": {
+   "hodnota": 80,
+   "zdroj": "web – SMARK 2025"
+  },
+  "poziar": {
+   "hodnota": "26. 11. 2026",
+   "zdroj": "web – MV SR, tlačová správa z 2. 12. 2026"
+  },
+  "uks_zasadnutie": {
+   "hodnota": "2. 12. 2026",
+   "zdroj": "web – MV SR, tlačová správa z 2. 12. 2026"
+  },
+  "uks_suma_eur": {
+   "hodnota": 1500000,
+   "zdroj": "web – MV SR, tlačová správa z 2. 12. 2026 (dočasné núdzové ubytovanie)"
+  },
+  "unimobunky": {
+   "hodnota": 120,
+   "zdroj": "web – médiá (STVR, Korzár), 2. 12. 2026; v tlačovej správe MV SR počet nie je"
+  },
+  "eu_silc_osob_na_domacnost": {
+   "hodnota": 4.3,
+   "zdroj": "web – EU SILC MRK 2020, analytická správa Úradu splnomocnenca vlády SR pre rómske komunity"
+  }
+ },
+ "financovanie": {
+  "dotacia_md_pct": {
+   "hodnota": 40,
+   "zdroj": "predpis – § 8 zákona č. 443/2010 Z. z. (základná výška dotácie z oprávnených nákladov)"
+  },
+  "dotacia_nro_pct": {
+   "hodnota": 10,
+   "zdroj": "predpis – § 8 zákona č. 443/2010 Z. z. (zvýšenie v najmenej rozvinutom okrese)"
+  },
+  "opravneny_naklad_vystavba_s_dph": {
+   "hodnota": 1670,
+   "zdroj": "predpis – príloha č. 2 vyhlášky MDV SR č. 181/2019 Z. z. v znení č. 265/2025 Z. z. (s DPH)"
+  },
+  "opravneny_naklad_uprava_s_dph": {
+   "hodnota": 1520,
+   "zdroj": "predpis – tamže (s DPH)"
+  },
+  "sfrb_uver_pct": {
+   "hodnota": 80,
+   "zdroj": "predpis – zákon č. 150/2013 Z. z. a vyhláška č. 284/2013 Z. z. v znení č. 264/2025 Z. z."
+  },
+  "sfrb_limit_eur_m2": {
+   "hodnota": 1600,
+   "zdroj": "predpis – tamže"
+  },
+  "sfrb_splatnost_rokov": {
+   "hodnota": 40,
+   "zdroj": "predpis – tamže"
+  },
+  "sfrb_urok_nro_pct": {
+   "hodnota": 0,
+   "zdroj": "predpis – tamže (najmenej rozvinutý okres)"
+  },
+  "vyzva_ps_alokacia_eur": {
+   "hodnota": 30000000,
+   "zdroj": "web – výzva PSK-UV-015-2026-DV-EFRR, Program Slovensko, vyhlásená 13. 7. 2026"
+  },
+  "vyzva_ps_benchmark_nova_s_dph": {
+   "hodnota": 1800,
+   "zdroj": "web – výzva PSK-UV-015-2026-DV-EFRR (s DPH)"
+  },
+  "vyzva_ps_benchmark_rekon_s_dph": {
+   "hodnota": 1480,
+   "zdroj": "web – výzva PSK-UV-015-2026-DV-EFRR (s DPH)"
+  },
+  "vyzva_ps_udrzatelnost_rokov": {
+   "hodnota": 20,
+   "zdroj": "web – výzva PSK-UV-015-2026-DV-EFRR"
+  },
+  "vyzva_ps_uzavierky": {
+   "hodnota": "4. 9. 2026 a 30. 11. 2026",
+   "zdroj": "web – výzva PSK-UV-015-2026-DV-EFRR"
+  },
+  "dochadzka_ms_m": {
+   "hodnota": 400,
+   "zdroj": "predpis – vyhláška č. 69/2024 Z. z. (odporúčaná dochádzková vzdialenosť materskej školy)"
+  },
+  "dochadzka_zs_m": {
+   "hodnota": 700,
+   "zdroj": "predpis – vyhláška č. 69/2024 Z. z. (základná škola)"
+  },
+  "dochadzka_zastavka_m": {
+   "hodnota": 500,
+   "zdroj": "predpis – vyhláška č. 69/2024 Z. z. (zastávka verejnej dopravy)"
+  },
+  "pobrezne_pozemky_m": {
+   "hodnota": 10,
+   "zdroj": "predpis – § 49 zákona č. 364/2004 Z. z. o vodách"
+  }
+ },
+ "pdf_dlznika": {
+  "rok_vystavby": {
+   "hodnota": 1989,
+   "zdroj": "PDF s. 4"
+  },
+  "dom_A_m": {
+   "hodnota": [
+    24.8,
+    13.1
+   ],
+   "zdroj": "PDF s. 9"
+  },
+  "dom_B_m": {
+   "hodnota": [
+    25.0,
+    13.1
+   ],
+   "zdroj": "PDF s. 10"
+  },
+  "haly_m2": {
+   "hodnota": [
+    1344,
+    608,
+    1952
+   ],
+   "zdroj": "PDF s. 7"
+  },
+  "lv": {
+   "hodnota": 1382,
+   "zdroj": "PDF s. 4; potvrdenie MsÚ s. 1"
+  },
+  "ico": {
+   "hodnota": "47420171",
+   "zdroj": "PDF s. 4"
+  },
+  "stavba_domov_mes": {
+   "hodnota": 18,
+   "zdroj": "PDF s. 13"
+  },
+  "sanacia_hal_mes": {
+   "hodnota": 10,
+   "zdroj": "PDF s. 13"
+  }
+ },
+ "zadanie": {
+  "predbezna_poloha": {
+   "hodnota": [
+    49.2953,
+    20.6903
+   ],
+   "zdroj": "zadanie – predbežný údaj na overenie"
+  },
+  "projekt_a_povolenie_mes": {
+   "hodnota": 6,
+   "zdroj": "odhad – projekt a povolenie rekonštrukcie; zhodné s vypocet/vstupy.json (etapa 1)"
+  }
+ }
+}

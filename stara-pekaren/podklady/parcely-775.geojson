@@ -1,0 +1,96 @@
+{
+ "type": "FeatureCollection",
+ "name": "parcely-775",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "nazov": "Areál Levočská 11, Stará Ľubovňa – parcely 775/1 až 775/5 (LV č. 1382)",
+    "vymera_LV_m2": 10789.0,
+    "vymera_geometrie_m2": 10787.4,
+    "zdroj": "ORIENTAČNÁ hranica: os Levočskej ulice +5 m, obslužná komunikácia −3 m (OpenStreetMap), severný okraj kalibrovaný na výmeru 10 789 m² z LV č. 1382 (PDF s. 4). NIE JE to katastrálna hranica.",
+    "presnost": "orientačná (± niekoľko metrov)",
+    "delenie_na_parcely": "nezistené – hranice jednotlivých parciel 775/1–775/5 nie sú k dispozícii"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       20.6899492,
+       49.2959722
+      ],
+      [
+       20.6899638,
+       49.2960806
+      ],
+      [
+       20.6899923,
+       49.2961852
+      ],
+      [
+       20.6900681,
+       49.2964
+      ],
+      [
+       20.6909605,
+       49.2965007
+      ],
+      [
+       20.6909796,
+       49.2962074
+      ],
+      [
+       20.6910459,
+       49.2959357
+      ],
+      [
+       20.6911854,
+       49.2955447
+      ],
+      [
+       20.6911801,
+       49.2954921
+      ],
+      [
+       20.6911536,
+       49.2954399
+      ],
+      [
+       20.6910933,
+       49.2953651
+      ],
+      [
+       20.6910259,
+       49.2953159
+      ],
+      [
+       20.6908661,
+       49.2952272
+      ],
+      [
+       20.6907277,
+       49.2951872
+      ],
+      [
+       20.69055,
+       49.2951657
+      ],
+      [
+       20.6900709,
+       49.295173
+      ],
+      [
+       20.6899554,
+       49.2957438
+      ],
+      [
+       20.6899492,
+       49.2959722
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

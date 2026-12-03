@@ -1,0 +1,14 @@
+[out:json][timeout:120];
+(
+  way["highway"](49.270,20.650,49.330,20.730);
+  nwr["amenity"~"school|kindergarten|college|university|hospital|clinic|doctors|social_facility|townhall|bus_station|community_centre|pharmacy|childcare|music_school|library"](49.270,20.650,49.330,20.730);
+  nwr["office"="employment_agency"](49.270,20.650,49.330,20.730);
+  nwr["office"="government"](49.270,20.650,49.330,20.730);
+  node["highway"="bus_stop"](49.270,20.650,49.330,20.730);
+  nwr["railway"~"station|halt"](49.270,20.650,49.330,20.730);
+  way["waterway"~"river|stream"](49.270,20.650,49.330,20.730);
+  way["railway"="rail"](49.270,20.650,49.330,20.730);
+  way["landuse"~"forest|residential|industrial"](49.270,20.650,49.330,20.730);
+  node["place"](49.200,20.60,49.330,20.80);
+);
+out tags geom;

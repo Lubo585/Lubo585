@@ -1,0 +1,15 @@
+# Dôverné a chránené podklady – neukladajú sa do (verejného) repozitára.
+# Podklad dlžníka a sken potvrdenia MsÚ
+podklady/Stara-pekaren-prezentacia-pre-fond.pdf
+podklady/Potvrdenie-MsU-funkcne-vyuzitie-2026-01-09.pdf
+# Súbory s údajmi o úvere, záložnom práve a hodnote posudku
+podklady/fakty.md
+podklady/otvorene-otazky.md
+podklady/udaje-doverne.json
+# Satelitné zábery Google Maps (chránené autorským právom)
+podklady/foto-okolie/*.png
+# Rendery a AI obraz bez popisného pásu
+studia/vizualizacia/surove/
+# Pracovné súbory
+__pycache__/
+*.pyc
