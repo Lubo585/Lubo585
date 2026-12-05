@@ -6,7 +6,7 @@ Pracovná štúdia k rokovaniu (november 2026). Nadväzuje na variant A (novosta
 
 | Súbor | Popis |
 |---|---|
-| `Merkury_Market_Stara_Lubovna_variant_B_sanacia_pristavba_SK.pptx / .pdf` | prezentácia v slovenčine (24 strán) |
+| `Merkury_Market_Stara_Lubovna_variant_B_sanacia_pristavba_SK.pptx / .pdf` | prezentácia v slovenčine (26 strán, vrátane cien pozemkov v Starej Ľubovni) |
 | `Merkury_Market_Stara_Lubovna_wariant_B_modernizacja_dobudowa_PL.pptx / .pdf` | prezentácia v poľštine |
 | `Rozpocet_Merkury_Market_variant_B.xlsx` | položkový odhad nákladov SK/PL so vzorcami (67 položiek, súhrn bez DPH, porovnanie s novostavbou) |
 | `vykresy/` | súčasný stav, situácia, doprava, pôdorys (SK + PL) |

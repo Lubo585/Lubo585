@@ -266,6 +266,39 @@ table(s, 7.0, 1.95, 5.85, rows, [4.3, 1.5], size=10.5, row_h=0.4, align_right=(1
 h2(s, 7.0, 4.5, 6, T("Kde sa dá ušetriť", "Gdzie można oszczędzić"))
 tb(s, 7.0, 4.9, 5.85, 2.1, [T("Severný blok: len náter fasády a ponechanie okien → cca −90 tis. €", "Blok północny: tylko malowanie elewacji i pozostawienie okien → ok. −90 tys. €"), T("Zázemie zamestnancov v hale namiesto 2. NP bloku → cca −70 tis. €", "Zaplecze pracowników w hali zamiast piętra bloku → ok. −70 tys. €"),
     T("Ponechanie vyhovujúcej časti starých spevnených plôch a južnej cesty → cca −60 tis. €", "Pozostawienie dobrej części starych nawierzchni i drogi południowej → ok. −60 tys. €"), T("Ak prieskum potvrdí dobrý stav strešných panelov, stačí nové zateplenie a fólia → cca −50 tis. €", "Jeśli ekspertyza potwierdzi dobry stan płyt dachowych, wystarczy nowe ocieplenie i membrana → ok. −50 tys. €")], size=11, bullet=True)
+# ============ 20a-b land prices in Stará Ľubovňa (3 most expensive listings per m², nehnutelnosti.sk) ============
+LL = json.load(open(os.path.join(HERE, "listings.json"))); TOP = LL["top"]; AREA = 10789; AVG = sum(t["ppm"] for t in TOP) / 3
+def e2(v): return num(v, 2) + "\u00a0€/m²"
+LNOTE = T(f"Zdroj: nehnutelnosti.sk, pozemky na predaj v meste Stará Ľubovňa, stav k 5. 12. 2026; tri najdrahšie z {LL['n_listings']} inzerátov podľa ceny za m². Ide o ponukové ceny, nie o ceny dosiahnuté pri predaji.", f"Źródło: nehnutelnosti.sk, działki na sprzedaż w mieście Stará Ľubovňa, stan na 5.12.2026; trzy najdroższe z {LL['n_listings']} ogłoszeń według ceny za m². Są to ceny ofertowe, a nie transakcyjne.")
+# ---- 2 the three listings
+s = content(T("Ceny pozemkov v Starej Ľubovni: tri najdrahšie inzeráty", "Ceny działek w Starej Ľubovni: trzy najdroższe ogłoszenia"), note=False, k=1.0)
+desc = [
+ (T("Stavebný pozemok pre rodinný dom", "Działka budowlana pod dom jednorodzinny"), [T("Siete: elektrina, voda, plyn, kanalizácia", "Media: prąd, woda, gaz, kanalizacja"), T("Prístupová cesta, bez tiarch", "Droga dojazdowa, bez obciążeń"), T("Predáva: BeMi realitná kancelária", "Sprzedaje: BeMi realitná kancelária (biuro nieruchomości)")], T("cena za m² uvedená na portáli", "cena za m² podana na portalu")),
+ (T("Stavebný pozemok pre rodinný dom, parc. č. 6266/92", "Działka budowlana pod dom jednorodzinny, dz. nr 6266/92"), [T("Siete a prípojky: voda, elektrina, kanalizácia, plyn", "Media i przyłącza: woda, prąd, kanalizacja, gaz"), T("Vybudovaný oporný múr, výhľad na hrad", "Wykonany mur oporowy, widok na zamek"), T("Predáva: súkromný predajca", "Sprzedaje: osoba prywatna")], T("cena za m² prepočítaná z ceny a výmery v inzeráte", "cena za m² przeliczona z ceny i powierzchni w ogłoszeniu")),
+ (T("Stavebný pozemok pre rodinný dom", "Działka budowlana pod dom jednorodzinny"), [T("Všetky inžinierske siete na pozemku", "Wszystkie media na działce"), T("Asfaltová cesta, chodníky, osvetlenie; bez tiarch", "Droga asfaltowa, chodniki, oświetlenie; bez obciążeń"), T("Predáva: Nové bývanie (realitná kancelária)", "Sprzedaje: Nové bývanie (biuro nieruchomości)")], T("cena za m² prepočítaná z ceny a výmery v inzeráte", "cena za m² przeliczona z ceny i powierzchni w ogłoszeniu"))]
+for i, t in enumerate(TOP):
+    x = 0.5 + i * 4.2; r = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(1.5), Inches(4.0), Inches(0.5)); r.fill.solid(); r.fill.fore_color.rgb = NAVY; r.line.fill.background(); r.shadow.inherit = False
+    tb(s, x + 0.1, 1.5, 3.8, 0.5, f"{t['rank']}. Šibeničná hora", size=14, bold=True, color=WHITE, font="Arial", anchor=MSO_ANCHOR.MIDDLE)
+    card(s, x, 2.1, 4.0, 1.35, e2(t["ppm"]), desc[i][2], 30)
+    table(s, x, 3.6, 4.0, [[T("Výmera", "Powierzchnia"), f"{num(t['area'])} m²"], [T("Ponuková cena", "Cena ofertowa"), eur(t["price"])], [T("Lokalita", "Lokalizacja"), T(t["loc"], t["loc"].replace("parc. č.", "dz. nr"))]], [1.5, 2.5], size=11, row_h=0.42, header=False)
+    tb(s, x, 4.95, 4.0, 1.5, [desc[i][0]] + desc[i][1], size=11.5, bullet=True, space=3)
+    bx = tb(s, x, 6.45, 4.0, 0.5, [[(T("Inzerát na nehnutelnosti.sk: ", "Ogłoszenie na nehnutelnosti.sk: "), False), (t["id"], False)]], size=9, color=GREY, italic=True); bx.text_frame.paragraphs[0].runs[1].hyperlink.address = t["url"]
+tb(s, 0.5, 7.05, 11.6, 0.3, LNOTE, size=8, color=GREY, italic=True)
+# ---- 3 summary + projection
+s = content(T("Ceny pozemkov: prepočet na areál Stará Pekáreň", "Ceny działek: przeliczenie na teren Stará Pekáreň"), note=False, k=1.0)
+cd = CategoryChartData(); cd.categories = [f"{t['rank']}. · {num(t['area'])} m²" for t in TOP][::-1] ; cd.add_series("€/m²", [round(t["ppm"], 2) for t in TOP][::-1])
+gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(0.5), Inches(1.5), Inches(5.6), Inches(2.9), cd); ch = gf.chart; ch.has_legend = False; ch.has_title = True; ch.chart_title.text_frame.text = T("Ponuková cena v €/m²", "Cena ofertowa w €/m²"); ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(11)
+pl_ = ch.plots[0]; pl_.gap_width = 60; pl_.has_data_labels = True; pl_.data_labels.font.size = Pt(11); pl_.data_labels.font.bold = True; pl_.data_labels.number_format = "0.00"; pl_.data_labels.number_format_is_linked = False; pl_.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END; pl_.series[0].format.fill.solid(); pl_.series[0].format.fill.fore_color.rgb = ORANGE
+ch.category_axis.tick_labels.font.size = Pt(11); ch.value_axis.minimum_scale = 0; ch.value_axis.maximum_scale = 175; ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False
+card(s, 0.5, 4.55, 2.7, 1.5, e2(AVG), T("priemer troch najdrahších inzerátov", "średnia trzech najdroższych ogłoszeń"), 24); card(s, 3.4, 4.55, 2.7, 1.5, f"{num(TOP[2]['ppm'], 0)}–{num(TOP[0]['ppm'], 0)} €/m²", T("rozpätie troch najdrahších inzerátov", "rozpiętość trzech najdroższych ogłoszeń"), 24)
+h2(s, 6.5, 1.5, 6.3, T(f"Prepočet na areál Stará Pekáreň ({num(AREA)} m²)", f"Przeliczenie na teren Stará Pekáreň ({num(AREA)} m²)"))
+rows = [[T("Cena za m²", "Cena za m²"), T("Zdroj", "Źródło"), T("Hodnota pozemku", "Wartość gruntu")]] + [[e2(t["ppm"]), T(f"{t['rank']}. inzerát", f"{t['rank']}. ogłoszenie"), eur(t["ppm"] * AREA)] for t in TOP] + [[e2(AVG), T("priemer", "średnia"), eur(AVG * AREA)]]
+table(s, 6.5, 1.95, 6.35, rows, [1.7, 1.9, 2.0], size=12, row_h=0.42, bold_last=True, align_right=(2,))
+tb(s, 6.5, 4.25, 6.35, 2.7, [T("Znalecký posudok z roku 2024 ocenil celý areál vrátane stavieb na 1 850 000 €", "Operat szacunkowy z 2024 r. wycenił cały teren z zabudowaniami na 1 850 000 €"),
+    T("Do projektu bolo navyše preinvestovaných 120 000 € bez DPH na architekta", "W projekt zainwestowano dodatkowo 120 000 € netto na architekta"),
+    T("Areál leží pri hlavnom ťahu (Levočská, III/3146), má vlastnú trafostanicu a všetky siete", "Teren leży przy głównej trasie (ul. Levočská, III/3146), ma własną stację trafo i wszystkie media"),
+    T("Porovnávané inzeráty sú stavebné pozemky pre rodinné domy s výmerou 600–645 m²; prepočet na väčší komerčný areál je orientačný", "Porównywane ogłoszenia to działki pod domy jednorodzinne o powierzchni 600–645 m²; przeliczenie na większy teren komercyjny jest orientacyjne")], size=12, bullet=True, space=6)
+tb(s, 0.5, 7.05, 11.6, 0.3, LNOTE, size=8, color=GREY, italic=True)
 # ============ 21 timeline ============
 s = content(T("Harmonogram prípravy a výstavby", "Harmonogram przygotowania i budowy"), k=1.12)
 rows = [[T("Fáza", "Etap"), T("Obsah", "Zakres"), T("Mesiace", "Miesiące")],
