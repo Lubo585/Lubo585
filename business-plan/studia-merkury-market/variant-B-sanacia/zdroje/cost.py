@@ -149,8 +149,6 @@ def build(path):
     r += 1; tr = r
     for j, v in enumerate(["", "INVESTIČNÉ NÁKLADY SPOLU BEZ DPH", "KOSZT INWESTYCJI RAZEM NETTO", None, f"=E{zr}+SUM(E{pr0}:E{r - 1})", None]): c = ws.cell(r, j + 1, v); c.font = Font(name="Arial", size=11, bold=True, color="FFFFFF"); c.fill = PatternFill("solid", fgColor=ORANGE); c.border = bd
     ws.cell(r, 5).number_format = EUR
-    r += 1; ws.cell(r, 2, "DPH").font = nf; ws.cell(r, 3, "VAT").font = nf; ws.cell(r, 4, VAT).number_format = "0%"; ws.cell(r, 4).font = Font(name="Arial", size=10, color="0000FF"); ws.cell(r, 5, f"=E{tr}*D{r}").number_format = EUR
-    r += 1; ws.cell(r, 2, "Investičné náklady spolu s DPH").font = bf; ws.cell(r, 3, "Koszt inwestycji brutto").font = bf; ws.cell(r, 5, f"=E{tr}+E{r - 1}").number_format = EUR; ws.cell(r, 5).font = bf
     # key figures block (row zr+12 holds operating area used for €/m²)
     kr = zr + 9
     ws.cell(kr, 2, "Kľúčové ukazovatele · Wskaźniki").font = Font(name="Arial", size=11, bold=True, color=NAVY)

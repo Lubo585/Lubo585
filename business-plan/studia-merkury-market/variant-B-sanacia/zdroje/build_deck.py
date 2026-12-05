@@ -234,12 +234,12 @@ cd = CategoryChartData(); cd.categories = [c for c, *_ in C["so"]][::-1]; cd.add
 gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(8.4), Inches(1.45), Inches(4.5), Inches(3.3), cd); ch = gf.chart; ch.has_legend = False; ch.has_title = True; ch.chart_title.text_frame.text = T("tis. € bez DPH", "tys. € netto"); ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(10)
 pl_ = ch.plots[0]; pl_.gap_width = 60; pl_.has_data_labels = True; pl_.data_labels.font.size = Pt(10); pl_.data_labels.number_format = "#,##0"; pl_.data_labels.number_format_is_linked = False; pl_.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END; pl_.series[0].format.fill.solid(); pl_.series[0].format.fill.fore_color.rgb = ORANGE
 ch.category_axis.tick_labels.font.size = Pt(10); ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False
-card(s, 8.4, 4.85, 2.15, 1.45, eur(C["per_m2_op"]), T("na m² prevádzkovej plochy (3 205 m²)", "na m² powierzchni operacyjnej (3 205 m²)"), 20); card(s, 10.75, 4.85, 2.15, 1.45, mil(C["gross"]), T("s DPH 23 %", "z VAT 23 % (stawka słowacka)"), 20)
-tb(s, 8.4, 6.4, 4.5, 0.6, T("Cenová úroveň 2026, presnosť ±15 %. Položkový rozpočet (" + str(C["n_items"]) + " položiek) je v priloženom Exceli.", "Poziom cen 2026, dokładność ±15 %. Kosztorys pozycyjny (" + str(C["n_items"]) + " pozycji) w załączonym Excelu."), size=10, color=GREY, italic=True)
+card(s, 8.4, 4.85, 2.15, 1.45, eur(C["per_m2_op"]), T("na m² prevádzkovej plochy (3 205 m²)", "na m² powierzchni operacyjnej (3 205 m²)"), 20); card(s, 10.75, 4.85, 2.15, 1.45, eur(C["per_m2_gfa"]), T("na m² hrubej podlažnej plochy (4 180 m²)", "na m² powierzchni całkowitej (4 180 m²)"), 20)
+tb(s, 8.4, 6.4, 4.5, 0.6, T("Všetky ceny sú bez DPH. Cenová úroveň 2026, presnosť ±15 %. Položkový rozpočet (" + str(C["n_items"]) + " položiek) je v priloženom Exceli.", "Wszystkie ceny netto (bez VAT). Poziom cen 2026, dokładność ±15 %. Kosztorys pozycyjny (" + str(C["n_items"]) + " pozycji) w załączonym Excelu."), size=10, color=GREY, italic=True)
 # ============ 19 cost detail ============
 s = content(T("Odhad nákladov – hlavné položky", "Szacunek kosztów – główne pozycje"), k=1.12)
 so = {c: v for c, _, _, v in C["so"]}
-rows = [[T("Objekt", "Obiekt"), T("Čo je v cene", "Co obejmuje"), T("Ukazovateľ", "Wskaźnik"), "€"],
+rows = [[T("Objekt", "Obiekt"), T("Čo je v cene", "Co obejmuje"), T("Ukazovateľ", "Wskaźnik"), T("€ bez DPH", "€ netto")],
   ["SO 00", T("Asanácia 775/3, 775/4, 775/5 a drobných stavieb (≈ 4 900 m³), staré spevnené plochy, terénne úpravy, rezerva na environmentálnu záťaž 25 tis. €", "Rozbiórka 775/3, 775/4, 775/5 i drobnych obiektów (≈ 4 900 m³), stare nawierzchnie, roboty ziemne, rezerwa środowiskowa 25 tys. €"), T("22 €/m² pozemku", "22 €/m² działki"), eur(so["SO 00"])],
   ["SO 01a", T("Prieskum, búracie práce, sanácia skeletu 38 €/m², podlaha 72 €/m², strecha 105 €/m², nový plášť 98 €/m²", "Ekspertyza, rozbiórki, naprawa szkieletu 38 €/m², posadzka 72 €/m², dach 105 €/m², nowa elewacja 98 €/m²"), f"{num(so['SO 01a'] / 1667)} €/m²", eur(so["SO 01a"])],
   ["SO 01b", T("Základy 82 €/m², nosná konštrukcia 158 €/m², strecha 112 €/m², plášť 98 €/m², portál a presklenie 68 tis. €, podlaha 68 €/m²", "Fundamenty 82 €/m², konstrukcja 158 €/m², dach 112 €/m², elewacja 98 €/m², portal i przeszklenie 68 tys. €, posadzka 68 €/m²"), f"{num(so['SO 01b'] / 1213)} €/m²", eur(so["SO 01b"])],
@@ -260,7 +260,7 @@ card(s, 0.5, 5.05, 3.0, 1.6, "−" + mil(cm["delta_total"]), T(f"úspora variant
 tb(s, 3.7, 5.05, 3.0, 1.8, T("Úspora vzniká využitím skeletu a základov pôvodnej haly a vynechaním jej asanácie. Severný blok vychádza cenovo neutrálne.", "Oszczędność wynika z wykorzystania szkieletu i fundamentów istniejącej hali oraz rezygnacji z jej rozbiórki. Blok północny jest kosztowo neutralny."), size=12.5, color=GREY)
 h2(s, 7.0, 1.5, 6, T("Voliteľné položky (nie sú v súčte)", "Pozycje opcjonalne (poza sumą)"))
 on = [T("Sprinklery – len ak ich vyžiada požiarny projekt", "Tryskacze – tylko jeśli wymaga ich projekt ppoż."), T("Fotovoltika na streche 100 kWp", "Fotowoltaika na dachu 100 kWp"), T("Asanácia admin. budovy + 20 státí", "Rozbiórka bud. admin. + 20 miejsc"), T("Severný výjazd na Levočskú", "Północny wyjazd na ul. Levočską")]
-rows = [[T("Položka", "Pozycja"), "€"]] + [[on[i], eur(o[2])] for i, o in enumerate(C["opt"])]
+rows = [[T("Položka", "Pozycja"), T("€ bez DPH", "€ netto")]] + [[on[i], eur(o[2])] for i, o in enumerate(C["opt"])]
 table(s, 7.0, 1.95, 5.85, rows, [4.3, 1.5], size=10.5, row_h=0.4, align_right=(1,))
 h2(s, 7.0, 4.5, 6, T("Kde sa dá ušetriť", "Gdzie można oszczędzić"))
 tb(s, 7.0, 4.9, 5.85, 2.1, [T("Severný blok: len náter fasády a ponechanie okien → cca −90 tis. €", "Blok północny: tylko malowanie elewacji i pozostawienie okien → ok. −90 tys. €"), T("Zázemie zamestnancov v hale namiesto 2. NP bloku → cca −70 tis. €", "Zaplecze pracowników w hali zamiast piętra bloku → ok. −70 tys. €"),
