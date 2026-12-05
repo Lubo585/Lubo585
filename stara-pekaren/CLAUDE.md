@@ -28,7 +28,9 @@ Prešovský samosprávny kraj.
 6. **Štúdia nie je architektonický projekt.** Každý výkres nesie označenie
    „hmotová štúdia – nie je projektová dokumentácia“. Statika, požiarna bezpečnosť,
    preslnenie, denné osvetlenie, odstupy, hluk a siete sa overujú až v projekte.
-7. **Kúpna cena sa neuvádza.** V dokumentoch je pole „[doplní vlastník]“.
+7. **Kúpna cena: „dohodou“** (údaj vlastníka, 5. 12. 2026). Suma sa v dokumentoch neuvádza.
+   Predkladateľ ponuky: BauHausEurope s.r.o. (údaj vlastníka, 5. 12. 2026). Obe hodnoty sú
+   v `skripty/dokumenty.py` (`PREDKLADATEL`, `KUPNA_CENA`); kúpna cena aj v `skripty/obsah.py`.
 8. **Vecný tón.** Bez hodnotenia rozhodnutí štátu, obce či mesta; bez stigmatizujúcich
    formulácií o obyvateľoch.
 9. **Geometria:** situácia zo s. 6 PDF je len ilustračná. Súbor

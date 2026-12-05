@@ -66,7 +66,7 @@ def zhrnutie():
             f"požadovaným ({AREAL['regulativy']['parkovanie_na_byt']} státia na byt).",
             f"**Náklady – odhad:** {mil(NC['spolu_eur'])} až {mil(NC['spolu_horny_odhad_eur'])} bez DPH, bez kúpnej ceny areálu a bez dočasných modulov "
             f"({eur(NC['na_byt_eur'])} až {eur(NC['na_byt_horny_eur'])} na byt). Vychádza z jednotkových cien vlastníka bez rozpočtu a ponúk [[PDF s. 8, 12, 18]].",
-            "**Kúpna cena areálu:** [doplní vlastník].",
+            "**Kúpna cena areálu:** dohodou.",
         ]),
         ("h3", "Čo musí adresát vedieť vopred"),
         ("ul", [
@@ -482,7 +482,7 @@ def naklady_text():
         ("p", "**Celý výpočet je odhad.** Jednotkové ceny 600 a 1 200 €/m² sú údaje vlastníka bez rozpočtu a bez ponúk dodávateľov [[PDF s. 8, 12, 18]] a slúžia len ako referencia. "
               "Sumy sú bez DPH."),
         tab_naklady(),
-        ("p", f"**V odhade nie je:** kúpna cena areálu – **[doplní vlastník]**; dočasné moduly a ich prevádzka (zabezpečuje štát); vnútorné vybavenie materskej školy, ambulancie "
+        ("p", f"**V odhade nie je:** kúpna cena areálu – **dohodou**; dočasné moduly a ich prevádzka (zabezpečuje štát); vnútorné vybavenie materskej školy, ambulancie "
               "a komunitného centra; prevádzka (správa domov, asistenti bývania, terénna sociálna práca); vyvolané investície v školách; DPH. "
               f"Samotná stavba bytových domov vo variante C vychádza na {eur(NC['bytove_domy_stavba_na_m2_podlahovej_plochy_eur'])} na m² podlahovej plochy bytu bez DPH [[výpočet]]."),
     ]
@@ -552,7 +552,7 @@ def rizika(hlavne=False):
 def otazky():
     return [
         ("h3", "Otvorené otázky"),
-        ("p", "**Na vlastníka:** kúpna cena [doplní vlastník]; územné rozhodnutie; export parciel z katastra; aktuálny list vlastníctva; ktorý dom je A a ktorý B; zameranie budov; "
+        ("p", "**Na vlastníka:** kúpna cena – dohodou, predmet rokovania; územné rozhodnutie; export parciel z katastra; aktuálny list vlastníctva; ktorý dom je A a ktorý B; zameranie budov; "
               "výmaz záložného práva; rozsah ponuky (len predaj, alebo aj príprava projektu)."),
         ("p", "**Na štát, kraj a mesto:** kto bude kupujúci a vlastník bytov; či sa zvažuje riešenie mimo obce a pre akú časť domácností; skutočná štruktúra domácností a vek detí; "
               "zmiešané obsadenie; postup pri regulatíve parkovania; kapacity škôl a školské obvody; typ a počet modulov; kto bude správcom a kto zabezpečí sociálnu prácu."),

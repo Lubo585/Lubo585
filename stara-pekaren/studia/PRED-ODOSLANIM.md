@@ -1,6 +1,6 @@
 # Pred odoslaním – čo má vlastník doplniť a potvrdiť
 
-Stav k 3. 12. 2026. Tento zoznam nie je súčasťou ponuky; je to pracovná pomôcka.
+Stav k 5. 12. 2026. Tento zoznam nie je súčasťou ponuky; je to pracovná pomôcka.
 
 ## Čo sa odosiela
 
@@ -24,12 +24,16 @@ V dokumentoch sú označené hranatými zátvorkami `[…]`.
 
 | Čo | Kde |
 |---|---|
-| Kúpna cena (bez DPH, alebo s uvedením DPH) | list; štúdia s. 1, 2, 12, 13 |
-| Kto ponuku predkladá – obchodné meno | štúdia s. 1 |
-| Hlavička odosielateľa – obchodné meno, sídlo, IČO, kontaktná osoba, telefón, e-mail | list |
+| Hlavička odosielateľa – sídlo, IČO, kontaktná osoba, telefón, e-mail (obchodné meno je doplnené) | list |
 | Miesto a dátum | list |
 | Meno, funkcia a podpis osoby oprávnenej konať | list |
 | Spôsob výmazu záložného práva pri prevode | štúdia s. 3 |
+
+Už doplnené podľa údajov vlastníka z 5. 12. 2026:
+
+- **predkladateľ: BauHausEurope s.r.o.** – titulná strana štúdie, hlavička a podpis listu;
+  obchodné meno je napísané tak, ako ho uvádza podklad, overte ho podľa obchodného registra;
+- **kúpna cena: dohodou** – list a štúdia s. 1, 2, 12 a 13; suma sa nikde neuvádza.
 
 ## 2. Čo treba potvrdiť
 
@@ -125,7 +129,7 @@ Adresát sa na to bude pýtať. Podrobnosti sú v kapitolách 4 a 7 štúdie.
 
 Polia v bode 1 sa dopĺňajú v zdrojoch, nie v PDF:
 
-- list a titulná strana: `skripty/dokumenty.py`,
+- list a titulná strana: `skripty/dokumenty.py` (predkladateľ a kúpna cena: `PREDKLADATEL`, `KUPNA_CENA`),
 - text štúdie: `skripty/obsah.py`,
 - prepínače obsahu z bodu 3: `REALISTICKE`, `LETECKY_ZABER` a `FOTO_SKOL` na začiatku `skripty/dokumenty.py`.
 

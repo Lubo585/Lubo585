@@ -155,4 +155,4 @@ Mesiace sa počítajú od rozhodnutia o kúpe a odovzdania areálu. Trvania sú 
 | **Spolu – horný odhad (+30 %)** | odhad – ceny bez ponúk | **21 649 915 €** | **21 267 340 €** | **19 528 034 €** |
 | Na byt (dolný – horný odhad) | výpočet | 137 635 € – 178 925 € | 118 547 € – 154 111 € | 112 101 € – 145 732 € |
 
-**V odhade nie je:** kúpna cena areálu – **[doplní vlastník]**; dočasné moduly a ich prevádzka (zabezpečuje štát); vnútorné vybavenie materskej školy, ambulancie a komunitného centra; prevádzka (správa domov, asistenti bývania, terénna sociálna práca); vyvolané investície v školách; DPH. Samotná stavba bytových domov vo variante C vychádza na 1 336 € na m² podlahovej plochy bytu bez DPH *[výpočet]*.
+**V odhade nie je:** kúpna cena areálu – **dohodou**; dočasné moduly a ich prevádzka (zabezpečuje štát); vnútorné vybavenie materskej školy, ambulancie a komunitného centra; prevádzka (správa domov, asistenti bývania, terénna sociálna práca); vyvolané investície v školách; DPH. Samotná stavba bytových domov vo variante C vychádza na 1 336 € na m² podlahovej plochy bytu bez DPH *[výpočet]*.

@@ -32,6 +32,8 @@ VYKRESY_A3 = [("../vykresy/01-situacia-C.svg", "Výkres č. 1 – situácia, var
               ("../mapa-skoly.svg", "Mapa škôl a dostupnosti")]
 N_LISTOV = len(VYKRESY_A3)
 # Prepínač obsahu – vlastník ho môže zmeniť pred odoslaním (pozri studia/PRED-ODOSLANIM.md).
+PREDKLADATEL = "BauHausEurope s.r.o."     # údaj vlastníka z 5. 12. 2026; zhoduje sa s vlastníkom podľa podkladu (PDF s. 1)
+KUPNA_CENA = "dohodou"                    # údaj vlastníka z 5. 12. 2026; suma sa v dokumentoch neuvádza
 REALISTICKE = True     # True: realistické obrazy z generátora (AI); False: len rendery 3D modelu hmôt z dát štúdie
 LETECKY_ZABER = True   # True: strana s leteckým záberom okolia (Google Maps) a náhľady „render v leteckom zábere“, ak sú súbory k dispozícii
 FOTO_SKOL = True       # True: fotografie škôl prevzaté z verejných webov (autorské práva tretích osôb – pozri studia/PRED-ODOSLANIM.md)
@@ -277,8 +279,8 @@ def html_studia():
 <figure><img src="../vizualizacia/{obraz("C")}" alt="3D obraz variantu C"><figcaption>Odporúčaný variant C, nadhľad od juhozápadu. {POPIS_3D}</figcaption></figure></div>
 <div><table class="obsah">
 <tr><td>Adresáti</td><td>Ústredný krízový štáb / Ministerstvo vnútra SR · splnomocnenec vlády SR pre rómske komunity · Prešovský samosprávny kraj</td></tr>
-<tr><td>Predkladá</td><td>vlastník areálu – [doplní vlastník]</td></tr>
-<tr><td>Kúpna cena</td><td>[doplní vlastník]</td></tr>
+<tr><td>Predkladá</td><td>{PREDKLADATEL} – vlastník areálu</td></tr>
+<tr><td>Kúpna cena</td><td>{KUPNA_CENA}</td></tr>
 <tr><td>Stav podkladov</td><td>{DATUM}; sumy bez DPH; každé číslo má uvedený zdroj, odhady sú označené</td></tr>
 <tr><td>Prílohy štúdie</td><td>výkresová príloha vo formáte A3 ({N_LISTOV} listov)</td></tr>
 <tr><td>Obsah</td><td>1 Zhrnutie · 2 Areál a poloha · 3 Varianty A, B, C · 4 Regulatívy a desegregácia · 5 Deti, školy a etapy · 6 Náklady a financovanie · 7 Riziká, otvorené otázky a zdroje</td></tr>
@@ -352,7 +354,7 @@ def html_list(n_stran):
     ET = C["etapy"]
     NC = C["naklady_odhad"]
     return f'''<!DOCTYPE html><html lang="sk"><head><meta charset="utf-8"><title>Sprievodný list – ponuka areálu Levočská 11</title><style>{CSS_LIST}</style></head><body><div class="l">
-<div class="od"><b>[doplní vlastník – obchodné meno, sídlo, IČO, kontaktná osoba, telefón, e-mail]</b></div>
+<div class="od"><b>{PREDKLADATEL}</b> · [doplní vlastník – sídlo, IČO, kontaktná osoba, telefón, e-mail]</div>
 <div class="adr">Ústredný krízový štáb<br>Ministerstvo vnútra Slovenskej republiky<br>Pribinova 2<br>812 72 Bratislava</div>
 <div class="dat">[miesto], [dátum – doplní vlastník]</div>
 <div class="vec">Vec: Ponuka areálu Levočská 11 v Starej Ľubovni na sociálne nájomné bývanie pre obyvateľov osady v obci Kolačkov</div>
@@ -370,11 +372,11 @@ ohrozeného územia, alebo ako riešenie pre časť domácností.</p>
 </ul>
 <p>Štúdia nie je projektová dokumentácia. Otvorene uvádza, čo zatiaľ overené nie je a čo treba dohodnúť: regulatív parkovania v územnom pláne mesta, kapacity škôl,
 statický posudok budov, presnú hranicu pozemku, otázku sústredenia obyvateľov na jednom mieste a to, kto bude vlastníkom bytov a žiadateľom o podporu.</p>
-<p><b>Kúpna cena: [doplní vlastník].</b></p>
+<p><b>Kúpna cena: {KUPNA_CENA}.</b></p>
 <p>Sme pripravení bezodkladne umožniť obhliadku areálu, odovzdať všetky podklady (list vlastníctva, potvrdenie mesta o funkčnom využití pozemku, znalecký posudok),
 poskytnúť súčinnosť pri zameraní a odborných posudkoch a rokovať o dočasnom využití hál a spevnených plôch ešte pred prevodom.</p>
 <p>Radi sa zúčastníme rokovania v termíne, ktorý určíte.</p>
-<div class="pod">S úctou<br><br><br>[meno, funkcia, podpis – doplní vlastník]</div>
+<div class="pod">S úctou<br><br>[meno, funkcia, podpis – doplní vlastník]<br>{PREDKLADATEL}</div>
 <div class="pr"><b>Prílohy:</b> 1. Hmotová štúdia – Sociálne nájomné bývanie, Levočská 11, Stará Ľubovňa ({n_stran} strán) · 2. Výkresová príloha vo formáte A3 ({N_LISTOV} listov)<br>
 <b>Na vedomie:</b> splnomocnenec vlády Slovenskej republiky pre rómske komunity · predseda Prešovského samosprávneho kraja</div>
 </div></body></html>'''
