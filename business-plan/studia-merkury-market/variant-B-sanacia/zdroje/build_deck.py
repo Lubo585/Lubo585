@@ -309,6 +309,26 @@ rows = [[T("Čo je hotové", "Co jest gotowe"), T("Popis", "Opis"), T("Hodnota /
 table(s, 0.5, 1.5, 12.35, rows, [2.2, 7.6, 2.0], size=12, row_h=0.62, align_right=(2,))
 tb(s, 0.5, 6.25, 12.35, 0.7, [T("Investované peniaze neležia: povolenia sú vybavené a stavať sa dá hneď, takže predajňa začne zarábať skôr.", "Zainwestowane pieniądze nie leżą: pozwolenia są załatwione i można budować od razu, więc sklep zacznie zarabiać wcześniej.")], size=13, bullet=True)
 tb(s, 0.5, 7.05, 11.6, 0.3, T("Hodnoty a úspory sú odhadom predávajúceho, bez DPH.", "Wartości i oszczędności są szacunkiem sprzedającego, netto."), size=8, color=GREY, italic=True)
+# ---- office photos (renovated offices and staff facilities, 300 m²)
+OFF_NOTE = T("Fotografie súčasného stavu kancelárií v administratívnej budove areálu.", "Zdjęcia obecnego stanu biur w budynku administracyjnym na terenie.")
+def photo_row(s, items, y=1.5):
+    wph, hph, gap = 2.36, 3.15, 0.2; x0 = (13.333 - (5 * wph + 4 * gap)) / 2
+    for i, (fn, cap) in enumerate(items):
+        x = x0 + i * (wph + gap); p = s.shapes.add_picture(os.path.join(IMG, "office", fn + ".jpg"), Inches(x), Inches(y), Inches(wph), Inches(hph)); p.line.color.rgb = MID; p.line.width = Pt(0.75)
+        tb(s, x, y + hph + 0.04, wph, 0.32, cap, size=10.5, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
+    return x0
+s = content(T("Kancelárie pre manažment: 300 m² pripravených na užívanie", "Biura dla kierownictwa: 300 m² gotowych do użytku"), note=False, k=1.0)
+x0 = photo_row(s, [("reception", T("Recepcia", "Recepcja")), ("entrance", T("Vstup", "Wejście")), ("office1", T("Kancelária", "Biuro")), ("office2", T("Kancelária vedúceho", "Biuro kierownika")), ("meeting", T("Zasadacia miestnosť", "Sala konferencyjna"))])
+tb(s, x0, 5.2, 12.6, 1.8, [T("Kancelárie sú zvnútra kompletne zrekonštruované a dajú sa využiť hneď – pre manažment predajne Merkury Market", "Biura są wewnątrz całkowicie wyremontowane i można z nich korzystać od razu – dla kierownictwa sklepu Merkury Market"),
+    T("Recepcia so vstupom z parkoviska, administratívne kancelárie a zasadacia miestnosť", "Recepcja z wejściem od strony parkingu, biura administracyjne i sala konferencyjna"),
+    T("Priame prepojenie s halou internou chodbou – zamestnanci vchádzajú do predajne bez prechodu von", "Bezpośrednie połączenie z halą wewnętrznym korytarzem – pracownicy wchodzą do sklepu bez wychodzenia na zewnątrz")], size=13, bullet=True, space=6)
+tb(s, 0.5, 7.05, 11.6, 0.3, OFF_NOTE, size=8, color=GREY, italic=True)
+s = content(T("Zázemie zamestnancov: WC, kuchynka a šatne", "Zaplecze pracowników: WC, aneks kuchenny i szatnie"), note=False, k=1.0)
+x0 = photo_row(s, [("kitchen", T("Kuchynka", "Aneks kuchenny")), ("wc_w", T("WC dámy", "WC damskie")), ("wc_m", T("WC páni", "WC męskie")), ("staff", T("Miestnosť pre zamestnancov", "Pomieszczenie dla pracowników")), ("corridor", T("Chodba", "Korytarz"))])
+tb(s, x0, 5.2, 12.6, 1.8, [T("2× WC, vybavená kuchynka a miestnosti využiteľné ako šatne zamestnancov Merkury Market", "2× WC, wyposażony aneks kuchenny i pomieszczenia do wykorzystania jako szatnie pracowników Merkury Market"),
+    T("Nové podlahy, podhľady, dvere, okná, vykurovanie a osvetlenie", "Nowe podłogi, sufity podwieszane, drzwi, okna, ogrzewanie i oświetlenie"),
+    [(T("Úspora pre investora: ", "Oszczędność dla inwestora: "), False), (T("minimálne 200 000 € bez DPH", "co najmniej 200 000 € netto"), True), (T(" – zázemie netreba stavať", " – zaplecza nie trzeba budować"), False)]], size=13, bullet=True, space=6)
+tb(s, 0.5, 7.05, 11.6, 0.3, OFF_NOTE, size=8, color=GREY, italic=True)
 # ---- location and demand
 s = content(T("Lokalita a dopyt: prečo práve Stará Ľubovňa", "Lokalizacja i popyt: dlaczego Stará Ľubovňa"), note=False, k=1.0)
 pic(s, "aerial_sw.jpg", 0.4, 1.5, 6.2, 3.6)
