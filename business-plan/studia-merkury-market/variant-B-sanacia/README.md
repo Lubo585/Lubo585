@@ -6,12 +6,13 @@ Pracovná štúdia k rokovaniu (november 2026). Nadväzuje na variant A (novosta
 
 | Súbor | Popis |
 |---|---|
-| `Merkury_Market_Stara_Lubovna_variant_B_sanacia_pristavba_SK.pptx / .pdf` | prezentácia v slovenčine (31 strán, vrátane cien pozemkov, fotografií kancelárií a súhrnu hodnoty projektu) |
+| `Merkury_Market_Stara_Lubovna_jedna_strana_SK.pptx / .pdf`, `Merkury_Market_Stara_Lubovna_jedna_strona_PL.pptx / .pdf` | zhrnutie ponuky na jednej strane (SK + PL) na rýchle rozhodnutie: cena areálu po zľave, náklady výstavby, čo cena obsahuje, trh a poloha rieky |
+| `Merkury_Market_Stara_Lubovna_variant_B_sanacia_pristavba_SK.pptx / .pdf` | prezentácia v slovenčine (32 strán, vrátane rezu územím k rieke, cien pozemkov, fotografií kancelárií a súhrnu hodnoty projektu) |
 | `Merkury_Market_Stara_Lubovna_wariant_B_modernizacja_dobudowa_PL.pptx / .pdf` | prezentácia v poľštine |
 | `Rozpocet_Merkury_Market_variant_B.xlsx` | položkový odhad nákladov SK/PL so vzorcami (67 položiek, súhrn bez DPH, porovnanie s novostavbou) |
-| `vykresy/` | súčasný stav, situácia, doprava, pôdorys (SK + PL) |
-| `vizualizacie/` | fotorealistické vizualizácie (Higgsfield, model GPT Image 2.6) vytvorené z 3D renderov; pôvodné rendery Blender Cycles sú v `vizualizacie/3d-model/` |
-| `zdroje/` | skripty: geometria (`layout.py`), výkresy (`draw_b.py`), rozpočet (`cost.py`), prezentácia (`build_deck.py`), 3D scéna (`blender/scene_b.py`) |
+| `vykresy/` | súčasný stav, situácia, doprava, pôdorys a schematický rez územím k rieke `rez_*.png` (SK + PL) |
+| `vizualizacie/` | fotorealistické vizualizácie (Higgsfield, model GPT Image 2.6) vytvorené z 3D renderov; pôvodné rendery Blender Cycles sú v `vizualizacie/3d-model/`; letecké zábery sú aj s popisom rieky (`aerial_*_sk.jpg`, `aerial_*_pl.jpg`) |
+| `zdroje/` | skripty: geometria (`layout.py`), výkresy (`draw_b.py`), rozpočet (`cost.py`), prezentácia (`build_deck.py`), jednostranové zhrnutie (`build_onepager.py`), popisy na leteckých záberoch (`annot.py`), 3D scéna (`blender/scene_b.py`) |
 
 ## Hlavné parametre
 
@@ -21,6 +22,7 @@ Pracovná štúdia k rokovaniu (november 2026). Nadväzuje na variant A (novosta
 - Vonkajšia oplotená zóna 321 m² (108 m² krytých), oplotený sklad stavebnín 349 m²
 - 98 parkovacích miest (78 zákazníci + 4 ZŤP + 16 zamestnanci)
 - Zastavanosť 36,4 %, zeleň 21,1 % (limity ÚPI: ≤ 50 %, ≥ 20 %)
+- Rieka Jakubianka tečie v zahĺbenom koryte približne 40 m od haly, orientačne 6–8 m pod úrovňou areálu (hrubý odhad z výškového modelu EU-DEM 25 m; presnú hodnotu určí geodetické zameranie)
 - Hodnota projektu podľa predávajúceho (bez DPH): pozemok 10 789 m² × 150 €/m² = 1 618 350 € + hala so základmi 810 000 € + zrekonštruované kancelárie 300 m² 200 000 € + predplatené služby architekta 120 000 € + trafostanica a prípojky 120 000 € = 2 868 350 €; zľava 450 000 €; cena po zľave 2 418 350 €
 - Odhad investičných nákladov 4,40 mil. € bez DPH (ZRN 3,76 mil. € + 3 % VRN + 6 % projekt a inžiniering + 8 % rezerva), presnosť ±15 %
 
@@ -33,4 +35,4 @@ Pracovná štúdia k rokovaniu (november 2026). Nadväzuje na variant A (novosta
 
 ## Poznámka k vizualizáciám
 
-Fotorealistické zábery vznikli úpravou 3D renderov štúdie v nástroji Higgsfield. Budova, dispozícia areálu a logá zodpovedajú návrhu; okolie, autá, zeleň a drobné detaily sú dotvorené a ilustračné – nejde o fotografie skutočného stavu.
+Fotorealistické zábery vznikli úpravou 3D renderov štúdie v nástroji Higgsfield. Budova, dispozícia areálu a logá zodpovedajú návrhu; okolie, autá, zeleň, podoba brehov rieky a drobné detaily sú dotvorené a ilustračné – nejde o fotografie skutočného stavu.

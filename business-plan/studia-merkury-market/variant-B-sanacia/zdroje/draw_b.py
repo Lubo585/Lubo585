@@ -13,14 +13,14 @@ NAVY = "#010222"; ORANGE = "#FF4000"; GREY = "#52514e"
 T = {"sk": dict(
   t_exist="SÚČASNÝ STAV – čo ostáva a čo sa asanuje", t_site="SITUÁCIA – sanácia starej haly + prístavba", t_flow="DOPRAVA – zadný zásobovací a výdajný okruh", t_plan="PÔDORYS 1. NP – hala 45 × 64 m",
   old="PÔVODNÁ HALA\nsanácia\n1 667 m²", ext="PRÍSTAVBA\nnovostavba\n1 213 m²", nb="SEVERNÝ BLOK (4 NP)\npríjem tovaru + sklad\nzázemie zamestnancov", adm="ADMIN. BUDOVA\n(3 NP, ostáva)", garden="VONKAJŠIA ZÓNA\nsezónny tovar\noplotená · 321 m²", vydaj="VÝDAJ TOVARU · krytý dvor 178 m²", vydaj_s="VÝDAJ TOVARU", canopy="prístrešok", yard="SKLAD STAVEBNÍN (oplotený) · 349 m²",
-  pick="3 výdajné státia", lkw="ZÁSOBOVANIE LKW", island="ZADNÉ PARKOVISKO · 14 miest (45°)", park_e="PARKOVISKO – východ\n48 miest", park_s="PARKOVISKO – juh\n20 miest", staff="zamestnanci 16", entr="VSTUP", road="Levočská (III/3146)", river="rieka Jakubianka", lane="miestna cesta", sroad="existujúca prístupová cesta", vjazd="VJAZD / VÝJAZD",
+  pick="3 výdajné státia", lkw="ZÁSOBOVANIE LKW", island="ZADNÉ PARKOVISKO · 14 miest (45°)", park_e="PARKOVISKO – východ\n48 miest", park_s="PARKOVISKO – juh\n20 miest", staff="zamestnanci 16", entr="VSTUP", road="Levočská (III/3146)", river="rieka Jakubianka – zahĺbené koryto pod úrovňou areálu", t_sec="SCHEMATICKÝ REZ ÚZEMÍM (západ – východ)", m_hall="HALA", m_river="rieka Jakubianka", m_diff="≈ 6 – 8 m", m_dist="≈ 40 m", s_road="Levočská\n(na násype)", s_hall="HALA MERKURY MARKET", s_park="parkovisko", s_lane="miestna\ncesta", s_bank="brehový svah", s_river="rieka Jakubianka\nv zahĺbenom koryte", s_hl="úroveň areálu a podlahy haly", s_wl="hladina rieky", s_diff="výškový rozdiel\norientačne 6 – 8 m", s_dist="≈ 40 m od haly k rieke", s_src="Schematický rez, výšky orientačne podľa výškového modelu EU-DEM (25 m); presný výškový rozdiel určí geodetické zameranie.", lane="miestna cesta", sroad="existujúca prístupová cesta", vjazd="VJAZD / VÝJAZD",
   keep="ostáva – sanácia", demo="asanácia", newh="obrys novej haly 45 × 64 m", b3="775/3 sklad\nasanácia", b4="775/4", b5="775/5", cpy="prístrešok", sheds="drobné sklady", pylon="pylón", N="S", ztp="4× ZŤP", ring="jednosmerný okruh", trees="vzrastlá zeleň (ostáva)",
   f_cust="zákazníci – osobné autá", f_pick="výdaj tovaru – autá s prívesom", f_lkw="zásobovanie LKW", f_ped="peší",
   p_sales_w="EXPOZÍCIE\nkúpeľne · obklady a dlažby\nkuchyne · nábytok", p_sales_m="PREDAJŇA\npodlahy · dvere · okná\nfarby · svietidlá · dekor", p_sales_e="PREDAJŇA – vysoké regály\nstavebný materiál · náradie\nelektro · záhrada", p_cash="POKLADNE (5 + 2 samoobsl.)", p_info="info ·\nreklamácie", p_wc="WC zákazníci\nprebaľovanie", p_wind="zádverie", p_store="PRÍJEM TOVARU + SKLAD\n325 m² (1. NP sev. bloku)", p_gate="brána 4 m", p_gard="→ vonkajšia zóna", p_vyd="→ výdaj", p_old="pôvodná hala – sanácia (svetlá výška cca 5,0 m)", p_new="prístavba (svetlá výška 6,0 m)", p_exit="únikový východ", p_col="existujúce ŽB stĺpy", p_staff="2. NP: šatne, denná miestnosť,\nkancelárie, server"),
  "pl": dict(
   t_exist="STAN OBECNY – co zostaje, a co do rozbiórki", t_site="PLAN ZAGOSPODAROWANIA – modernizacja starej hali + dobudowa", t_flow="KOMUNIKACJA – tylna pętla dostaw i wydawania towaru", t_plan="RZUT PARTERU – hala 45 × 64 m",
   old="ISTNIEJĄCA HALA\nmodernizacja\n1 667 m²", ext="DOBUDOWA\nnowa część\n1 213 m²", nb="BLOK PÓŁNOCNY (4 kond.)\nprzyjęcie towaru + magazyn\nzaplecze pracowników", adm="BUD. ADMIN.\n(3 kond., zostaje)", garden="OGRÓD ZEWNĘTRZNY\ntowar sezonowy\nogrodzony · 321 m²", vydaj="WYDAWANIE TOWARU · wiata 178 m²", vydaj_s="WYDAWANIE TOWARU", canopy="wiata", yard="SKŁAD MAT. BUDOWLANYCH (ogrodzony) · 349 m²",
-  pick="3 stanowiska wydawania", lkw="DOSTAWY LKW", island="PARKING TYLNY · 14 miejsc (45°)", park_e="PARKING – wschód\n48 miejsc", park_s="PARKING – południe\n20 miejsc", staff="pracownicy 16", entr="WEJŚCIE", road="ul. Levočská (III/3146)", river="rzeka Jakubianka", lane="droga lokalna", sroad="istniejąca droga dojazdowa", vjazd="WJAZD / WYJAZD",
+  pick="3 stanowiska wydawania", lkw="DOSTAWY LKW", island="PARKING TYLNY · 14 miejsc (45°)", park_e="PARKING – wschód\n48 miejsc", park_s="PARKING – południe\n20 miejsc", staff="pracownicy 16", entr="WEJŚCIE", road="ul. Levočská (III/3146)", river="rzeka Jakubianka – koryto zagłębione poniżej poziomu terenu", t_sec="SCHEMATYCZNY PRZEKRÓJ TERENU (zachód – wschód)", m_hall="HALA", m_river="rzeka Jakubianka", m_diff="≈ 6 – 8 m", m_dist="≈ 40 m", s_road="ul. Levočská\n(na nasypie)", s_hall="HALA MERKURY MARKET", s_park="parking", s_lane="droga\nlokalna", s_bank="skarpa brzegowa", s_river="rzeka Jakubianka\nw zagłębionym korycie", s_hl="poziom terenu i posadzki hali", s_wl="lustro wody", s_diff="różnica wysokości\norientacyjnie 6 – 8 m", s_dist="≈ 40 m od hali do rzeki", s_src="Przekrój schematyczny, wysokości orientacyjne według modelu EU-DEM (25 m); dokładną różnicę wysokości określi pomiar geodezyjny.", lane="droga lokalna", sroad="istniejąca droga dojazdowa", vjazd="WJAZD / WYJAZD",
   keep="zostaje – modernizacja", demo="rozbiórka", newh="obrys nowej hali 45 × 64 m", b3="775/3 magazyn\nrozbiórka", b4="775/4", b5="775/5", cpy="wiata", sheds="drobne magazyny", pylon="pylon", N="N", ztp="4× niepełnospr.", ring="pętla jednokierunkowa", trees="zieleń wysoka (zostaje)",
   f_cust="klienci – samochody osobowe", f_pick="wydawanie towaru – auta z przyczepą", f_lkw="dostawy LKW", f_ped="piesi",
   p_sales_w="EKSPOZYCJE\nłazienki · płytki\nkuchnie · meble", p_sales_m="SALA SPRZEDAŻY\npodłogi · drzwi · okna\nfarby · oświetlenie · dekor", p_sales_e="SALA SPRZEDAŻY – wysokie regały\nmateriały budowlane · narzędzia\nelektryka · ogród", p_cash="KASY (5 + 2 samoobsł.)", p_info="info ·\nreklamacje", p_wc="WC klienci\nprzewijak", p_wind="wiatrołap", p_store="PRZYJĘCIE TOWARU + MAGAZYN\n325 m² (parter bloku płn.)", p_gate="brama 4 m", p_gard="→ ogród zewnętrzny", p_vyd="→ wydawanie", p_old="istniejąca hala – modernizacja (wys. w świetle ok. 5,0 m)", p_new="dobudowa (wys. w świetle 6,0 m)", p_exit="wyjście ewakuacyjne", p_col="istniejące słupy żelbetowe", p_staff="Piętro: szatnie, pom. socjalne,\nbiura, serwer"),
@@ -42,7 +42,10 @@ def base(title, alpha=0.55, figsize=(7.6, 11.3)):
     ax.add_patch(Rectangle((OV["X0"], OV["Y0"]), OV["X1"] - OV["X0"], OV["Y1"] - OV["Y0"], fc="white", ec="none", alpha=alpha, zorder=1))
     ax.set_xlim(WIN[0], WIN[1]); ax.set_ylim(WIN[2], WIN[3])
     ax.set_title(title, loc="left", fontsize=12, fontweight="bold", color=NAVY)
-    label(ax, -19, 30, T["road"], size=7.5, rot=88, bold=True, bg="white"); label(ax, 86, 60, T["river"], size=7, rot=-86, color="#2b5d95", bg="white"); label(ax, 77.5, 96, T["lane"], size=6, rot=-87, color=GREY, bg="white")
+    for k, yy in enumerate(np.arange(-44, 134, 2.2)):
+        xb = 81.6 - 0.07 * (yy - 60); ax.plot([xb, xb + (2.6 if k % 2 == 0 else 1.4)], [yy, yy - 0.15], color="#2b5d95", lw=0.7, zorder=14)
+    ax.plot([81.6 - 0.07 * (-44 - 60), 81.6 - 0.07 * (134 - 60)], [-44, 134], color="#2b5d95", lw=1.0, zorder=14)
+    label(ax, -19, 30, T["road"], size=7.5, rot=88, bold=True, bg="white"); label(ax, 87.5, 50, T["river"], size=6.5, rot=-86, color="#2b5d95", bold=True, bg="white"); label(ax, 77.5, 96, T["lane"], size=6, rot=-87, color=GREY, bg="white")
     return fig, ax
 def parcel(ax, **kw): poly(ax, S["PARCEL"], fc="none", ec="#1a7f1a", lw=2.0, zorder=15, **kw)
 # ------------------------------------------------------------------ existing
@@ -168,4 +171,39 @@ def plan():
     ax.add_patch(Rectangle((-8, -12.3), 2.2, 1.3, fc="#ffe8da", ec=NAVY, lw=0.5)); label(ax, -5.3, -11.65, T["p_new"], size=5.8, ha="left")
     north(ax, 57, 78)
     fig.tight_layout(); fig.savefig(os.path.join(HERE, f"plan_{LANG}.png")); plt.close(fig)
-existing(); site(); site(flows=True); plan(); print("done", LANG)
+def section():
+    fig, ax = plt.subplots(figsize=(10.2, 3.75), dpi=240); ax.axis("off"); ax.set_xlim(-34, 110); ax.set_ylim(524, 556)
+    ax.set_title(T["t_sec"], loc="left", fontsize=12, fontweight="bold", color=NAVY)
+    g = [(-34, 541.5), (-26, 541.5), (-23, 544.5), (-13, 544.5), (-9, 540), (45, 540), (47, 539.8), (64, 539.0), (72, 538.6), (75, 538.3), (79.5, 538.2), (81.5, 537.8), (85.8, 531.6), (91.2, 531.6), (95.5, 537.4), (110, 538.0)]
+    ax.add_patch(Polygon(g + [(110, 524), (-34, 524)], closed=True, fc="#d9cdb8", ec="none", zorder=1)); xs, ys = zip(*g); ax.plot(xs, ys, color="#6b5a3a", lw=1.6, zorder=3)
+    ax.add_patch(Polygon([(85.1, 532.6), (91.95, 532.6), (91.2, 531.6), (85.8, 531.6)], closed=True, fc="#5b9bd5", ec="#2b5d95", lw=1.0, zorder=2))
+    ax.add_patch(Rectangle((0, 540), 16.5, 6.4, fc="#9db7d1", ec=NAVY, lw=1.2, zorder=4)); ax.add_patch(Rectangle((16.5, 540), 13, 6.4, fc="#9db7d1", ec=NAVY, lw=1.2, zorder=4)); ax.add_patch(Rectangle((29.5, 540), 15.5, 7.6, fc="#ff8a4c", ec=NAVY, lw=1.2, zorder=4))
+    for cx in (50, 56, 62): ax.add_patch(Rectangle((cx - 2.1, 539.85 - (cx - 47) * 0.047), 4.2, 1.3, fc="#555", ec="none", zorder=4))
+    ax.add_patch(Rectangle((-21.5, 544.5), 7, 1.5, fc="#777", ec="none", zorder=4))
+    label(ax, 22.5, 543.4, T["s_hall"], size=9, bold=True, color="white"); label(ax, -18, 549.3, T["s_road"], size=7.5); label(ax, 56, 544.2, T["s_park"], size=7.5); label(ax, 77, 544.6, T["s_lane"], size=7.5)
+    ax.plot([77, 77], [538.5, 543.0], color=NAVY, lw=0.6, zorder=5); ax.plot([56, 56], [541.3, 543.4], color=NAVY, lw=0.6, zorder=5)
+    label(ax, 72.5, 534.4, T["s_bank"], size=8, bold=True, color="#6b5a3a"); ax.annotate("", xy=(83.4, 534.9), xytext=(78.6, 534.5), arrowprops=dict(arrowstyle="-|>", color="#6b5a3a", lw=1.0), zorder=6)
+    label(ax, 88.5, 527.6, T["s_river"], size=8, bold=True, color="#2b5d95")
+    ax.plot([45, 108], [540, 540], color=ORANGE, lw=1.0, ls="--", zorder=5); ax.plot([85.1, 108], [532.6, 532.6], color="#2b5d95", lw=1.0, ls="--", zorder=5)
+    label(ax, 104.5, 541.2, T["s_hl"], size=8, bold=True, color=ORANGE, ha="right"); label(ax, 104.5, 531.4, T["s_wl"], size=8, bold=True, color="#2b5d95", ha="right")
+    ax.annotate("", xy=(106.5, 540), xytext=(106.5, 532.6), arrowprops=dict(arrowstyle="<->", color=NAVY, lw=1.8), zorder=6); label(ax, 108.5, 547.6, T["s_diff"], size=10.5, bold=True, color=NAVY, ha="right", bg="#ffe8da")
+    ax.plot([106.5, 106.5], [540.2, 545.6], color=NAVY, lw=0.6, ls=":", zorder=5)
+    ax.annotate("", xy=(45, 551.5), xytext=(85.1, 551.5), arrowprops=dict(arrowstyle="<->", color=NAVY, lw=1.0), zorder=6); label(ax, 65, 552.9, T["s_dist"], size=8.5, bold=True)
+    ax.plot([45, 45], [547.8, 552], color=NAVY, lw=0.6, ls=":"); ax.plot([85.1, 85.1], [532.8, 552], color=NAVY, lw=0.6, ls=":")
+    ax.text(-34, 524.6, T["s_src"], fontsize=6.5, color=GREY, style="italic", va="bottom")
+    fig.tight_layout(); fig.savefig(os.path.join(HERE, f"rez_{LANG}.png")); plt.close(fig)
+def section_mini():
+    fig, ax = plt.subplots(figsize=(4.8, 1.875), dpi=300); ax.axis("off"); ax.set_xlim(-6, 110); ax.set_ylim(525, 556)
+    g = [(-6, 540), (45, 540), (47, 539.8), (64, 539.0), (75, 538.3), (81.5, 537.8), (85.8, 531.6), (91.2, 531.6), (95.5, 537.4), (110, 538.0)]
+    ax.add_patch(Polygon(g + [(110, 525), (-6, 525)], closed=True, fc="#d9cdb8", ec="none", zorder=1)); xs, ys = zip(*g); ax.plot(xs, ys, color="#6b5a3a", lw=1.8, zorder=3)
+    ax.add_patch(Polygon([(85.1, 532.6), (91.95, 532.6), (91.2, 531.6), (85.8, 531.6)], closed=True, fc="#5b9bd5", ec="#2b5d95", lw=1.0, zorder=2))
+    ax.add_patch(Rectangle((0, 540), 29.5, 6.4, fc="#9db7d1", ec=NAVY, lw=1.2, zorder=4)); ax.add_patch(Rectangle((29.5, 540), 15.5, 7.6, fc="#ff8a4c", ec=NAVY, lw=1.2, zorder=4))
+    for cx in (51, 58, 65): ax.add_patch(Rectangle((cx - 2.3, 539.85 - (cx - 47) * 0.047), 4.6, 1.5, fc="#555", ec="none", zorder=4))
+    label(ax, 22.5, 543.4, T["m_hall"], size=10, bold=True, color="white"); label(ax, 59, 544.0, T["s_park"], size=8.5); label(ax, 88.5, 528.0, T["m_river"], size=10, bold=True, color="#2b5d95")
+    ax.plot([45, 106], [540, 540], color=ORANGE, lw=1.0, ls="--", zorder=5); ax.plot([85.1, 106], [532.6, 532.6], color="#2b5d95", lw=1.0, ls="--", zorder=5)
+    ax.annotate("", xy=(101, 540), xytext=(101, 532.6), arrowprops=dict(arrowstyle="<->", color=NAVY, lw=2.0), zorder=6); label(ax, 108.5, 545.6, T["m_diff"], size=13, bold=True, color=NAVY, ha="right", bg="#ffe8da")
+    ax.plot([101, 101], [540.2, 543.4], color=NAVY, lw=0.6, ls=":", zorder=5)
+    ax.annotate("", xy=(45, 551.6), xytext=(85.1, 551.6), arrowprops=dict(arrowstyle="<->", color=NAVY, lw=1.2), zorder=6); label(ax, 65, 553.8, T["m_dist"], size=10, bold=True)
+    ax.plot([45, 45], [547.8, 552.2], color=NAVY, lw=0.6, ls=":"); ax.plot([85.1, 85.1], [532.8, 552.2], color=NAVY, lw=0.6, ls=":")
+    fig.subplots_adjust(0, 0, 1, 1); fig.savefig(os.path.join(HERE, f"rez_mini_{LANG}.png"), transparent=True); plt.close(fig)
+existing(); site(); site(flows=True); plan(); section(); section_mini(); print("done", LANG)
