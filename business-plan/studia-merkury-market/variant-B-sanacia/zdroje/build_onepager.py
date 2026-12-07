@@ -38,26 +38,31 @@ tb(s, LX + 3.1, ry + 0.05, LW - 3.18, 0.3, T("Rieka nie je „hneď vedľa“", 
 tb(s, LX + 3.1, ry + 0.36, LW - 3.18, rh - 0.4, T("Jakubianka tečie v zahĺbenom koryte, orientačne 6–8 m pod úrovňou areálu a asi 40 m od haly. Letecký záber tento výškový rozdiel splošťuje.", "Jakubianka płynie w zagłębionym korycie, orientacyjnie 6–8 m poniżej poziomu terenu i około 40 m od hali. Widok z lotu ptaka spłaszcza tę różnicę."), size=10, color=NAVY)
 # ---- right: price
 RX, RW = 6.8, 6.18
-box(RX, 1.05, RW, 1.25, NAVY, rounded=True)
-tb(s, RX + 0.2, 1.1, 4.2, 0.3, T("CENA AREÁLU PO ZĽAVE · bez DPH", "CENA TERENU PO RABACIE · netto"), size=11, bold=True, color=WHITE, font="Arial")
-tb(s, RX + 0.2, 1.4, 4.2, 0.8, eur(V_FINAL), size=38, bold=True, color=ORANGE, font="Arial", anchor=MSO_ANCHOR.MIDDLE)
-tb(s, RX + 4.1, 1.3, RW - 4.3, 0.8, [T("hodnota ", "wartość ") + eur(V_SUM), T("zľava −", "rabat −") + eur(DISC)], size=12, bold=True, color=WHITE, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE, space=3)
-cards = [(mil(BUILD), T("odhad nákladov výstavby predajne", "szacunek kosztów budowy sklepu")), ("≈ " + mil(TOTAL), T("areál + výstavba spolu", "teren + budowa razem")), (T("19–20 mes.", "19–20 mies."), T("od rozhodnutia po otvorenie", "od decyzji do otwarcia"))]
+box(RX, 1.05, RW, 1.72, NAVY, rounded=True)
+hw = (RW - 0.3) / 2
+tb(s, RX + 0.2, 1.1, hw, 0.26, T("HODNOTA PROJEKTU", "WARTOŚĆ PROJEKTU"), size=10.5, bold=True, color=WHITE, font="Arial")
+tb(s, RX + 0.2, 1.34, hw, 0.55, eur(V_SUM), size=27, bold=True, color=WHITE, font="Arial", anchor=MSO_ANCHOR.MIDDLE)
+tb(s, RX + 0.2 + hw, 1.1, hw - 0.1, 0.26, T("ZĽAVA", "RABAT"), size=10.5, bold=True, color=WHITE, font="Arial", align=PP_ALIGN.RIGHT)
+tb(s, RX + 0.2 + hw, 1.34, hw - 0.1, 0.55, "− " + eur(DISC), size=27, bold=True, color=ORANGE, font="Arial", align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
+box(RX + 0.1, 1.95, RW - 0.2, 0.74, ORANGE, rounded=True)
+tb(s, RX + 0.25, 1.95, 2.0, 0.74, [T("CENA PO ZĽAVE", "CENA PO RABACIE"), T("bez DPH", "netto")], size=11.5, bold=True, color=WHITE, font="Arial", anchor=MSO_ANCHOR.MIDDLE, space=0)
+tb(s, RX + 2.2, 1.95, RW - 2.45, 0.74, eur(V_FINAL), size=36, bold=True, color=WHITE, font="Arial", align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
+cards = [(mil(BUILD), T("odhad nákladov výstavby", "szacunek kosztów budowy sklepu")), ("≈ " + mil(TOTAL), T("areál + výstavba spolu", "teren + budowa razem")), (T("19–20 mes.", "19–20 mies."), T("od rozhodnutia po otvorenie", "od decyzji do otwarcia"))]
 cw = (RW - 0.2) / 3
 for i, (big, small) in enumerate(cards):
-    x = RX + i * (cw + 0.1); box(x, 2.4, cw, 0.9, LIGHT, MID, rounded=True)
-    tb(s, x + 0.05, 2.43, cw - 0.1, 0.48, big, size=18, bold=True, color=NAVY, font="Arial", align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE); tb(s, x + 0.05, 2.92, cw - 0.1, 0.34, small, size=9.5, color=GREY, align=PP_ALIGN.CENTER)
-tb(s, RX, 3.4, RW, 0.3, T("Čo cena areálu obsahuje", "Co zawiera cena terenu"), size=12.5, bold=True, color=ORANGE, font="Arial")
+    x = RX + i * (cw + 0.1); box(x, 2.86, cw, 0.78, LIGHT, MID, rounded=True)
+    tb(s, x + 0.05, 2.87, cw - 0.1, 0.44, big, size=18, bold=True, color=NAVY, font="Arial", align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE); tb(s, x + 0.05, 3.31, cw - 0.1, 0.3, small, size=9.5, color=GREY, align=PP_ALIGN.CENTER)
+tb(s, RX, 3.7, RW, 0.3, T("Z čoho sa skladá hodnota projektu", "Z czego składa się wartość projektu"), size=12.5, bold=True, color=ORANGE, font="Arial")
 rows = [[T(f"Pozemok {num(AREA)} m² × 150 €/m²", f"Grunt {num(AREA)} m² × 150 €/m²"), eur(LAND)],
         [T("Hala so základmi – stačí ju zrekonštruovať", "Hala z fundamentami – wystarczy ją zmodernizować"), eur(V_HALL)],
         [T("Zrekonštruované kancelárie a zázemie 300 m², prepojené s halou", "Wyremontowane biura i zaplecze 300 m², połączone z halą"), eur(V_OFF)],
         [T("Vlastná trafostanica + prípojky (voda, kanalizácia, elektrina, plyn)", "Własna stacja trafo + przyłącza (woda, kanalizacja, prąd, gaz)"), eur(V_NET)],
         [T("Predplatené služby architekta – k dispozícii na ďalšie využitie", "Opłacone usługi architekta – do dalszego wykorzystania"), eur(V_ARCH)],
-        [T(f"Hodnota {eur(V_SUM)} − zľava {eur(DISC)}", f"Wartość {eur(V_SUM)} − rabat {eur(DISC)}"), eur(V_FINAL)]]
-table(s, RX, 3.72, RW, rows, [4.75, 1.43], size=10.5, row_h=0.27, header=False, bold_last=True, align_right=(1,))
-wy = 5.46
+        [T("Hodnota projektu spolu", "Wartość projektu razem"), eur(V_SUM)]]
+table(s, RX, 4.0, RW, rows, [4.75, 1.43], size=10.5, row_h=0.27, header=False, bold_last=True, align_right=(1,))
+wy = 5.68
 tb(s, RX, wy, RW, 0.3, T("Prečo práve teraz", "Dlaczego właśnie teraz"), size=12.5, bold=True, color=ORANGE, font="Arial")
-tb(s, RX, wy + 0.3, RW, 0.95, [T("3 povolené vjazdy pre osobné autá aj LKW – žiadosť 2022, rozhodnutie 2026; tento čas kupujúci nestráca", "3 zatwierdzone wjazdy dla aut osobowych i LKW – wniosek 2022, decyzja 2026; tego czasu kupujący nie traci"),
+tb(s, RX, wy + 0.28, RW, 0.7, [T("3 povolené vjazdy pre osobné autá aj LKW – žiadosť 2022, rozhodnutie 2026", "3 zatwierdzone wjazdy dla aut osobowych i LKW – wniosek 2022, decyzja 2026"),
     T("Okres s 53 000 obyvateľmi bez veľkoplošnej predajne stavebnín", "Powiat liczący 53 000 mieszkańców bez wielkopowierzchniowego sklepu budowlanego"),
     T("Termálne kúpele Rauschenbach 8 km – financovanie schválené 4. 12. 2026, čaká sa stavebný boom", "Termy Rauschenbach 8 km – finansowanie przyznane 4.12.2026, spodziewany boom budowlany")], size=10.5, bullet=True, space=2)
 # ---- disclaimer + footer band
