@@ -23,7 +23,8 @@ Pracovná štúdia k rokovaniu (november 2026). Nadväzuje na variant A (novosta
 - 98 parkovacích miest (78 zákazníci + 4 ZŤP + 16 zamestnanci)
 - Zastavanosť 36,4 %, zeleň 21,1 % (limity ÚPI: ≤ 50 %, ≥ 20 %)
 - Potok Jakubianka tečie v zahĺbenom koryte približne 40 m od haly, orientačne 6–8 m pod úrovňou areálu (hrubý odhad z výškového modelu EU-DEM 25 m; presnú hodnotu určí geodetické zameranie)
-- Hodnota projektu podľa predávajúceho (bez DPH): pozemok 10 789 m² × 150 €/m² = 1 618 350 € + hala so základmi 810 000 € + zrekonštruované kancelárie 300 m² 200 000 € + predplatené služby architekta 120 000 € + trafostanica a prípojky 120 000 € = 2 868 350 €; zľava 450 000 €; cena po zľave 2 418 350 €
+- Hodnota projektu podľa predávajúceho (bez DPH): pozemok 10 789 m² × 150 €/m² = 1 618 350 € + hala so základmi 810 000 € + zrekonštruované kancelárie 300 m² 200 000 € + predplatené služby architekta 120 000 € + siete, prípojky a povolenia (úspora oproti zelenej lúke, časová úspora 8–12 mesiacov) 400 000 € = 3 148 350 €; zľava 450 000 €; cena po zľave 2 698 350 €
+- Povolenia podľa predávajúceho: územné konanie trvalo 4 roky (podané 2022, rozhodnuté 2026); rekonštrukcia haly na ohlásenie stavby; predávajúci sa zaväzuje pomôcť s povolením na dobudovanie haly
 - Odhad investičných nákladov 4,40 mil. € bez DPH (ZRN 3,76 mil. € + 3 % VRN + 6 % projekt a inžiniering + 8 % rezerva), presnosť ±15 %
 
 ## Predpoklady
