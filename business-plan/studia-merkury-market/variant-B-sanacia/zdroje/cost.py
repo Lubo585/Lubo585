@@ -85,8 +85,7 @@ SO = [
 PCT = [("VRN – zariadenie staveniska, koordinácia", "Koszty ogólne budowy – zaplecze, koordynacja", 0.03), ("Projekt, inžiniering, autorský a stavebný dozor", "Projekt, obsługa inwestycji, nadzory", 0.06), ("Rezerva na nepredvídané práce", "Rezerwa na roboty nieprzewidziane", 0.08)]
 OPT = [("Stabilné hasiace zariadenie (sprinklery) – len ak ho vyžiada požiarny projekt", "Instalacja tryskaczowa – tylko jeśli wymagana przez projekt ppoż.", "m²", HALL + NB, 78),
        ("Fotovoltika na streche 100 kWp", "Fotowoltaika na dachu 100 kWp", "kWp", 100, 720),
-       ("Asanácia administratívnej budovy + 20 parkovacích miest navyše", "Rozbiórka budynku administracyjnego + 20 dodatkowych miejsc", "kpl", 1, 135000),
-       ("Druhý (severný) výjazd na Levočskú – rampa, súhlas správcu cesty", "Drugi (północny) wyjazd na ul. Levočską – rampa, zgoda zarządcy", "kpl", 1, 60000)]
+       ("Úprava ďalšieho povoleného vjazdu pre priamy prejazd areálom", "Dostosowanie kolejnego zatwierdzonego wjazdu do przejazdu na wprost", "kpl", 1, 60000)]
 VAT = 0.23
 def compute():
     so = [(c, sk, pl, sum(q * p for *_, q, p in it)) for c, sk, pl, it in SO]; zrn = sum(s[3] for s in so); pc = [(sk, pl, r, zrn * r) for sk, pl, r in PCT]; total = zrn + sum(p[3] for p in pc)
@@ -149,7 +148,7 @@ def build(path):
     r += 1; tr = r
     for j, v in enumerate(["", "INVESTIČNÉ NÁKLADY SPOLU BEZ DPH", "KOSZT INWESTYCJI RAZEM NETTO", None, f"=E{zr}+SUM(E{pr0}:E{r - 1})", None]): c = ws.cell(r, j + 1, v); c.font = Font(name="Arial", size=11, bold=True, color="FFFFFF"); c.fill = PatternFill("solid", fgColor=ORANGE); c.border = bd
     ws.cell(r, 5).number_format = EUR
-    r += 1; ws.cell(r, 2, "Doteraz preinvestované do projektu – architekt (informatívne, nie je v súčte)").font = bf; ws.cell(r, 3, "Dotychczas zainwestowano w projekt – architekt (informacyjnie, poza sumą)").font = bf; ws.cell(r, 5, 120000).number_format = EUR; ws.cell(r, 5).font = bf
+    r += 1; ws.cell(r, 2, "Predplatené služby architekta – k dispozícii na ďalšie využitie (informatívne, nie je v súčte)").font = bf; ws.cell(r, 3, "Opłacone z góry usługi architekta – do dalszego wykorzystania (informacyjnie, poza sumą)").font = bf; ws.cell(r, 5, 120000).number_format = EUR; ws.cell(r, 5).font = bf
     # key figures block (row zr+12 holds operating area used for €/m²)
     kr = zr + 9
     ws.cell(kr, 2, "Kľúčové ukazovatele · Wskaźniki").font = Font(name="Arial", size=11, bold=True, color=NAVY)
@@ -168,7 +167,7 @@ def build(path):
     notes = [("Odhad v stupni architektonickej štúdie; jednotkové ceny sú expertné ukazovatele pre SR 2026, bez výkazu výmer.", "Szacunek na etapie koncepcji; ceny jednostkowe to wskaźniki eksperckie dla Słowacji 2026, bez przedmiaru."),
              ("Náklady sanácie závisia od výsledku stavebno-technického prieskumu ŽB skeletu, základov a strechy pôvodnej haly.", "Koszt modernizacji zależy od wyników ekspertyzy szkieletu, fundamentów i dachu istniejącej hali."),
              ("Nezahrnuté: pozemok, interiérové vybavenie nájomcu (regály, pokladne, IT), poplatky za pripojenie, financovanie, DPH.", "Nie obejmuje: gruntu, wyposażenia najemcy (regały, kasy, IT), opłat przyłączeniowych, finansowania, VAT."),
-             ("Administratívna budova (súp. č. 345) ostáva mimo rozsahu – bez nákladov v tomto odhade.", "Budynek administracyjny (nr 345) pozostaje poza zakresem – bez kosztów w tym szacunku."),
+             ("Kancelárie a zázemie v administratívnej budove (300 m²) sú už zrekonštruované – bez nákladov v tomto odhade.", "Biura i zaplecze w budynku administracyjnym (300 m²) są już wyremontowane – bez kosztów w tym szacunku."),
              ("Modré hodnoty sú vstupy – po zmene množstva alebo ceny sa súčty prepočítajú automaticky.", "Niebieskie wartości to dane wejściowe – po zmianie sumy przeliczą się automatycznie.")]
     for sk, pl in notes:
         r += 1; ws.cell(r, 2, "• " + sk).font = nf; ws.cell(r, 3, "• " + pl).font = nf; ws.cell(r, 2).alignment = Alignment(wrap_text=True, vertical="top"); ws.cell(r, 3).alignment = Alignment(wrap_text=True, vertical="top"); ws.row_dimensions[r].height = 30
@@ -182,7 +181,16 @@ def build(path):
     wc.cell(9, 1, "Úspora variantu B v ZRN").font = bf; wc.cell(9, 2, "Oszczędność wariantu B (roboty)").font = bf; wc.cell(9, 3, "=SUM(C3:C7)").number_format = EUR; wc.cell(9, 3).font = bf
     wc.cell(10, 1, "Úspora vrátane VRN, projektu a rezervy").font = bf; wc.cell(10, 2, "Oszczędność łącznie z kosztami pośrednimi i rezerwą").font = bf; wc.cell(10, 3, f"=C9*(1+SUM('{ws.title}'!D{pr0}:D{pr0 + len(PCT) - 1}))").number_format = EUR; wc.cell(10, 3).font = bf
     wc.cell(12, 1, "Pozn.: severný blok vychádza cenovo neutrálne, prináša však 650 m² rezervy a reklamnú vežu k hlavnej ceste.").font = nf; wc.cell(12, 2, "Uwaga: blok północny jest kosztowo neutralny, daje jednak 650 m² rezerwy i wieżę reklamową przy drodze głównej.").font = nf
-    for w_ in (ws, wd, wc): w_.sheet_view.showGridLines = False; w_.page_setup.orientation = "landscape"; w_.page_setup.fitToWidth = 1; w_.sheet_properties.pageSetUpPr.fitToPage = True; w_.page_setup.fitToHeight = 0
+    wv = wb.create_sheet("Hodnota projektu – Wartość")
+    for i_, w__ in enumerate([52, 52, 22]): wv.column_dimensions[get_column_letter(i_ + 1)].width = w__
+    wv["A1"] = "Hodnota projektu Stará Pekáreň – súhrn a zľava (EUR bez DPH) · Wartość projektu – podsumowanie i rabat (EUR netto)"; wv["A1"].font = Font(name="Arial", size=11, bold=True, color=NAVY)
+    vrows = [("Pozemok 10 789 m² × 150 €/m²", "Grunt 10 789 m² × 150 €/m²", "=10789*150"), ("Hala so základmi – úspora oproti novostavbe (1 225 m² haly + 650 m² základovej dosky)", "Hala z fundamentami – oszczędność względem nowego obiektu", 810000), ("Zrekonštruované kancelárie a zázemie 300 m²", "Wyremontowane biura i zaplecze 300 m²", 200000), ("Predplatené služby architekta", "Opłacone z góry usługi architekta", 120000), ("Vlastná trafostanica a prípojky (voda, kanalizácia, elektrina, plyn)", "Własna stacja trafo i przyłącza (woda, kanalizacja, prąd, gaz)", 120000)]
+    for k_, (sk_, pl__, v_) in enumerate(vrows): wv.cell(3 + k_, 1, sk_).font = nf; wv.cell(3 + k_, 2, pl__).font = nf; wv.cell(3 + k_, 3, v_).number_format = EUR; wv.cell(3 + k_, 3).font = Font(name="Arial", size=10, color="0000FF")
+    wv.cell(8, 1, "Hodnota projektu spolu").font = bf; wv.cell(8, 2, "Wartość projektu razem").font = bf; wv.cell(8, 3, "=SUM(C3:C7)").number_format = EUR; wv.cell(8, 3).font = bf
+    wv.cell(9, 1, "Zľava").font = nf; wv.cell(9, 2, "Rabat").font = nf; wv.cell(9, 3, -450000).number_format = EUR; wv.cell(9, 3).font = Font(name="Arial", size=10, color="0000FF")
+    wv.cell(10, 1, "CENA PO ZĽAVE").font = bf; wv.cell(10, 2, "CENA PO RABACIE").font = bf; wv.cell(10, 3, "=C8+C9").number_format = EUR; wv.cell(10, 3).font = bf
+    wv.cell(12, 1, "Hodnoty sú odhadom predávajúceho. Náklady výstavby predajne sú osobitne v hárku Súhrn.").font = nf; wv.cell(12, 2, "Wartości są szacunkiem sprzedającego. Koszty budowy sklepu osobno w arkuszu Podsumowanie.").font = nf
+    for w_ in (ws, wd, wc, wv): w_.sheet_view.showGridLines = False; w_.page_setup.orientation = "landscape"; w_.page_setup.fitToWidth = 1; w_.sheet_properties.pageSetUpPr.fitToPage = True; w_.page_setup.fitToHeight = 0
     wb.save(path)
 if __name__ == "__main__":
     C = compute(); json.dump(C, open(os.path.join(HERE, "cost.json"), "w"), ensure_ascii=False, indent=1)

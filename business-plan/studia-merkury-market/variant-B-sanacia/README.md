@@ -6,7 +6,7 @@ Pracovná štúdia k rokovaniu (november 2026). Nadväzuje na variant A (novosta
 
 | Súbor | Popis |
 |---|---|
-| `Merkury_Market_Stara_Lubovna_variant_B_sanacia_pristavba_SK.pptx / .pdf` | prezentácia v slovenčine (26 strán, vrátane cien pozemkov v Starej Ľubovni) |
+| `Merkury_Market_Stara_Lubovna_variant_B_sanacia_pristavba_SK.pptx / .pdf` | prezentácia v slovenčine (29 strán, vrátane cien pozemkov a súhrnu hodnoty projektu) |
 | `Merkury_Market_Stara_Lubovna_wariant_B_modernizacja_dobudowa_PL.pptx / .pdf` | prezentácia v poľštine |
 | `Rozpocet_Merkury_Market_variant_B.xlsx` | položkový odhad nákladov SK/PL so vzorcami (67 položiek, súhrn bez DPH, porovnanie s novostavbou) |
 | `vykresy/` | súčasný stav, situácia, doprava, pôdorys (SK + PL) |
@@ -21,7 +21,7 @@ Pracovná štúdia k rokovaniu (november 2026). Nadväzuje na variant A (novosta
 - Vonkajšia oplotená zóna 321 m² (108 m² krytých), oplotený sklad stavebnín 349 m²
 - 98 parkovacích miest (78 zákazníci + 4 ZŤP + 16 zamestnanci)
 - Zastavanosť 36,4 %, zeleň 21,1 % (limity ÚPI: ≤ 50 %, ≥ 20 %)
-- Doteraz preinvestované do projektu na architekta: 120 000 € bez DPH (nad rámec odhadu výstavby)
+- Hodnota projektu podľa predávajúceho (bez DPH): pozemok 10 789 m² × 150 €/m² = 1 618 350 € + hala so základmi 810 000 € + zrekonštruované kancelárie 300 m² 200 000 € + predplatené služby architekta 120 000 € + trafostanica a prípojky 120 000 € = 2 868 350 €; zľava 450 000 €; cena po zľave 2 418 350 €
 - Odhad investičných nákladov 4,40 mil. € bez DPH (ZRN 3,76 mil. € + 3 % VRN + 6 % projekt a inžiniering + 8 % rezerva), presnosť ±15 %
 
 ## Predpoklady
