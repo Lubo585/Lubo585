@@ -34,8 +34,8 @@ ry = ky + 0.84; rh = 6.66 - ry
 box(LX, ry, LW, rh, RGBColor(0xFF, 0xF1, 0xE8), ORANGE, rounded=True)
 mw = 2.7; mh = mw * 2.5 / 6.4
 s.shapes.add_picture(os.path.join(IMG, f"rez_mini_{LANG}.png"), Inches(LX + 0.15), Inches(ry + (rh - mh) / 2), Inches(mw), Inches(mh))
-tb(s, LX + 3.1, ry + 0.05, LW - 3.18, 0.3, T("Rieka nie je „hneď vedľa“", "Rzeka nie jest „tuż obok”"), size=12, bold=True, color=ORANGE, font="Arial")
-tb(s, LX + 3.1, ry + 0.36, LW - 3.18, rh - 0.4, T("Jakubianka tečie v zahĺbenom koryte, orientačne 6–8 m pod úrovňou areálu a asi 40 m od haly. Letecký záber tento výškový rozdiel splošťuje.", "Jakubianka płynie w zagłębionym korycie, orientacyjnie 6–8 m poniżej poziomu terenu i około 40 m od hali. Widok z lotu ptaka spłaszcza tę różnicę."), size=10, color=NAVY)
+tb(s, LX + 3.1, ry + 0.05, LW - 3.18, 0.3, T("Potok nie je „hneď vedľa“", "Potok nie jest „tuż obok”"), size=12, bold=True, color=ORANGE, font="Arial")
+tb(s, LX + 3.1, ry + 0.36, LW - 3.18, rh - 0.4, T("Potok Jakubianka tečie v zahĺbenom koryte, orientačne 6–8 m pod úrovňou areálu a asi 40 m od haly. Letecký záber tento výškový rozdiel splošťuje.", "Potok Jakubianka płynie w zagłębionym korycie, orientacyjnie 6–8 m poniżej poziomu terenu i około 40 m od hali. Widok z lotu ptaka spłaszcza tę różnicę."), size=10, color=NAVY)
 # ---- right: price
 RX, RW = 6.8, 6.18
 box(RX, 1.05, RW, 1.72, NAVY, rounded=True)
@@ -66,7 +66,7 @@ tb(s, RX, wy + 0.28, RW, 0.7, [T("3 povolené vjazdy pre osobné autá aj LKW �
     T("Okres s 53 000 obyvateľmi bez veľkoplošnej predajne stavebnín", "Powiat liczący 53 000 mieszkańców bez wielkopowierzchniowego sklepu budowlanego"),
     T("Termálne kúpele Rauschenbach 8 km – financovanie schválené 4. 12. 2026, čaká sa stavebný boom", "Termy Rauschenbach 8 km – finansowanie przyznane 4.12.2026, spodziewany boom budowlany")], size=10.5, bullet=True, space=2)
 # ---- disclaimer + footer band
-tb(s, 0.35, 6.68, 12.63, 0.2, T("Pracovný podklad na rokovanie. Hodnoty areálu sú odhadom predávajúceho; náklady výstavby a výškový rozdiel k rieke sú orientačné. Vizualizácia je ilustračná.", "Materiał roboczy do negocjacji. Wartości terenu są szacunkiem sprzedającego; koszty budowy i różnica wysokości względem rzeki są orientacyjne. Wizualizacja ma charakter ilustracyjny."), size=7.5, color=GREY, italic=True)
+tb(s, 0.35, 6.68, 12.63, 0.2, T("Pracovný podklad na rokovanie. Hodnoty areálu sú odhadom predávajúceho; náklady výstavby a výškový rozdiel k potoku sú orientačné. Vizualizácia je ilustračná.", "Materiał roboczy do negocjacji. Wartości terenu są szacunkiem sprzedającego; koszty budowy i różnica wysokości względem potoku są orientacyjne. Wizualizacja ma charakter ilustracyjny."), size=7.5, color=GREY, italic=True)
 box(0, 6.92, 13.333, 0.58, NAVY)
 tb(s, 0.4, 6.94, 7.0, 0.54, [[(T("Ďalší krok: ", "Kolejny krok: "), True), (T("potvrdenie záujmu → obhliadka areálu a prieskum haly", "potwierdzenie zainteresowania → wizja lokalna i ekspertyza hali"), False)]], size=12.5, color=WHITE, font="Arial", anchor=MSO_ANCHOR.MIDDLE)
 tb(s, 7.4, 6.94, 5.58, 0.54, "BauHausEurope s. r. o. · Bc. Ľubomír Kruk · +421 904 027 703 · info@bauhauseurope.de", size=10.5, color=WHITE, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)

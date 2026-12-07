@@ -4,7 +4,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); IMG = os.path.join(HERE, "img")
-TXT = {"sk": "Rieka Jakubianka tečie v zahĺbenom koryte\norientačne 6 – 8 m pod úrovňou areálu", "pl": "Rzeka Jakubianka płynie w zagłębionym korycie\norientacyjnie 6 – 8 m poniżej poziomu terenu"}
+TXT = {"sk": "Potok Jakubianka tečie v zahĺbenom koryte\norientačne 6 – 8 m pod úrovňou areálu", "pl": "Potok Jakubianka płynie w zagłębionym korycie\norientacyjnie 6 – 8 m poniżej poziomu terenu"}
 # view: (river point x,y ; text box x,y) in image fractions (origin top-left)
 POS = {"aerial_se": ((0.925, 0.70), (0.755, 0.115)), "aerial_ne": ((0.105, 0.66), (0.20, 0.90)), "aerial_sw": ((0.80, 0.335), (0.80, 0.075))}
 for v, (pt, bx) in POS.items():
