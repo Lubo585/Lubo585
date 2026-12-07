@@ -178,3 +178,54 @@ grant execute on function public.novy_dopyt(text, text, text, text, text) to ano
 
 -- ---------------------------------------------------------------- zmeny naživo medzi kolegami
 alter publication supabase_realtime add table public.zaujemcovia, public.byty, public.najomcovia, public.investori, public.dodavatelia, public.ulohy;
+
+-- ---------------------------------------------------------------- dokumenty, ekonomika, náklad bytu
+-- Náklad bez DPH pri každom byte: z neho CRM počíta zisk a maržu bytu.
+alter table public.byty add column if not exists naklad numeric;
+
+-- Popis súborov (pôdorysy, fotodokumentácia, vizualizácie, dokumenty). Samotné súbory sú v súkromnom úložisku „dokumenty“.
+create table if not exists public.dokumenty (
+  id text primary key default gen_random_uuid()::text,
+  nazov text not null,
+  kategoria text not null default 'Dokument' check (kategoria in ('Pôdorys', 'Fotodokumentácia', 'Vizualizácia', 'Dokument')),
+  dom text check (dom in ('A', 'B')),
+  byt text references public.byty(id) on delete set null,
+  subor text not null unique,
+  typ text,
+  velkost bigint,
+  poznamka text,
+  nahral text,
+  vytvorene timestamptz not null default now(),
+  zmenene timestamptz not null default now()
+);
+
+-- Riadky ekonomiky projektu (náklady podľa častí, zisk na bytoch). Plní sa z finančného modelu.
+create table if not exists public.ekonomika (
+  id text primary key default gen_random_uuid()::text,
+  sekcia text not null,
+  poradie integer not null default 0,
+  polozka text not null,
+  mnozstvo numeric,
+  jednotka text,
+  cena numeric,
+  suma numeric,
+  druh text not null default 'riadok' check (druh in ('riadok', 'spolu', 'vysledok')),
+  poznamka text,
+  vytvorene timestamptz not null default now(),
+  zmenene timestamptz not null default now()
+);
+
+alter table public.dokumenty enable row level security;
+alter table public.ekonomika enable row level security;
+create policy clenovia on public.dokumenty for all to authenticated using ((select public.je_clen())) with check ((select public.je_clen()));
+create policy clenovia on public.ekonomika for all to authenticated using ((select public.je_clen())) with check ((select public.je_clen()));
+revoke all on public.dokumenty, public.ekonomika from anon;
+grant select, insert, update, delete on public.dokumenty, public.ekonomika to authenticated;
+alter publication supabase_realtime add table public.dokumenty, public.ekonomika;
+
+-- Súkromné úložisko súborov: čítať, nahrávať, meniť a mazať smie len člen tímu.
+insert into storage.buckets (id, name, public, file_size_limit) values ('dokumenty', 'dokumenty', false, 52428800) on conflict (id) do nothing;
+create policy dokumenty_citanie on storage.objects for select to authenticated using (bucket_id = 'dokumenty' and (select public.je_clen()));
+create policy dokumenty_vklad   on storage.objects for insert to authenticated with check (bucket_id = 'dokumenty' and (select public.je_clen()));
+create policy dokumenty_uprava  on storage.objects for update to authenticated using (bucket_id = 'dokumenty' and (select public.je_clen())) with check (bucket_id = 'dokumenty' and (select public.je_clen()));
+create policy dokumenty_mazanie on storage.objects for delete to authenticated using (bucket_id = 'dokumenty' and (select public.je_clen()));
