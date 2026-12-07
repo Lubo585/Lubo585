@@ -293,7 +293,7 @@ for i, t in enumerate(TOP):
     bx = tb(s, x, 6.45, 4.0, 0.5, [[(T("Inzerát na nehnutelnosti.sk: ", "Ogłoszenie na nehnutelnosti.sk: "), False), (t["id"], False)]], size=9, color=GREY, italic=True); bx.text_frame.paragraphs[0].runs[1].hyperlink.address = t["url"]
 tb(s, 0.5, 7.05, 11.6, 0.3, LNOTE, size=8, color=GREY, italic=True)
 # ---- land value 150 €/m²
-LAND = 150 * AREA; V_HALL = 810000; V_OFF = 200000; V_ARCH = 120000; V_NET = 400000; DISC = 450000; V_SUM = LAND + V_HALL + V_OFF + V_ARCH + V_NET; V_FINAL = V_SUM - DISC
+LAND = 150 * AREA; V_HALL = 810000; V_OFF = 200000; V_ARCH = 120000; V_NET = 400000; DISC = 730000; V_SUM = LAND + V_HALL + V_OFF + V_ARCH + V_NET; V_FINAL = V_SUM - DISC
 s = content(T("Hodnota pozemku dnes: 150 €/m²", "Wartość gruntu dziś: 150 €/m²"), note=False, k=1.0)
 cd = CategoryChartData(); cd.categories = [f"{t['rank']}. · {num(t['area'])} m²" for t in TOP][::-1] ; cd.add_series("€/m²", [round(t["ppm"], 2) for t in TOP][::-1])
 gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(0.5), Inches(1.5), Inches(5.6), Inches(2.6), cd); ch = gf.chart; ch.has_legend = False; ch.has_title = True; ch.chart_title.text_frame.text = T("Najdrahšie inzeráty – ponuková cena v €/m²", "Najdroższe ogłoszenia – cena ofertowa w €/m²"); ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(11)
@@ -346,9 +346,10 @@ h2(s, 6.9, 1.5, 6, T("Trh bez konkurencie", "Rynek bez konkurencji"))
 tb(s, 6.9, 1.95, 5.95, 1.7, [T("V Starej Ľubovni ani v spádovom okrese s 53 000 obyvateľmi nie je veľkoplošná predajňa stavebnín", "W Starej Ľubovni ani w powiecie liczącym 53 000 mieszkańców nie ma wielkopowierzchniowego sklepu z materiałami budowlanymi"),
     T("Areál leží na hlavnom ťahu mestom", "Teren leży przy głównej trasie przez miasto")], size=13, bullet=True, space=7)
 h2(s, 6.9, 3.55, 6, T("Termálne kúpele Rauschenbach – 8 km", "Termy Rauschenbach – 8 km"))
-tb(s, 6.9, 4.0, 5.95, 2.9, [T("Vo Vyšných Ružbachoch sme podpísali projekt výstavby termálnych kúpeľov s vlastným vrtom na horúcu vodu (www.rauschenbach.sk)", "W miejscowości Vyšné Ružbachy podpisaliśmy projekt budowy term z własnym odwiertem gorącej wody (www.rauschenbach.sk)"),
-    T("4. 12. 2026 sme na realizáciu projektu získali fondové financovanie", "4.12.2026 uzyskaliśmy na realizację projektu finansowanie z funduszy"),
-    T("Výstavba prinesie do regiónu stavebný boom a dlhodobý dopyt po stavebnom materiáli", "Budowa przyniesie regionowi boom budowlany i długotrwały popyt na materiały budowlane")], size=13, bullet=True, space=7)
+tb(s, 6.9, 4.0, 5.95, 2.95, [T("Vo Vyšných Ružbachoch sme podpísali projekt termálnych kúpeľov s vlastným vrtom na horúcu vodu (www.rauschenbach.sk); 4. 12. 2026 sme získali fondové financovanie", "W miejscowości Vyšné Ružbachy podpisaliśmy projekt term z własnym odwiertem gorącej wody (www.rauschenbach.sk); 4.12.2026 uzyskaliśmy finansowanie z funduszy"),
+    [(T("Projekt A: ", "Projekt A: "), True), (T("93 apartmánov, hodnota 8 300 000 €", "93 apartamenty, wartość 8 300 000 €"), False)],
+    [(T("Projekt B: ", "Projekt B: "), True), (T("182 apartmánov + wellness a termálne kúpele, hodnota 17 200 000 €", "182 apartamenty + wellness i termy, wartość 17 200 000 €"), False)],
+    [(T("Stavebný boom: ", "Boom budowlany: "), True), (T("spolu 275 apartmánov a 25,5 mil. € – stavebniny chceme nakupovať hlavne v Merkury Market", "razem 275 apartamentów i 25,5 mln € – materiały budowlane chcemy kupować głównie w Merkury Market"), False)]], size=12.5, bullet=True, space=6)
 # ---- project value summary
 s = content(T("Hodnota projektu: súhrn a zľava", "Wartość projektu: podsumowanie i rabat"), note=False, k=1.0)
 rows = [[T("Položka", "Pozycja"), T("Výpočet", "Obliczenie"), T("€ bez DPH", "€ netto")],

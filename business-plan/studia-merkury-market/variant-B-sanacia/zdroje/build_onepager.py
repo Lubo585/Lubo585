@@ -4,7 +4,7 @@ MY = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(MY, "build_deck.py")).read().split("# ============ 1 title")[0].replace("os.path.dirname(os.path.abspath(__file__))", repr(MY))
 exec(src)
 OUT = os.path.join(MY, "Merkury_Market_Stara_Lubovna_jedna_strana_SK.pptx" if LANG == "sk" else "Merkury_Market_Stara_Lubovna_jedna_strona_PL.pptx")
-AREA = 10789; LAND = AREA * 150; V_HALL = 810000; V_OFF = 200000; V_NET = 400000; V_ARCH = 120000; V_SUM = LAND + V_HALL + V_OFF + V_NET + V_ARCH; DISC = 450000; V_FINAL = V_SUM - DISC
+AREA = 10789; LAND = AREA * 150; V_HALL = 810000; V_OFF = 200000; V_NET = 400000; V_ARCH = 120000; V_SUM = LAND + V_HALL + V_OFF + V_NET + V_ARCH; DISC = 730000; V_FINAL = V_SUM - DISC
 BUILD = C["total"]; TOTAL = V_FINAL + BUILD; ND = T("bez DPH", "netto"); K[0] = 1.0
 L_DEF = [l for l in prs.slide_layouts if l.name == "DEFAULT"][0]; s = prs.slides.add_slide(L_DEF)
 def box(x, y, w, h, fill, line=None, rounded=False):
@@ -56,7 +56,7 @@ tb(s, RX, 3.47, RW, 0.28, T("Z čoho sa skladá hodnota projektu", "Z czego skł
 rows = [[T(f"Pozemok {num(AREA)} m² × 150 €/m²", f"Grunt {num(AREA)} m² × 150 €/m²"), eur(LAND)],
         [T("Hala so základmi – stačí ju zrekonštruovať", "Hala z fundamentami – wystarczy ją zmodernizować"), eur(V_HALL)],
         [T("Zrekonštruované kancelárie a zázemie 300 m², prepojené s halou", "Wyremontowane biura i zaplecze 300 m², połączone z halą"), eur(V_OFF)],
-        [T("Siete: trafostanica, elektrina, voda, plyn, kanalizácia + povolenia a projekt", "Sieci: stacja trafo, prąd, woda, gaz, kanalizacja + uzgodnienia i projekt"), eur(V_NET)],
+        [T("Siete (trafo, elektrina, voda, plyn, kanalizácia) + povolenia – úspora 8–12 mes.", "Sieci (trafo, prąd, woda, gaz, kanalizacja) + uzgodnienia – oszczędność 8–12 mies."), eur(V_NET)],
         [T("Predplatené služby architekta – k dispozícii na ďalšie využitie", "Opłacone usługi architekta – do dalszego wykorzystania"), eur(V_ARCH)],
         [T("Hodnota projektu spolu", "Wartość projektu razem"), eur(V_SUM)]]
 table(s, RX, 3.75, RW, rows, [4.85, 1.33], size=10, row_h=0.25, header=False, bold_last=True, align_right=(1,))
@@ -64,8 +64,8 @@ wy = 5.3
 tb(s, RX, wy, RW, 0.28, T("Povolenia, čas a trh", "Pozwolenia, czas i rynek"), size=12.5, bold=True, color=ORANGE, font="Arial")
 tb(s, RX, wy + 0.27, RW, 1.08, [[(T("Územné konanie trvalo 4 roky: ", "Postępowanie lokalizacyjne trwało 4 lata: "), True), (T("podané 2022, rozhodnuté v náš prospech 2026", "wniosek 2022, decyzja na naszą korzyść 2026"), False)],
     T("Rekonštrukcia haly môže ísť hneď na ohlásenie stavby; s povolením na dobudovanie haly sa zaväzujeme pomôcť v zrýchlenom postupe – sme domáci Staroľubovňania", "Modernizację hali można zacząć od razu na zgłoszenie; przy pozwoleniu na dobudowę hali zobowiązujemy się pomóc w trybie przyspieszonym – jesteśmy miejscowi"),
-    T("Hotové siete a povolenia správcov šetria minimálne ďalších 8–12 mesiacov", "Gotowe sieci i uzgodnienia z gestorami oszczędzają co najmniej kolejne 8–12 miesięcy"),
-    T("Okres s 53 000 obyvateľmi bez veľkoplošnej predajne stavebnín; termálne kúpele Rauschenbach 8 km", "Powiat 53 000 mieszkańców bez dużego sklepu budowlanego; termy Rauschenbach 8 km")], size=10, bullet=True, space=1)
+    T("Okres s 53 000 obyvateľmi bez veľkoplošnej predajne stavebnín", "Powiat 53 000 mieszkańców bez wielkopowierzchniowego sklepu budowlanego"),
+    [(T("Termy Rauschenbach 8 km: ", "Termy Rauschenbach 8 km: "), True), (T("projekt A 8,3 mil. € (93 apartmánov) + projekt B 17,2 mil. € (182 apartmánov, wellness) – stavebniny chceme nakupovať hlavne v Merkury Market", "projekt A 8,3 mln € (93 apartamenty) + projekt B 17,2 mln € (182 apartamenty, wellness) – materiały budowlane chcemy kupować głównie w Merkury Market"), False)]], size=10, bullet=True, space=1)
 # ---- disclaimer + footer band
 tb(s, 0.35, 6.68, 12.63, 0.2, T("Pracovný podklad na rokovanie. Hodnoty areálu sú odhadom predávajúceho; náklady výstavby a výškový rozdiel k potoku sú orientačné. Vizualizácia je ilustračná.", "Materiał roboczy do negocjacji. Wartości terenu są szacunkiem sprzedającego; koszty budowy i różnica wysokości względem potoku są orientacyjne. Wizualizacja ma charakter ilustracyjny."), size=7.5, color=GREY, italic=True)
 box(0, 6.92, 13.333, 0.58, NAVY)
