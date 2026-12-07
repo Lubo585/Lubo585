@@ -267,7 +267,7 @@ import './crm.css'
     wrap.appendChild(h('div', { class: 'card' }, h('h3', null, 'Zisk na bytoch po jednom'), h('div', { class: 'tblw' }, h('table', { class: 'tbl wide-t' },
       h('thead', null, h('tr', null, th('Byt'), th('Podlažie'), th('Plocha m²', 'n'), th('Stav'), th('Cena s DPH', 'n'), th('Tržba bez DPH', 'n'), th('Náklad bez DPH', 'n'), th('Zisk', 'n'), th('Marža', 'n'))), tb))));
     if (tot.bez) wrap.appendChild(h('p', { class: 'note' }, 'Bytov bez ceny alebo nákladu: ' + tot.bez + '. V súčtoch nie sú.'));
-    wrap.appendChild(h('p', { class: 'note' }, 'Zisk bytu je tržba bez DPH mínus náklad bez DPH, pred hodnotou areálu a úrokmi. Náklad bytu tvorí stavba jeho podlažia (600 €/m² hrubej podlažnej plochy na existujúcich podlažiach, 1 200 €/m² na nadstavbe) a podiel na statike, parkovaní, zeleni, projekte, rezerve a provízii z predaja podľa plochy bytu. Tržba za parkovacie miesto v riadkoch bytov nie je. Náklad každého bytu sa dá prepísať v jeho karte.'));
+    wrap.appendChild(h('p', { class: 'note' }, 'Zisk bytu je tržba bez DPH mínus náklad bez DPH, pred hodnotou areálu a úrokmi. Náklad bytu tvorí stavba počítaná z čistej plochy bytu (nižšia sadzba na existujúcich podlažiach, vyššia v nadstavbe) a podiel na výťahoch, statike, parkovaní, zeleni, projekte, rezerve a provízii z predaja podľa plochy bytu. Sadzby sú v záložke Ekonomika. Tržba za parkovacie miesto v riadkoch bytov nie je. Náklad každého bytu sa dá prepísať v jeho karte.'));
     var model = ekonCard('Zisk na bytoch'); if (model) { wrap.appendChild(model); wrap.appendChild(h('p', { class: 'note' }, 'Súhrn je z finančného modelu (realistický scenár). Od súčtu tabuľky sa líši o predaj parkovacích miest a o zaokrúhlenie plôch bytov.')); }
   }
 
