@@ -7,7 +7,7 @@ Pracovná štúdia k rokovaniu (november 2026). Nadväzuje na variant A (novosta
 | Súbor | Popis |
 |---|---|
 | `Merkury_Market_Stara_Lubovna_jedna_strana_SK.pptx / .pdf`, `Merkury_Market_Stara_Lubovna_jedna_strona_PL.pptx / .pdf` | zhrnutie ponuky na jednej strane (SK + PL) na rýchle rozhodnutie: cena areálu po zľave, náklady výstavby, čo cena obsahuje, trh a poloha potoka |
-| `Merkury_Market_Stara_Lubovna_variant_B_sanacia_pristavba_SK.pptx / .pdf` | prezentácia v slovenčine (32 strán, vrátane rezu územím k potoku, cien pozemkov, fotografií kancelárií a súhrnu hodnoty projektu) |
+| `Merkury_Market_Stara_Lubovna_variant_B_sanacia_pristavba_SK.pptx / .pdf` | prezentácia v slovenčine (33 strán, vrátane rezu územím k potoku, cien pozemkov, fotografií haly zvnútra a kancelárií a súhrnu hodnoty projektu) |
 | `Merkury_Market_Stara_Lubovna_wariant_B_modernizacja_dobudowa_PL.pptx / .pdf` | prezentácia v poľštine |
 | `Rozpocet_Merkury_Market_variant_B.xlsx` | položkový odhad nákladov SK/PL so vzorcami (67 položiek, súhrn bez DPH, porovnanie s novostavbou) |
 | `vykresy/` | súčasný stav, situácia, doprava, pôdorys a schematický rez územím k potoku `rez_*.png` (SK + PL) |

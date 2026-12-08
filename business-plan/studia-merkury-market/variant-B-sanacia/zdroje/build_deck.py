@@ -318,6 +318,15 @@ rows = [[T("Čo je hotové", "Co jest gotowe"), T("Popis", "Opis"), T("Hodnota /
 table(s, 0.5, 1.45, 12.35, rows, [2.2, 8.1, 1.8], size=11, row_h=0.5, align_right=(2,))
 tb(s, 0.5, 5.9, 12.35, 0.5, [T("Investované peniaze neležia: územné rozhodnutie je vybavené a s rekonštrukciou haly sa dá začať hneď, takže predajňa začne zarábať skôr.", "Zainwestowane pieniądze nie leżą: decyzja lokalizacyjna jest załatwiona, a modernizację hali można zacząć od razu, więc sklep zacznie zarabiać wcześniej.")], size=12.5, bullet=True)
 tb(s, 0.5, 7.05, 11.6, 0.3, T("Hodnoty a úspory sú odhadom predávajúceho, bez DPH.", "Wartości i oszczędności są szacunkiem sprzedającego, netto."), size=8, color=GREY, italic=True)
+# ---- hall interior photos (current state)
+s = content(T("Pôvodná hala zvnútra: súčasný stav", "Istniejąca hala od środka: stan obecny"), note=False, k=1.0)
+for i, (fn, cap) in enumerate([("hala_1", T("Hlavná loď haly: železobetónové väzníky a strešné panely", "Nawa główna hali: żelbetowe dźwigary i płyty dachowe")), ("hala_2", T("Časť haly s upravenou podlahou a pásovými oknami", "Część hali z wykończoną posadzką i pasmem okien"))]):
+    x = 1.317 + i * 5.5; p = s.shapes.add_picture(os.path.join(IMG, "hall", fn + ".jpg"), Inches(x), Inches(1.4), Inches(5.2), Inches(3.9)); p.line.color.rgb = MID; p.line.width = Pt(0.75)
+    tb(s, x, 5.33, 5.2, 0.3, cap, size=11, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
+tb(s, 1.317, 5.72, 10.7, 1.3, [T("Železobetónový montovaný skelet s veľkým rozponom: voľný priestor vhodný na predajnú plochu a regály", "Prefabrykowany szkielet żelbetowy o dużej rozpiętości: wolna przestrzeń odpowiednia na salę sprzedaży i regały"),
+    T("Hala má základy, nosnú konštrukciu, zastrešenie a denné svetlo; sanácia rieši nový obvodový a strešný plášť, podlahu a techniku (je v odhade nákladov)", "Hala ma fundamenty, konstrukcję nośną, zadaszenie i światło dzienne; modernizacja obejmuje nową elewację, pokrycie dachu, posadzkę i instalacje (ujęte w szacunku kosztów)"),
+    [(T("Hodnota haly so základmi v ponuke: ", "Wartość hali z fundamentami w ofercie: "), False), (T(f"{eur(V_HALL)} bez DPH", f"{eur(V_HALL)} netto"), True), (T("; stav konštrukcie potvrdí stavebno-technický prieskum", "; stan konstrukcji potwierdzi ekspertyza techniczna"), False)]], size=12, bullet=True, space=4)
+tb(s, 0.5, 7.05, 11.6, 0.3, T("Fotografie súčasného stavu pôvodnej haly.", "Zdjęcia obecnego stanu istniejącej hali."), size=8, color=GREY, italic=True)
 # ---- office photos (renovated offices and staff facilities, 300 m²)
 OFF_NOTE = T("Fotografie súčasného stavu kancelárií v administratívnej budove areálu.", "Zdjęcia obecnego stanu biur w budynku administracyjnym na terenie.")
 def photo_row(s, items, y=1.5):
