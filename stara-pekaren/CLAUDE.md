@@ -52,7 +52,7 @@ Prešovský samosprávny kraj.
 | `podklady/foto-skoly/` | fotografie škôl prevzaté z verejných webov a `zaznam.json` so zdrojmi a stavom práv; fotografie nie sú v repozitári (pozri README) |
 | `vypocet/` | `vstupy.json`, `kapacita.py`, `kapacita.json` |
 | `skripty/` | geometria, dostupnosť, mapa škôl, výkresy, dáta 3D scény, zostavenie PDF, `kontrola.py`, `vsetko.sh` (celý reťazec) |
-| `studia/` | výsledné PDF: skrátená štúdia (13 strán, s 3D obrazmi variantov A, B, C, leteckými zábermi okolia a fotografiami škôl; PDF nie je v repozitári), sprievodný list, výkresová príloha A3 (7 listov); pracovné texty `01-program.md` a `02-poloha-a-skoly.md`, mapa, `vykresy/`; `PRED-ODOSLANIM.md` (čo má vlastník doplniť) |
+| `studia/` | výsledné PDF: skrátená štúdia (12 strán, bez kapitoly o rizikách a zdrojoch – vypustená na pokyn vlastníka 8. 12. 2026; s 3D obrazmi variantov A, B, C, leteckými zábermi okolia a fotografiami škôl; PDF nie je v repozitári), sprievodný list, výkresová príloha A3 (7 listov); pracovné texty `01-program.md` a `02-poloha-a-skoly.md`, mapa, `vykresy/`; `PRED-ODOSLANIM.md` (čo má vlastník doplniť) |
 | `studia/vizualizacia/` | 3D scéna hmôt (okolie a varianty A, B, C), rendery, rendery v leteckom zábere a realistické obrazy z generátora (AI), všetky s popisným pásom (pozri README); vkladajú sa priamo do štúdie |
 
 ## Citlivosť

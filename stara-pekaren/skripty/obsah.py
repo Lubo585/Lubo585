@@ -79,7 +79,7 @@ def zhrnutie():
             f"Sústredenie všetkých približne {c(CIEL['osoby'])} ľudí na jednom areáli ({c(C['hustota_osob_na_ha'])} osôb na hektár) je z hľadiska zásad desegregácie hlavná "
             "otvorená otázka. Štúdia preto ukazuje aj čiastočné riešenie a zmiešané obsadenie (kapitola 4).",
             "Podklady nie sú úplné: hranica pozemku je orientačná (kataster nebol dostupný), územné rozhodnutie nebolo predložené, statický posudok a kapacity škôl "
-            "chýbajú (kapitola 7).",
+            "chýbajú.",
         ]),
     ]
 

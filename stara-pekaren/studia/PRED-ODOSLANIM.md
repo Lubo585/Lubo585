@@ -7,7 +7,7 @@ Stav k 8. 12. 2026. Tento zoznam nie je súčasťou ponuky; je to pracovná pom�
 | Č. | Súbor | Rozsah |
 |---|---|---|
 | – | `Sprievodny-list-UKS.pdf` | 1 strana A4 |
-| 1 | `Hmotova-studia-Levocska-11.pdf` | 13 strán A4 na šírku, s 3D obrazmi variantov A, B a C, leteckými zábermi okolia a fotografiami škôl |
+| 1 | `Hmotova-studia-Levocska-11.pdf` | 12 strán A4 na šírku, s 3D obrazmi variantov A, B a C, leteckými zábermi okolia a fotografiami škôl |
 | 2 | `Vykresova-priloha-A3.pdf` | 7 listov A3: situácie C, A, B, rezy C, etapy C, bilancie, mapa škôl |
 
 Počty strán sú uvedené v liste aj na titulnej strane štúdie a pri zostavení sa
@@ -42,7 +42,10 @@ Už doplnené podľa údajov vlastníka z 5. a 8. 12. 2026:
   Štúdia k tomu doplnila dva odhady, ktoré treba potvrdiť: rekonštrukcia domov A a B za 6 mesiacov
   (podklad uvádza sanáciu hál do 10 mesiacov) a dom N1 za 6 mesiacov, lebo sa dá začať až
   po uvoľnení plochy modulov v 18. mesiaci;
-- **kúpna cena: dohodou** – list a štúdia s. 1, 2, 12 a 13; suma sa nikde neuvádza.
+- **kúpna cena: dohodou** – list a štúdia s. 1, 2 a 12; suma sa nikde neuvádza.
+- **kapitola 7 (riziká, otvorené otázky, zoznam zdrojov) je zo štúdie vypustená** na pokyn vlastníka z 8. 12. 2026.
+  Značky zdrojov pri číslach v texte ostali; titulná strana uvádza, že úplný zoznam zdrojov poskytne vlastník
+  na vyžiadanie – majte ho pripravený (`podklady/`, funkcia `zdroje()` v `skripty/obsah.py`).
 
 ## 2. Čo treba potvrdiť
 
@@ -60,8 +63,8 @@ ak platia.
   samosprávneho kraja. Mená v liste nie sú – doplňte ich, ak ich chcete uviesť, a overte
   adresu podateľne.
 - **Znalecký posudok:** list sľubuje jeho odovzdanie. Hodnotu posudku štúdia neuvádza.
-- **Rozsah ponuky:** len predaj, alebo aj príprava projektu (štúdia s. 13 to uvádza ako
-  otvorenú otázku na vlastníka).
+- **Rozsah ponuky:** len predaj, alebo aj príprava projektu (štúdia to už neuvádza –
+  kapitola s otvorenými otázkami je vypustená).
 
 ## 3. Rozhodnutia o obsahu
 
@@ -108,7 +111,7 @@ ak platia.
 
 ## 4. Čo štúdia otvorene uvádza ako nevyriešené
 
-Adresát sa na to bude pýtať. Podrobnosti sú v kapitolách 4 a 7 štúdie.
+Adresát sa na to bude pýtať. Podrobnosti sú v zhrnutí (s. 2) a v kapitole 4 štúdie; samostatná kapitola o rizikách je vypustená.
 
 - Regulatív parkovania z územného plánu (2 státia na byt) nespĺňa žiadny variant;
   odporúčaný variant C má 37 miest z 268. Bez dohody s mestom je to prekážka.

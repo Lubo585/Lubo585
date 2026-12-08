@@ -62,7 +62,7 @@ VYNECHAT = [
 BEZ_ZDROJA_OK = [
     (r"^Hmotová štúdia využitia areálu", "titulná strana – údaje zo zadania, zdroj v kapitole 1"),
     (r"^Sústredenie všetkých", "odkaz na kapitolu 4, kde je zdroj"),
-    (r"^Podklady nie sú úplné", "odkaz na kapitolu 7"),
+    (r"^Podklady nie sú úplné", "zhrnutie – výpočet toho, čo chýba, bez údajov"),
     (r"^Kúpna cena", "pole pre vlastníka"),
     (r"^BauHausEurope s\.\s?r\.\s?o\., ", "titulná strana – identifikačné údaje predkladateľa (údaj vlastníka)"),
     (r"^výkresová príloha vo formáte", "titulná strana – zoznam príloh"),

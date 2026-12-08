@@ -317,9 +317,9 @@ def html_studia():
 <tr><td>Adresáti</td><td>Ústredný krízový štáb / Ministerstvo vnútra SR · splnomocnenec vlády SR pre rómske komunity · Prešovský samosprávny kraj</td></tr>
 <tr><td>Predkladá</td><td>{predklada_titul()}</td></tr>
 <tr><td>Kúpna cena</td><td>{KUPNA_CENA}</td></tr>
-<tr><td>Stav podkladov</td><td>{DATUM}; sumy bez DPH; každé číslo má uvedený zdroj, odhady sú označené</td></tr>
+<tr><td>Stav podkladov</td><td>{DATUM}; sumy bez DPH; každé číslo má uvedený zdroj, odhady sú označené. Značka „PDF s. N“ odkazuje na podklad vlastníka; úplný zoznam zdrojov poskytne vlastník na vyžiadanie.</td></tr>
 <tr><td>Prílohy štúdie</td><td>výkresová príloha vo formáte A3 ({N_LISTOV} listov)</td></tr>
-<tr><td>Obsah</td><td>1 Zhrnutie · 2 Areál a poloha · 3 Varianty A, B, C · 4 Regulatívy a desegregácia · 5 Deti, školy a etapy · 6 Náklady a financovanie · 7 Riziká, otvorené otázky a zdroje</td></tr>
+<tr><td>Obsah</td><td>1 Zhrnutie · 2 Areál a poloha · 3 Varianty A, B, C · 4 Regulatívy a desegregácia · 5 Deti, školy a etapy · 6 Náklady a financovanie</td></tr>
 </table></div></div></section>''')
     # --- 1 zhrnutie
     zh = O.zhrnutie()
@@ -362,9 +362,8 @@ def html_studia():
     # --- 6 náklady
     s.append(strana("6", "Náklady a zdroje financovania",
                     '<div class="g2"><div>' + H([("h3", "Náklady – odhad")] + O.naklady_text()) + "</div><div>" + H([("h3", "Zdroje financovania")] + O.financovanie()) + "</div></div>", "mal"))
-    # --- 7 riziká, otázky, zdroje
-    s.append(strana("7", "Riziká, otvorené otázky a zdroje",
-                    '<div class="g64"><div>' + H(O.rizika(hlavne=True)) + H(O.otazky()) + "</div><div>" + H(O.zdroje()) + "</div></div>", "mal uz"))
+    # Kapitola 7 (riziká, otvorené otázky, zoznam zdrojov) je zo štúdie vypustená na pokyn vlastníka z 8. 12. 2026.
+    # Texty ostávajú v obsah.py (rizika, otazky, zdroje); značky zdrojov pri číslach v texte ostávajú.
     n = len(s)
     telo = "\n".join(x.replace("@@S@@", str(i + 1)).replace("@@N@@", str(n)) for i, x in enumerate(s))
     return f'<!DOCTYPE html><html lang="sk"><head><meta charset="utf-8"><title>Hmotová štúdia – Levočská 11, Stará Ľubovňa</title><style>{CSS}</style></head><body>{telo}</body></html>', n
