@@ -277,32 +277,38 @@ tb(s, 7.0, 4.9, 5.85, 2.1, [T("Severný blok: len náter fasády a ponechanie ok
 # ============ 20a-b land prices in Stará Ľubovňa (3 most expensive listings per m², nehnutelnosti.sk) ============
 LL = json.load(open(os.path.join(HERE, "listings.json"))); TOP = LL["top"]; AREA = 10789; AVG = sum(t["ppm"] for t in TOP) / 3
 def e2(v): return num(v, 2) + "\u00a0€/m²"
-LNOTE = T(f"Zdroj: nehnutelnosti.sk, pozemky na predaj v meste Stará Ľubovňa, stav k 5. 12. 2026; tri najdrahšie z {LL['n_listings']} inzerátov podľa ceny za m². Ide o ponukové ceny, nie o ceny dosiahnuté pri predaji.", f"Źródło: nehnutelnosti.sk, działki na sprzedaż w mieście Stará Ľubovňa, stan na 5.12.2026; trzy najdroższe z {LL['n_listings']} ogłoszeń według ceny za m². Są to ceny ofertowe, a nie transakcyjne.")
-# ---- 2 the three listings
-s = content(T("Ceny pozemkov v Starej Ľubovni: tri najdrahšie inzeráty", "Ceny działek w Starej Ľubovni: trzy najdroższe ogłoszenia"), note=False, k=1.0)
-desc = [
- (T("Stavebný pozemok pre rodinný dom", "Działka budowlana pod dom jednorodzinny"), [T("Siete: elektrina, voda, plyn, kanalizácia", "Media: prąd, woda, gaz, kanalizacja"), T("Prístupová cesta, bez tiarch", "Droga dojazdowa, bez obciążeń"), T("Predáva: BeMi realitná kancelária", "Sprzedaje: BeMi realitná kancelária (biuro nieruchomości)")], T("cena za m² uvedená na portáli", "cena za m² podana na portalu")),
- (T("Stavebný pozemok pre rodinný dom, parc. č. 6266/92", "Działka budowlana pod dom jednorodzinny, dz. nr 6266/92"), [T("Siete a prípojky: voda, elektrina, kanalizácia, plyn", "Media i przyłącza: woda, prąd, kanalizacja, gaz"), T("Vybudovaný oporný múr, výhľad na hrad", "Wykonany mur oporowy, widok na zamek"), T("Predáva: súkromný predajca", "Sprzedaje: osoba prywatna")], T("cena za m² prepočítaná z ceny a výmery v inzeráte", "cena za m² przeliczona z ceny i powierzchni w ogłoszeniu")),
- (T("Stavebný pozemok pre rodinný dom", "Działka budowlana pod dom jednorodzinny"), [T("Všetky inžinierske siete na pozemku", "Wszystkie media na działce"), T("Asfaltová cesta, chodníky, osvetlenie; bez tiarch", "Droga asfaltowa, chodniki, oświetlenie; bez obciążeń"), T("Predáva: Nové bývanie (realitná kancelária)", "Sprzedaje: Nové bývanie (biuro nieruchomości)")], T("cena za m² prepočítaná z ceny a výmery v inzeráte", "cena za m² przeliczona z ceny i powierzchni w ogłoszeniu"))]
-for i, t in enumerate(TOP):
-    x = 0.5 + i * 4.2; r = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(1.5), Inches(4.0), Inches(0.5)); r.fill.solid(); r.fill.fore_color.rgb = NAVY; r.line.fill.background(); r.shadow.inherit = False
-    tb(s, x + 0.1, 1.5, 3.8, 0.5, f"{t['rank']}. Šibeničná hora", size=14, bold=True, color=WHITE, font="Arial", anchor=MSO_ANCHOR.MIDDLE)
-    card(s, x, 2.1, 4.0, 1.35, e2(t["ppm"]), desc[i][2], 30)
-    table(s, x, 3.6, 4.0, [[T("Výmera", "Powierzchnia"), f"{num(t['area'])} m²"], [T("Ponuková cena", "Cena ofertowa"), eur(t["price"])], [T("Lokalita", "Lokalizacja"), T(t["loc"], t["loc"].replace("parc. č.", "dz. nr"))]], [1.5, 2.5], size=11, row_h=0.42, header=False)
-    tb(s, x, 4.95, 4.0, 1.5, [desc[i][0]] + desc[i][1], size=11.5, bullet=True, space=3)
-    bx = tb(s, x, 6.45, 4.0, 0.5, [[(T("Inzerát na nehnutelnosti.sk: ", "Ogłoszenie na nehnutelnosti.sk: "), False), (t["id"], False)]], size=9, color=GREY, italic=True); bx.text_frame.paragraphs[0].runs[1].hyperlink.address = t["url"]
-tb(s, 0.5, 7.05, 11.6, 0.3, LNOTE, size=8, color=GREY, italic=True)
+IC_AREA = 17000; IC_PPM = 150; IC_SUM = IC_AREA * IC_PPM
+LNOTE = T(f"Zdroj inzerátu: nehnutelnosti.sk, pozemky na predaj v meste Stará Ľubovňa, stav k 5. 12. 2026 (ponuková cena, najdrahší zo {LL['n_listings']} inzerátov podľa ceny za m²). Údaj o kúpe pozemku fondom InterCora: informácia predávajúceho.", f"Źródło ogłoszenia: nehnutelnosti.sk, działki na sprzedaż w mieście Stará Ľubovňa, stan na 5.12.2026 (cena ofertowa, najdroższe z {LL['n_listings']} ogłoszeń według ceny za m²). Informacja o zakupie gruntu przez fundusz InterCora: dane sprzedającego.")
+# ---- 2 land prices: current listing + InterCora purchase
+s = content(T("Ceny pozemkov v Starej Ľubovni: 150 €/m²", "Ceny gruntów w Starej Ľubovni: 150 €/m²"), note=False, k=1.0)
+t = TOP[0]; CW = 6.07
+cols = [
+ (T("1. Aktuálna ponuka: Šibeničná hora", "1. Aktualna oferta: Šibeničná hora"), e2(t["ppm"]), T("ponuková cena za m² uvedená na portáli", "cena ofertowa za m² podana na portalu"),
+  [[T("Výmera", "Powierzchnia"), f"{num(t['area'])} m²"], [T("Ponuková cena", "Cena ofertowa"), eur(t["price"])], [T("Lokalita", "Lokalizacja"), t["loc"]]],
+  [T("Stavebný pozemok pre rodinný dom", "Działka budowlana pod dom jednorodzinny"), T("Siete: elektrina, voda, plyn, kanalizácia", "Media: prąd, woda, gaz, kanalizacja"), T("Prístupová cesta, bez tiarch", "Droga dojazdowa, bez obciążeń"), T("Predáva: BeMi realitná kancelária", "Sprzedaje: BeMi realitná kancelária (biuro nieruchomości)")]),
+ (T("2. Uskutočnená kúpa: investičný fond InterCora", "2. Zrealizowany zakup: fundusz inwestycyjny InterCora"), f"{IC_PPM} €/m²", T("kúpna cena za m², minulý rok (2025)", "cena zakupu za m², ubiegły rok (2025)"),
+  [[T("Výmera", "Powierzchnia"), f"{num(IC_AREA)} m²"], [T("Kúpna cena spolu", "Łączna cena zakupu"), T(f"{eur(IC_SUM)} ({num(IC_AREA)} m² × {IC_PPM} €/m²)", f"{eur(IC_SUM)} ({num(IC_AREA)} m² × {IC_PPM} €/m²)")], [T("Lokalita", "Lokalizacja"), "Stará Ľubovňa"]],
+  [T("Pozemok v Starej Ľubovni kúpil minulý rok investičný fond InterCora", "Grunt w Starej Ľubovni kupił w ubiegłym roku fundusz inwestycyjny InterCora"), T("Ide o zaplatenú kúpnu cenu, nie o ponukovú cenu z inzerátu", "To zapłacona cena zakupu, a nie cena ofertowa z ogłoszenia"), T(f"150 €/m² platí aj pri veľkej výmere ({num(IC_AREA)} m²), nielen pri malých parcelách", f"150 €/m² obowiązuje także przy dużej powierzchni ({num(IC_AREA)} m²), nie tylko przy małych działkach"), T(f"Areál Stará Pekáreň: {num(AREA)} m² pri hlavnom ťahu so sieťami", f"Teren Stará Pekáreň: {num(AREA)} m² przy głównej trasie, z mediami")])]
+for i, (hd, big, lab, rows_, bl) in enumerate(cols):
+    x = 0.5 + i * (CW + 0.2); r = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(1.5), Inches(CW), Inches(0.5)); r.fill.solid(); r.fill.fore_color.rgb = NAVY; r.line.fill.background(); r.shadow.inherit = False
+    tb(s, x + 0.1, 1.5, CW - 0.2, 0.5, hd, size=14, bold=True, color=WHITE, font="Arial", anchor=MSO_ANCHOR.MIDDLE)
+    card(s, x, 2.1, CW, 1.35, big, lab, 30)
+    table(s, x, 3.6, CW, rows_, [1.9, CW - 1.9], size=11.5, row_h=0.42, header=False)
+    tb(s, x, 4.98, CW, 1.45, bl, size=12, bullet=True, space=3)
+    if i == 0:
+        bx = tb(s, x, 6.5, CW, 0.4, [[(T("Inzerát na nehnutelnosti.sk: ", "Ogłoszenie na nehnutelnosti.sk: "), False), (t["id"], False)]], size=9, color=GREY, italic=True); bx.text_frame.paragraphs[0].runs[1].hyperlink.address = t["url"]
+tb(s, 0.5, 7.0, 11.6, 0.4, LNOTE, size=8, color=GREY, italic=True)
 # ---- land value 150 €/m²
 LAND = 150 * AREA; V_HALL = 810000; V_OFF = 200000; V_ARCH = 120000; V_NET = 400000; DISC = 730000; V_SUM = LAND + V_HALL + V_OFF + V_ARCH + V_NET; V_FINAL = V_SUM - DISC
 s = content(T("Hodnota pozemku dnes: 150 €/m²", "Wartość gruntu dziś: 150 €/m²"), note=False, k=1.0)
-cd = CategoryChartData(); cd.categories = [f"{t['rank']}. · {num(t['area'])} m²" for t in TOP][::-1] ; cd.add_series("€/m²", [round(t["ppm"], 2) for t in TOP][::-1])
-gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(0.5), Inches(1.5), Inches(5.6), Inches(2.6), cd); ch = gf.chart; ch.has_legend = False; ch.has_title = True; ch.chart_title.text_frame.text = T("Najdrahšie inzeráty – ponuková cena v €/m²", "Najdroższe ogłoszenia – cena ofertowa w €/m²"); ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(11)
-pl_ = ch.plots[0]; pl_.gap_width = 60; pl_.has_data_labels = True; pl_.data_labels.font.size = Pt(11); pl_.data_labels.font.bold = True; pl_.data_labels.number_format = "0.00"; pl_.data_labels.number_format_is_linked = False; pl_.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END; pl_.series[0].format.fill.solid(); pl_.series[0].format.fill.fore_color.rgb = ORANGE
-ch.category_axis.tick_labels.font.size = Pt(11); ch.value_axis.minimum_scale = 0; ch.value_axis.maximum_scale = 175; ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False
+cd = CategoryChartData(); cd.categories = [T(f"Kúpa InterCora 2025 · {num(IC_AREA)} m²", f"Zakup InterCora 2025 · {num(IC_AREA)} m²"), T(f"Inzerát Šibeničná hora · {num(TOP[0]['area'])} m²", f"Ogłoszenie Šibeničná hora · {num(TOP[0]['area'])} m²")]; cd.add_series("€/m²", [IC_PPM, round(TOP[0]["ppm"], 2)])
+gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(0.5), Inches(1.5), Inches(5.6), Inches(2.6), cd); ch = gf.chart; ch.has_legend = False; ch.has_title = True; ch.chart_title.text_frame.text = T("Ceny pozemkov v Starej Ľubovni v €/m²", "Ceny gruntów w Starej Ľubovni w €/m²"); ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(11)
+pl_ = ch.plots[0]; pl_.gap_width = 60; pl_.has_data_labels = True; pl_.data_labels.font.size = Pt(11); pl_.data_labels.font.bold = True; pl_.data_labels.number_format = "0"; pl_.data_labels.number_format_is_linked = False; pl_.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END; pl_.series[0].format.fill.solid(); pl_.series[0].format.fill.fore_color.rgb = ORANGE
+ch.category_axis.tick_labels.font.size = Pt(10.5); ch.value_axis.minimum_scale = 0; ch.value_axis.maximum_scale = 175; ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False
 card(s, 0.5, 4.3, 2.7, 1.6, "150 €/m²", T("hodnota pozemku v Starej Ľubovni dnes", "wartość gruntu w Starej Ľubovni dziś"), 28); card(s, 3.4, 4.3, 2.7, 1.6, eur(LAND), T(f"{num(AREA)} m² × 150 €/m², bez DPH", f"{num(AREA)} m² × 150 €/m², netto"), 24)
 h2(s, 6.5, 1.5, 6.3, T("Na čom je cena založená", "Na czym opiera się cena"))
-tb(s, 6.5, 1.95, 6.35, 4.9, [T("Pozemok pri areáli mestskej spoločnosti EKOS, spol. s r. o. v Starej Ľubovni kúpila za 150 €/m² spoločnosť PRIMUM, s.r.o. – slovenská dcéra českej developerskej skupiny InterCora", "Działkę przy terenie spółki miejskiej EKOS, spol. s r. o. w Starej Ľubovni kupiła za 150 €/m² spółka PRIMUM, s.r.o. – słowacka spółka zależna czeskiej grupy deweloperskiej InterCora"),
-    T("Najdrahší aktuálny inzerát pozemku na nehnutelnosti.sk je za 150 €/m², ďalšie dva za 143 a 132 €/m²", "Najdroższe aktualne ogłoszenie działki na nehnutelnosti.sk to 150 €/m², dwa kolejne 143 i 132 €/m²"),
+tb(s, 6.5, 1.95, 6.35, 4.9, [T(f"Investičný fond InterCora kúpil minulý rok (2025) v Starej Ľubovni pozemok {num(IC_AREA)} m² za 150 €/m² – pri areáli mestskej spoločnosti EKOS, spol. s r. o., cez spoločnosť PRIMUM, s.r.o.", f"Fundusz inwestycyjny InterCora kupił w ubiegłym roku (2025) w Starej Ľubovni grunt {num(IC_AREA)} m² za 150 €/m² – przy terenie spółki miejskiej EKOS, spol. s r. o., poprzez spółkę PRIMUM, s.r.o."),
+    T("Aj aktuálna ponuka pozemku na nehnutelnosti.sk (Šibeničná hora) je za 150 €/m²", "Także aktualna oferta działki na nehnutelnosti.sk (Šibeničná hora) to 150 €/m²"),
     T(f"Areál Stará Pekáreň má {num(AREA)} m² pri hlavnom ťahu (Levočská, III/3146) so všetkými sieťami a tromi povolenými vjazdmi", f"Teren Stará Pekáreň ma {num(AREA)} m² przy głównej trasie (ul. Levočská, III/3146) ze wszystkimi mediami i trzema zatwierdzonymi wjazdami"),
     [(T("Hodnota pozemku: ", "Wartość gruntu: "), False), (T(f"{num(AREA)} m² × 150 €/m² = {eur(LAND)} bez DPH", f"{num(AREA)} m² × 150 €/m² = {eur(LAND)} netto"), True)]], size=13.5, bullet=True, space=9)
 tb(s, 0.5, 7.05, 11.6, 0.3, LNOTE, size=8, color=GREY, italic=True)
