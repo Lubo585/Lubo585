@@ -29,8 +29,10 @@ Prešovský samosprávny kraj.
    „hmotová štúdia – nie je projektová dokumentácia“. Statika, požiarna bezpečnosť,
    preslnenie, denné osvetlenie, odstupy, hluk a siete sa overujú až v projekte.
 7. **Kúpna cena: „dohodou“** (údaj vlastníka, 5. 12. 2026). Suma sa v dokumentoch neuvádza.
-   Predkladateľ ponuky: BauHausEurope s.r.o. (údaj vlastníka, 5. 12. 2026). Obe hodnoty sú
-   v `skripty/dokumenty.py` (`PREDKLADATEL`, `KUPNA_CENA`); kúpna cena aj v `skripty/obsah.py`.
+   Predkladateľ ponuky: BauHausEurope s. r. o. (údaj vlastníka, 5. a 8. 12. 2026). Kúpna cena je
+   v `skripty/dokumenty.py` (`KUPNA_CENA`) a v `skripty/obsah.py`; miesto a dátum listu tamže
+   (`MIESTO_LISTU`, `DATUM_LISTU`). Sídlo, IČO, DIČ, IČ DPH, konateľ a kontakt sú
+   v `podklady/predkladatel.json` (nie je v repozitári); bez súboru ostanú v liste polia `[…]`.
 8. **Vecný tón.** Bez hodnotenia rozhodnutí štátu, obce či mesta; bez stigmatizujúcich
    formulácií o obyvateľoch.
 9. **Geometria:** situácia zo s. 6 PDF je len ilustračná. Súbor
@@ -62,8 +64,9 @@ Repozitár je verejný. Do repozitára sa preto **neukladajú** (pozri `.gitigno
 PDF dlžníka, sken potvrdenia MsÚ, `podklady/fakty.md`, `podklady/otvorene-otazky.md`,
 `podklady/udaje-doverne.json` (hodnota posudku, zostatok záložného práva), satelitné zábery
 Google Maps a obrazy, ktoré ich obsahujú (`studia/letecky-zaber-okolie.jpg`,
-`studia/letecky-zaber-areal.jpg`, `studia/vizualizacia/*-zaber*.jpg`), fotografie škôl prevzaté z webov, neoznačené rendery
-a PDF štúdie (obsahuje letecký záber a fotografie škôl). Tieto súbory má vlastník v archíve;
+`studia/letecky-zaber-areal.jpg`, `studia/vizualizacia/*-zaber*.jpg`), fotografie škôl prevzaté z webov, neoznačené rendery,
+PDF štúdie (obsahuje letecký záber a fotografie škôl), `podklady/predkladatel.json` (konateľ,
+telefón, e-mail) a sprievodný list (PDF aj HTML zdroj), ktorý tieto kontaktné údaje obsahuje. Tieto súbory má vlastník v archíve;
 reťazec `skripty/vsetko.sh --offline` beží aj bez nich – štúdia sa potom zostaví bez strán
 s leteckými zábermi a fotografiami a s rendermi bez záberu.
 

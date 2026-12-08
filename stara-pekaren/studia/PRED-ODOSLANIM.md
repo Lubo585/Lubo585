@@ -1,6 +1,6 @@
 # Pred odoslaním – čo má vlastník doplniť a potvrdiť
 
-Stav k 5. 12. 2026. Tento zoznam nie je súčasťou ponuky; je to pracovná pomôcka.
+Stav k 8. 12. 2026. Tento zoznam nie je súčasťou ponuky; je to pracovná pomôcka.
 
 ## Čo sa odosiela
 
@@ -24,15 +24,19 @@ V dokumentoch sú označené hranatými zátvorkami `[…]`.
 
 | Čo | Kde |
 |---|---|
-| Hlavička odosielateľa – sídlo, IČO, kontaktná osoba, telefón, e-mail (obchodné meno je doplnené) | list |
-| Miesto a dátum | list |
-| Meno, funkcia a podpis osoby oprávnenej konať | list |
 | Spôsob výmazu záložného práva pri prevode | štúdia s. 3 |
+| Vlastnoručný podpis konateľa (meno a funkcia sú vytlačené) | list |
 
-Už doplnené podľa údajov vlastníka z 5. 12. 2026:
+Už doplnené podľa údajov vlastníka z 5. a 8. 12. 2026:
 
-- **predkladateľ: BauHausEurope s.r.o.** – titulná strana štúdie, hlavička a podpis listu;
-  obchodné meno je napísané tak, ako ho uvádza podklad, overte ho podľa obchodného registra;
+- **predkladateľ: BauHausEurope s. r. o.** – titulná strana štúdie (obchodné meno, sídlo, IČO),
+  hlavička listu (sídlo, IČO, DIČ, IČ DPH, konateľ, telefón, e-mail) a podpis listu (meno
+  a funkcia konateľa). Údaje sú prevzaté tak, ako ich vlastník uviedol; oproti obchodnému
+  registru ich štúdia neoverovala;
+- **miesto a dátum listu: Banská Bystrica 8. 12. 2026** – dátum podľa pokynu vlastníka, miesto
+  podľa sídla firmy. Ak sa list podpisuje inde alebo v iný deň, zmeňte `MIESTO_LISTU`
+  a `DATUM_LISTU`. Údaj „Stav podkladov 3. 12. 2026“ na titulnej strane štúdie ostáva – je to
+  deň, ku ktorému sú overené podklady, nie dátum ponuky;
 - **kúpna cena: dohodou** – list a štúdia s. 1, 2, 12 a 13; suma sa nikde neuvádza.
 
 ## 2. Čo treba potvrdiť
@@ -129,7 +133,9 @@ Adresát sa na to bude pýtať. Podrobnosti sú v kapitolách 4 a 7 štúdie.
 
 Polia v bode 1 sa dopĺňajú v zdrojoch, nie v PDF:
 
-- list a titulná strana: `skripty/dokumenty.py` (predkladateľ a kúpna cena: `PREDKLADATEL`, `KUPNA_CENA`),
+- list a titulná strana: `skripty/dokumenty.py` (kúpna cena `KUPNA_CENA`, miesto a dátum listu `MIESTO_LISTU`, `DATUM_LISTU`),
+- údaje predkladateľa (sídlo, IČO, DIČ, IČ DPH, konateľ, telefón, e-mail): `podklady/predkladatel.json`. Súbor nie je
+  vo verejnom repozitári, rovnako ako sprievodný list, ktorý ich obsahuje; bez súboru ostanú v liste polia `[…]`,
 - text štúdie: `skripty/obsah.py`,
 - prepínače obsahu z bodu 3: `REALISTICKE`, `LETECKY_ZABER` a `FOTO_SKOL` na začiatku `skripty/dokumenty.py`.
 
@@ -139,4 +145,5 @@ Potom spustite celý reťazec. Zostaví všetky tri PDF a skontroluje čísla:
 bash skripty/vsetko.sh --offline
 ```
 
-Polia v liste (hlavička, dátum, podpis) sa dajú doplniť aj ručne po vytlačení.
+Predávajúci je podľa údajov vlastníka platiteľ DPH (§ 4, od 1. 9. 2020). Štúdia uvádza sumy bez DPH a režim DPH
+pri prevode areálu nerieši – pred rokovaním o cene ho treba posúdiť s daňovým poradcom.

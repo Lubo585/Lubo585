@@ -29,6 +29,9 @@ import sys
 KOREN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = ["vypocet/kapacita.json", "vypocet/vstupy.json", "podklady/poloha/dostupnost.json",
         "podklady/udaje-externe.json", "studia/zdroj/odvodene.json"]
+# údaje predkladateľa (IČO, sídlo) – súbor nie je vo verejnom repozitári, kontroluje sa, len ak existuje
+if os.path.exists(os.path.join(KOREN, "podklady", "predkladatel.json")):
+    DATA.append("podklady/predkladatel.json")
 HTML = ["studia/zdroj/Hmotova-studia-Levocska-11.html", "studia/zdroj/Sprievodny-list-UKS.html"]
 
 CISLO = re.compile(r"(?<![\w,.])\d{1,3}(?:[   ]\d{3})+(?:,\d+)?(?![\d])|(?<![\w,.])\d+(?:,\d+)?")
@@ -61,6 +64,7 @@ BEZ_ZDROJA_OK = [
     (r"^Sústredenie všetkých", "odkaz na kapitolu 4, kde je zdroj"),
     (r"^Podklady nie sú úplné", "odkaz na kapitolu 7"),
     (r"^Kúpna cena", "pole pre vlastníka"),
+    (r"^BauHausEurope s\.\s?r\.\s?o\., ", "titulná strana – identifikačné údaje predkladateľa (údaj vlastníka)"),
     (r"^výkresová príloha vo formáte", "titulná strana – zoznam príloh"),
     (r"^Úplný zoznam|^Úplné odkazy|^Ďalšie výkresy", "odkaz na súbory"),
     (r"^Priradenie:", "nesie značku odhad"),

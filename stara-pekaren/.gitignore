@@ -21,3 +21,7 @@ studia/vizualizacia/surove/
 # Pracovné súbory
 __pycache__/
 *.pyc
+# Údaje predkladateľa (konateľ, telefón, e-mail) a sprievodný list, ktorý ich obsahuje
+podklady/predkladatel.json
+studia/Sprievodny-list-UKS.pdf
+studia/zdroj/Sprievodny-list-UKS.html

@@ -10,6 +10,7 @@ Výstupy:
 """
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -32,7 +33,15 @@ VYKRESY_A3 = [("../vykresy/01-situacia-C.svg", "Výkres č. 1 – situácia, var
               ("../mapa-skoly.svg", "Mapa škôl a dostupnosti")]
 N_LISTOV = len(VYKRESY_A3)
 # Prepínač obsahu – vlastník ho môže zmeniť pred odoslaním (pozri studia/PRED-ODOSLANIM.md).
-PREDKLADATEL = "BauHausEurope s.r.o."     # údaj vlastníka z 5. 12. 2026; zhoduje sa s vlastníkom podľa podkladu (PDF s. 1)
+# Údaje predkladateľa (sídlo, IČO, DIČ, IČ DPH, konateľ, telefón, e-mail) poskytol vlastník 8. 12. 2026. Sú v súbore
+# podklady/predkladatel.json, ktorý nie je vo verejnom repozitári; bez neho ostanú v liste polia na doplnenie.
+_PR_CESTA = os.path.join(KOREN, "podklady", "predkladatel.json")
+PR = json.load(open(_PR_CESTA, encoding="utf-8")) if os.path.exists(_PR_CESTA) else None
+if PR and PR["ico"] != str(E["pdf_dlznika"]["ico"]["hodnota"]):
+    sys.exit("IČO v podklady/predkladatel.json sa nezhoduje s IČO vlastníka v podklady/udaje-externe.json")
+PREDKLADATEL = PR["nazov"] if PR else "BauHausEurope s. r. o."   # zhoduje sa s vlastníkom podľa podkladu (PDF s. 1)
+MIESTO_LISTU = "Banská Bystrica"          # podľa sídla predkladateľa; zmeňte, ak sa list podpisuje inde
+DATUM_LISTU = "8. 12. 2026"               # údaj vlastníka („dnešný dátum“, 8. 12. 2026)
 KUPNA_CENA = "dohodou"                    # údaj vlastníka z 5. 12. 2026; suma sa v dokumentoch neuvádza
 REALISTICKE = True     # True: realistické obrazy z generátora (AI); False: len rendery 3D modelu hmôt z dát štúdie
 LETECKY_ZABER = True   # True: strana s leteckým záberom okolia (Google Maps) a náhľady „render v leteckom zábere“, ak sú súbory k dispozícii
@@ -41,6 +50,33 @@ POPIS_3D = ("Realistický obraz vytvoril generátor obrazu (AI) z renderu 3D mod
             "pôdorysy, výšky a počty podlaží domov, cesty a plochy v areáli; fasády, materiály a zeleň sú ilustračné, okolie je vykreslené podľa "
             "leteckého záberu a v detailoch sa od skutočnosti líši." if REALISTICKE else
             "Render 3D modelu hmôt z dát štúdie. Okolité budovy: pôdorysy z OpenStreetMap, výšky sú odhad; hranica areálu je orientačná, vozidlá sú ilustračné.")
+
+
+def nz(t):
+    """Nedeliteľné medzery v názve firmy, PSČ a telefónnom čísle."""
+    t = t.replace("s. r. o.", "s.&nbsp;r.&nbsp;o.")
+    t = re.sub(r"(?<=\d) (?=\d)", "&nbsp;", t)
+    return t
+
+
+def predklada_titul():
+    if PR:
+        return nz(f"{PR['nazov']}, {PR['sidlo']}, IČO {PR['ico']} – vlastník areálu")
+    return nz(f"{PREDKLADATEL} – vlastník areálu")
+
+
+def hlavicka_listu():
+    if PR:
+        return nz(f"<b>{PR['nazov']}</b> · {PR['sidlo']}<br>"
+                  f"IČO {PR['ico']} · DIČ {PR['dic']} · IČ DPH {PR['ic_dph']} ({PR['dph']})<br>"
+                  f"{PR['funkcia']} {PR['konatel']} · tel. {PR['telefon']} · {PR['email']}")
+    return nz(f"<b>{PREDKLADATEL}</b> · [doplní vlastník – sídlo, IČO, kontaktná osoba, telefón, e-mail]")
+
+
+def podpis_listu():
+    if PR:
+        return nz(f"{PR['konatel']}, {PR['funkcia']}<br>{PR['nazov']}")
+    return nz(f"[meno, funkcia, podpis – doplní vlastník]<br>{PREDKLADATEL}")
 
 
 def zapis(cesta, text):
@@ -279,7 +315,7 @@ def html_studia():
 <figure><img src="../vizualizacia/{obraz("C")}" alt="3D obraz variantu C"><figcaption>Odporúčaný variant C, nadhľad od juhozápadu. {POPIS_3D}</figcaption></figure></div>
 <div><table class="obsah">
 <tr><td>Adresáti</td><td>Ústredný krízový štáb / Ministerstvo vnútra SR · splnomocnenec vlády SR pre rómske komunity · Prešovský samosprávny kraj</td></tr>
-<tr><td>Predkladá</td><td>{PREDKLADATEL} – vlastník areálu</td></tr>
+<tr><td>Predkladá</td><td>{predklada_titul()}</td></tr>
 <tr><td>Kúpna cena</td><td>{KUPNA_CENA}</td></tr>
 <tr><td>Stav podkladov</td><td>{DATUM}; sumy bez DPH; každé číslo má uvedený zdroj, odhady sú označené</td></tr>
 <tr><td>Prílohy štúdie</td><td>výkresová príloha vo formáte A3 ({N_LISTOV} listov)</td></tr>
@@ -338,14 +374,14 @@ CSS_LIST = """
 @page { size: A4 portrait; margin: 0; }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Inter', 'DejaVu Sans', sans-serif; font-size: 9.9pt; line-height: 1.42; color: #1c1c1c; }
-.l { width: 210mm; height: 297mm; padding: 16mm 22mm 14mm 25mm; overflow: hidden; position: relative; }
-.od { font-size: 9pt; color: #333; border-bottom: 0.3mm solid #999; padding-bottom: 3mm; margin-bottom: 7mm; }
-.adr { margin-left: 95mm; margin-bottom: 6mm; }
-.dat { text-align: right; margin-bottom: 6mm; }
-.vec { font-weight: 700; margin-bottom: 5mm; }
+.l { width: 210mm; height: 297mm; padding: 11mm 22mm 14mm 25mm; overflow: hidden; position: relative; }
+.od { font-size: 8.8pt; line-height: 1.38; color: #333; border-bottom: 0.3mm solid #999; padding-bottom: 2.5mm; margin-bottom: 6mm; }
+.adr { margin-left: 95mm; margin-bottom: 5mm; }
+.dat { text-align: right; margin-bottom: 5mm; }
+.vec { font-weight: 700; margin-bottom: 4mm; }
 p { margin: 0 0 2.7mm 0; text-align: left; }
 ul { margin: 0 0 2.7mm 0; padding-left: 5mm; } li { margin-bottom: 0.9mm; }
-.pod { margin-top: 7mm; margin-left: 95mm; }
+.pod { margin-top: 6mm; margin-left: 95mm; }
 .pr { position: absolute; left: 25mm; right: 22mm; bottom: 14mm; font-size: 8.4pt; color: #333; border-top: 0.3mm solid #999; padding-top: 2.5mm; }
 """
 
@@ -354,9 +390,9 @@ def html_list(n_stran):
     ET = C["etapy"]
     NC = C["naklady_odhad"]
     return f'''<!DOCTYPE html><html lang="sk"><head><meta charset="utf-8"><title>Sprievodný list – ponuka areálu Levočská 11</title><style>{CSS_LIST}</style></head><body><div class="l">
-<div class="od"><b>{PREDKLADATEL}</b> · [doplní vlastník – sídlo, IČO, kontaktná osoba, telefón, e-mail]</div>
+<div class="od">{hlavicka_listu()}</div>
 <div class="adr">Ústredný krízový štáb<br>Ministerstvo vnútra Slovenskej republiky<br>Pribinova 2<br>812 72 Bratislava</div>
-<div class="dat">[miesto], [dátum – doplní vlastník]</div>
+<div class="dat">{MIESTO_LISTU} {DATUM_LISTU}</div>
 <div class="vec">Vec: Ponuka areálu Levočská 11 v Starej Ľubovni na sociálne nájomné bývanie pre obyvateľov osady v obci Kolačkov</div>
 <p>Vážení členovia Ústredného krízového štábu,</p>
 <p>v súvislosti s mimoriadnou situáciou v obci Kolačkov a so zasadnutím Ústredného krízového štábu z {e('kolackov.uks_zasadnutie')} Vám ako vlastník ponúkame na odkúpenie celý areál
@@ -376,7 +412,7 @@ statický posudok budov, presnú hranicu pozemku, otázku sústredenia obyvateľ
 <p>Sme pripravení bezodkladne umožniť obhliadku areálu, odovzdať všetky podklady (list vlastníctva, potvrdenie mesta o funkčnom využití pozemku, znalecký posudok),
 poskytnúť súčinnosť pri zameraní a odborných posudkoch a rokovať o dočasnom využití hál a spevnených plôch ešte pred prevodom.</p>
 <p>Radi sa zúčastníme rokovania v termíne, ktorý určíte.</p>
-<div class="pod">S úctou<br><br>[meno, funkcia, podpis – doplní vlastník]<br>{PREDKLADATEL}</div>
+<div class="pod">S úctou<br><br>{podpis_listu()}</div>
 <div class="pr"><b>Prílohy:</b> 1. Hmotová štúdia – Sociálne nájomné bývanie, Levočská 11, Stará Ľubovňa ({n_stran} strán) · 2. Výkresová príloha vo formáte A3 ({N_LISTOV} listov)<br>
 <b>Na vedomie:</b> splnomocnenec vlády Slovenskej republiky pre rómske komunity · predseda Prešovského samosprávneho kraja</div>
 </div></body></html>'''
