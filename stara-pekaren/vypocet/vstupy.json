@@ -483,14 +483,22 @@
   }
  },
  "cas": {
-  "_poznamka": "Mesiace od rozhodnutia štátu o kúpe (M0). Všetko odhad; PDF s. 13 uvádza 18 mesiacov stavby domov a do 10 mesiacov sanácie hál.",
+  "_poznamka": "Mesiace od rozhodnutia štátu o kúpe (M0). Všetko odhad; PDF s. 13 uvádza 18 mesiacov stavby domov a do 10 mesiacov sanácie hál. Variant C: vlastník 8. 12. 2026 určil cieľ – prvé trvalé byty v 12. mesiaci, všetky v 24. mesiaci.",
+  "ciel_prve_byty_mes": {
+   "hodnota": 12,
+   "zdroj": "odhad – cieľ vlastníka z 8. 12. 2026 (variant C)"
+  },
+  "ciel_vsetky_byty_mes": {
+   "hodnota": 24,
+   "zdroj": "odhad – cieľ vlastníka z 8. 12. 2026 (variant C)"
+  },
   "priprava_mes": {
    "hodnota": 6,
    "zdroj": "odhad – projekt a stavebné povolenie (územné rozhodnutie je podľa PDF s. 4 platné)"
   },
   "rekonstrukcia_domov_mes": {
-   "hodnota": 10,
-   "zdroj": "odhad podľa PDF s. 13 (sanácia hál do 10 mesiacov)"
+   "hodnota": 6,
+   "zdroj": "odhad – vyplýva z cieľa vlastníka z 8. 12. 2026 (prvé byty v 12. mesiaci) po odpočítaní 6 mesiacov prípravy; PDF s. 13 uvádza sanáciu hál do 10 mesiacov"
   },
   "stavba_domov_mes": {
    "hodnota": 18,
@@ -1403,8 +1411,8 @@
      "kod": 1,
      "nazov": "Etapa 1 – rekonštrukcia domov A a B, materská škola",
      "od_mes": 0,
-     "do_mes": 16,
-     "popis": "projekt a povolenie 6 mes., rekonštrukcia existujúcich podlaží 10 mes.; prvé trvalé byty, ambulancia a terénna sociálna práca v dome B, materská škola v malej hale, komunitné centrum vo veľkej hale",
+     "do_mes": 12,
+     "popis": "projekt a povolenie 6 mes., rekonštrukcia existujúcich podlaží 6 mes. (cieľ vlastníka z 8. 12. 2026); prvé trvalé byty, ambulancia a terénna sociálna práca v dome B, materská škola v malej hale, komunitné centrum vo veľkej hale",
      "bytov_hotovych": null,
      "objekty": [
       "DA",
@@ -1416,7 +1424,7 @@
      "kod": 2,
      "nazov": "Etapa 2 – nové domy N3, N4, N5",
      "od_mes": 6,
-     "do_mes": 24,
+     "do_mes": 18,
      "popis": "tri nové sekcie na východnej strane areálu (mimo zóny modulov); po dokončení sa odstráni väčšina modulov",
      "bytov_hotovych": null,
      "objekty": [
@@ -1428,8 +1436,8 @@
     {
      "kod": 3,
      "nazov": "Etapa 3 – nový dom N1, dokončenie areálu",
-     "od_mes": 24,
-     "do_mes": 38,
+     "od_mes": 18,
+     "do_mes": 24,
      "popis": "zvyšné moduly sa sústredia do severovýchodného rohu, na uvoľnenej ploche vznikne N1; po nasťahovaní odstránenie modulov, ihriská a zeleň",
      "bytov_hotovych": null,
      "objekty": [
@@ -1438,8 +1446,8 @@
     }
    ],
    "cas": {
-    "byty_od_mes": 16,
-    "popis": "dočasné bývanie v areáli do 3 mes.; prvé trvalé byty v 16. mes., posledné v 38. mes."
+    "byty_od_mes": 12,
+    "popis": "dočasné bývanie v areáli do 3 mes.; prvé trvalé byty v 12. mes., posledné v 24. mes. (cieľ vlastníka z 8. 12. 2026); rozdelenie medzi etapy 2 a 3 v 18. mes. je odhad štúdie"
    },
    "dvory": [
     {

@@ -37,6 +37,11 @@ Už doplnené podľa údajov vlastníka z 5. a 8. 12. 2026:
   podľa sídla firmy. Ak sa list podpisuje inde alebo v iný deň, zmeňte `MIESTO_LISTU`
   a `DATUM_LISTU`. Údaj „Stav podkladov 3. 12. 2026“ na titulnej strane štúdie ostáva – je to
   deň, ku ktorému sú overené podklady, nie dátum ponuky;
+- **harmonogram variantu C: prvé trvalé byty v 12. mesiaci, všetky v 24. mesiaci** (cieľ vlastníka
+  z 8. 12. 2026; predtým 16. a 38. mesiac) – list a štúdia s. 2, 6 až 9 a 11, výkresy č. 6 a 7.
+  Štúdia k tomu doplnila dva odhady, ktoré treba potvrdiť: rekonštrukcia domov A a B za 6 mesiacov
+  (podklad uvádza sanáciu hál do 10 mesiacov) a dom N1 za 6 mesiacov, lebo sa dá začať až
+  po uvoľnení plochy modulov v 18. mesiaci;
 - **kúpna cena: dohodou** – list a štúdia s. 1, 2, 12 a 13; suma sa nikde neuvádza.
 
 ## 2. Čo treba potvrdiť

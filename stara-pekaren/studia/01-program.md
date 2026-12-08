@@ -75,7 +75,7 @@ Vnútorné priestory spolu 960 m² *[odhad]*. Vo variante C sú umiestnené tak
 | Hustota | 492 osôb/ha | 541 osôb/ha | 519 osôb/ha |
 | Náklady – odhad, bez DPH | 16,7 mil. € – 21,6 mil. € | 16,4 mil. € – 21,3 mil. € | 15,0 mil. € – 19,5 mil. € |
 | Náklady na byt – odhad | 137 635 € – 178 925 € | 118 547 € – 154 111 € | 112 101 € – 145 732 € |
-| Prvé trvalé byty (mesiac od rozhodnutia) | 24. | 25. | 16. |
+| Prvé trvalé byty (mesiac od rozhodnutia) | 24. | 25. | 12. |
 | Dočasné bývanie počas výstavby | mimo areálu | mimo areálu | v areáli (moduly) |
 
 Náklady sú **odhad**: jednotkové ceny 600 a 1 200 €/m² sú údaje vlastníka bez rozpočtu a ponúk *[PDF s. 8, 12, 18]*; bez kúpnej ceny areálu a bez dočasných modulov. Výkresy: `studia/vykresy/`.
@@ -110,7 +110,7 @@ Posúdenie podľa Stratégie rovnosti, inklúzie a participácie Rómov do roku 
 
 **Odporúčame variant C.** Dôvody:
 
-- je jediný, v ktorom ľudia bývajú v areáli od začiatku a nesťahujú sa dvakrát; prvé trvalé byty sú v 16. mesiaci (variant A v 24., variant B v 25.);
+- je jediný, v ktorom ľudia bývajú v areáli od začiatku a nesťahujú sa dvakrát; prvé trvalé byty sú v 12. mesiaci (variant A v 24., variant B v 25.);
 - nepotrebuje nadstavbu – odpadá statické riziko a položka 685 025 € *[PDF s. 12]*;
 - haly slúžia od prvého dňa (jedáleň, hygiena, výdaj pomoci, učebne) a potom natrvalo ako materská škola a komunitné centrum – rieši sa tým chýbajúca kapacita materských škôl;
 - má najnižší odhad nákladov (15,0 mil. € – 19,5 mil. €) a kapacitu 560 osôb s rezervnou sekciou N2;
@@ -120,14 +120,14 @@ Posúdenie podľa Stratégie rovnosti, inklúzie a participácie Rómov do roku 
 
 ## 8. Etapy odporúčaného variantu
 
-Mesiace sa počítajú od rozhodnutia o kúpe a odovzdania areálu. Trvania sú **odhad**: vychádzajú z harmonogramu vlastníka (stavba domov 18 mesiacov, sanácia hál do 10 mesiacov) *[PDF s. 13]* a z predpokladu 6 mesiacov na projekt a povolenie *[odhad]*.
+Mesiace sa počítajú od rozhodnutia o kúpe a odovzdania areálu. Trvania sú **odhad**. Prvé byty v 12. a všetky v 24. mesiaci sú cieľ vlastníka z 8. 12. 2026 *[odhad]*. Predpokladá 6 mesiacov na projekt a povolenie, rekonštrukciu domov A a B za 6 mesiacov a stavbu nových domov spolu za 18 mesiacov *[odhad]*; podklad vlastníka uvádza stavbu domov 18 mesiacov a sanáciu hál do 10 mesiacov *[PDF s. 13]*. Dom N1 možno začať až po uvoľnení plochy modulov v 18. mesiaci, na jeho stavbu ostáva 6 mesiacov – toto rozdelenie je odhad štúdie a overí sa v pláne organizácie výstavby *[odhad]*.
 
 | Etapa | Mesiace | Bytov v etape | Bytov spolu | Osôb v trvalých bytoch | Osôb v moduloch | Modulov treba |
 |---|---|---|---|---|---|---|
 | Etapa 0 – dočasné bývanie | 0 – 3 | 0 | 0 | 0 | 550 | 120 |
-| Etapa 1 – rekonštrukcia domov A a B, materská škola | 0 – 16 | 26 | 26 | 108 | 442 | 97 |
-| Etapa 2 – nové domy N3, N4, N5 | 6 – 24 | 81 | 107 | 447 | 103 | 23 |
-| Etapa 3 – nový dom N1, dokončenie areálu | 24 – 38 | 27 | 134 | 550 | 0 | 0 |
+| Etapa 1 – rekonštrukcia domov A a B, materská škola | 0 – 12 | 26 | 26 | 108 | 442 | 97 |
+| Etapa 2 – nové domy N3, N4, N5 | 6 – 18 | 81 | 107 | 447 | 103 | 23 |
+| Etapa 3 – nový dom N1, dokončenie areálu | 18 – 24 | 27 | 134 | 550 | 0 | 0 |
 
 - **Etapa 0:** 120 modulov 6,06 × 2,44 m v 2 úrovniach zaberie 887 m² zo zóny 1 365 m² na dvore za domom B (65,0 %); na osobu 3,2 m² *[odhad – typ a počet modulov určí štát]*. Veľká hala: hygiena, jedáleň, výdaj pomoci, učebne, sociálna práca.
 - **Etapa 1:** rekonštrukcia domov A a B (26 bytov), materská škola v malej hale, ambulancia *[výpočet]*.

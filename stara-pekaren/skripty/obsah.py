@@ -55,7 +55,7 @@ def zhrnutie():
             f"**Kapacita:** odporúčaný variant C má {C['bytov']} bytov pre {c(C['kapacita_osob'])} osôb (pri najvyššom obsadení {c(C['kapacita_osob_max'])}), "
             f"v šiestich bytových domoch s najviac {C['max_np']} nadzemnými podlažiami, bez nadstavby existujúcich budov [[výpočet]].",
             f"**Čas:** dočasné modulové bývanie v areáli do {ET[0]['do_mes']} mesiacov, prvých {ET[1]['bytov_hotovych']} trvalých bytov v {C['cas']['byty_od_mes']}. mesiaci, "
-            f"{ET[2]['bytov_hotovych']} bytov v {ET[2]['do_mes']}. mesiaci, všetky v {ET[3]['do_mes']}. mesiaci od rozhodnutia o kúpe – bez sťahovania mimo areál [[odhad; PDF s. 13]].",
+            f"{ET[2]['bytov_hotovych']} bytov v {ET[2]['do_mes']}. mesiaci, všetky v {ET[3]['do_mes']}. mesiaci od rozhodnutia o kúpe – bez sťahovania mimo areál [[odhad – cieľ vlastníka z 8. 12. 2026; PDF s. 13]].",
             f"**Vybavenosť:** materská škola a komunitné centrum v halách, ambulancia a terénna sociálna práca v dome B, spolu {m2(C['vybavenost_hpp_m2'])} "
             f"podlažnej plochy; ihriská {m2(C['ihriska_m2'])}, t. j. {c(C['ihriska_na_dieta_m2'], 1)} m² na dieťa [[výpočet]].",
             f"**Poloha:** obvodná základná škola {trm('zs-levocska')} pešo, nemocnica {trm('sl-nemocnica')}, centrum mesta {trm('sl-namestie')}, "
@@ -425,8 +425,11 @@ def tab_etapy():
 
 def etapy_text():
     return [
-        ("p", f"Mesiace sa počítajú od rozhodnutia o kúpe a odovzdania areálu. Trvania sú **odhad**: vychádzajú z harmonogramu vlastníka (stavba domov {e('pdf_dlznika.stavba_domov_mes')} mesiacov, "
-              f"sanácia hál do {e('pdf_dlznika.sanacia_hal_mes')} mesiacov) [[PDF s. 13]] a z predpokladu {e('zadanie.projekt_a_povolenie_mes')} mesiacov na projekt a povolenie [[odhad]]."),
+        ("p", f"Mesiace sa počítajú od rozhodnutia o kúpe a odovzdania areálu. Trvania sú **odhad**. Prvé byty v {ET[1]['do_mes']}. a všetky v {ET[3]['do_mes']}. mesiaci sú cieľ vlastníka "
+              f"z 8. 12. 2026 [[odhad]]. Predpokladá {e('zadanie.projekt_a_povolenie_mes')} mesiacov na projekt a povolenie, rekonštrukciu domov A a B za "
+              f"{ET[1]['do_mes'] - ET[2]['od_mes']} mesiacov a stavbu nových domov spolu za {ET[3]['do_mes'] - ET[2]['od_mes']} mesiacov [[odhad]]; podklad vlastníka uvádza stavbu domov "
+              f"{e('pdf_dlznika.stavba_domov_mes')} mesiacov a sanáciu hál do {e('pdf_dlznika.sanacia_hal_mes')} mesiacov [[PDF s. 13]]. Dom N1 možno začať až po uvoľnení plochy modulov "
+              f"v {ET[3]['od_mes']}. mesiaci, na jeho stavbu ostáva {ET[3]['do_mes'] - ET[3]['od_mes']} mesiacov – toto rozdelenie je odhad štúdie a overí sa v pláne organizácie výstavby [[odhad]]."),
         tab_etapy(),
         ("ul", [
             f"**Etapa 0:** {MOD['pocet_modulov']} modulov {c(MOD['rozmer_m'][0], 2)} × {c(MOD['rozmer_m'][1], 2)} m v {MOD['podlazia']} úrovniach zaberie {m2(MOD['zastavana_plocha_modulov_m2'])} "
@@ -535,7 +538,9 @@ def rizika(hlavne=False):
         ["Preslnenie a odstupy", "byty v severnom trakte domov A, B a N1 majú okná len na sever; štítové odstupy nových domov 5,2 m", "svetlotechnický posudok; prípadne byty cez celú hĺbku domu"],
         ["Náklady", "jednotkové ceny vlastníka bez rozpočtu a ponúk", "rozpočet podľa projektu; horný odhad +30 %"],
         ["Veľké domácnosti a limit 80 m²", "4-izbových bytov je menej než potreba pri väčších domácnostiach", "terénne zistenie štruktúry domácností; dvojice bytov; zmena skladby podlaží"],
-        ["Čas", "16 mesiacov do prvých bytov predpokladá projekt a povolenie do 6 mesiacov", "skoré rozhodnutie o vlastníkovi a postupe povoľovania"],
+        ["Čas", f"{C['cas']['byty_od_mes']} mesiacov do prvých bytov predpokladá projekt a povolenie do {e('zadanie.projekt_a_povolenie_mes')} mesiacov a rekonštrukciu za "
+                f"{ET[1]['do_mes'] - ET[2]['od_mes']} mesiacov; na dom N1 ostáva {ET[3]['do_mes'] - ET[3]['od_mes']} mesiacov",
+         "skoré rozhodnutie o vlastníkovi a postupe povoľovania; plán organizácie výstavby"],
         ["Súbeh stavby a bývania v moduloch", "požiarna bezpečnosť, odstupy, zimná prevádzka", "plán organizácie výstavby; oddelené vjazdy"],
         ["Prijatie zámeru v meste", "zámer mení zaťaženie škôl a služieb v štvrti", "včasné rokovanie s mestom a informovanie obyvateľov okolia"],
     ]

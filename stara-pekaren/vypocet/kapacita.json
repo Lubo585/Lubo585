@@ -2419,8 +2419,8 @@
    ],
    "zburana_plocha_hal_m2": 599.7,
    "cas": {
-    "byty_od_mes": 16,
-    "popis": "dočasné bývanie v areáli do 3 mes.; prvé trvalé byty v 16. mes., posledné v 38. mes."
+    "byty_od_mes": 12,
+    "popis": "dočasné bývanie v areáli do 3 mes.; prvé trvalé byty v 12. mes., posledné v 24. mes. (cieľ vlastníka z 8. 12. 2026); rozdelenie medzi etapy 2 a 3 v 18. mes. je odhad štúdie"
    },
    "etapy": [
     {
@@ -2443,8 +2443,8 @@
      "kod": 1,
      "nazov": "Etapa 1 – rekonštrukcia domov A a B, materská škola",
      "od_mes": 0,
-     "do_mes": 16,
-     "popis": "projekt a povolenie 6 mes., rekonštrukcia existujúcich podlaží 10 mes.; prvé trvalé byty, ambulancia a terénna sociálna práca v dome B, materská škola v malej hale, komunitné centrum vo veľkej hale",
+     "do_mes": 12,
+     "popis": "projekt a povolenie 6 mes., rekonštrukcia existujúcich podlaží 6 mes. (cieľ vlastníka z 8. 12. 2026); prvé trvalé byty, ambulancia a terénna sociálna práca v dome B, materská škola v malej hale, komunitné centrum vo veľkej hale",
      "bytov_hotovych": 26,
      "objekty": [
       "DA",
@@ -2461,7 +2461,7 @@
      "kod": 2,
      "nazov": "Etapa 2 – nové domy N3, N4, N5",
      "od_mes": 6,
-     "do_mes": 24,
+     "do_mes": 18,
      "popis": "tri nové sekcie na východnej strane areálu (mimo zóny modulov); po dokončení sa odstráni väčšina modulov",
      "bytov_hotovych": 107,
      "objekty": [
@@ -2478,8 +2478,8 @@
     {
      "kod": 3,
      "nazov": "Etapa 3 – nový dom N1, dokončenie areálu",
-     "od_mes": 24,
-     "do_mes": 38,
+     "od_mes": 18,
+     "do_mes": 24,
      "popis": "zvyšné moduly sa sústredia do severovýchodného rohu, na uvoľnenej ploche vznikne N1; po nasťahovaní odstránenie modulov, ihriská a zeleň",
      "bytov_hotovych": 134,
      "objekty": [

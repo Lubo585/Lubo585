@@ -357,6 +357,10 @@ def spocitaj_variant(kod, var):
 
 def etapy_vypocet(etapy, objekty):
     """Doplní počet bytov a osôb dokončených v etape a kumulatívne."""
+    if len(etapy) > 1:      # variant C: etapy musia sedieť s cieľom vlastníka vo vstupoch
+        assert etapy[1]["do_mes"] == V["cas"]["ciel_prve_byty_mes"]["hodnota"], "etapa 1 nesedí s cieľom prvých bytov"
+        assert etapy[-1]["do_mes"] == V["cas"]["ciel_vsetky_byty_mes"]["hodnota"], "posledná etapa nesedí s cieľom všetkých bytov"
+        assert etapy[1]["do_mes"] == V["cas"]["priprava_mes"]["hodnota"] + V["cas"]["rekonstrukcia_domov_mes"]["hodnota"], "etapa 1 ≠ príprava + rekonštrukcia"
     podla_kodu = {o["kod"]: o for o in objekty}
     vysl, kum_b, kum_o = [], 0, 0
     for e in etapy:
