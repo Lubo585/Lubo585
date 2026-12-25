@@ -85,3 +85,11 @@ ktorý treba potvrdiť.
 V priečinku [`falcon-valley/`](falcon-valley/README.md) je samostatná stránka
 pre chovateľskú stanicu sokolov Falcon Valley (prezentácia firmy, chovné sokoly
 a shop so sokolmi na predaj). Má vlastný `package.json` a build, pozri jej README.
+
+---
+
+## Agenda
+
+V priečinku [`agenda/`](agenda/README.md) je súkromná PWA na riadenie úloh a projektov
+(firmy, projekty, úlohy, podúlohy, termíny, prílohy) so synchronizáciou cez Supabase.
+Má vlastný `package.json`, build aj návod na nasadenie, pozri jej README.

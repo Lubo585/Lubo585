@@ -1,0 +1,212 @@
+import { useMemo } from 'react'
+import { Link } from 'react-router'
+import { TaskList } from '../components/TaskRow'
+import { Dot, DueBadge, EmptyState, PageHeader, Percent, ProgressBar } from '../components/ui'
+import { addDays, formatLongDate } from '../lib/dates'
+import { averagePercent } from '../lib/derive'
+import { compareTasks } from '../lib/filters'
+import { plural } from '../lib/text'
+import { useStore } from '../state/StoreContext'
+import { useUi } from '../state/ui'
+
+function StatTile({ label, value, hint, to, tone = 'default' }: {
+  label: string
+  value: number
+  hint: string
+  to: string
+  tone?: 'default' | 'danger' | 'warn'
+}) {
+  const color = value === 0 ? 'text-ink' : tone === 'danger' ? 'text-danger' : tone === 'warn' ? 'text-warn' : 'text-ink'
+  return (
+    <Link to={to} className="card block px-4 py-3.5 transition-colors hover:border-accent/50">
+      <span className="block text-xs font-semibold text-muted">{label}</span>
+      <span className={`mt-1 block text-3xl font-extrabold leading-none tabular-nums ${color}`}>{value}</span>
+      <span className="mt-1.5 block text-xs text-muted">{hint}</span>
+    </Link>
+  )
+}
+
+export function Dashboard() {
+  const { store, data, index, today } = useStore()
+  const { newTask } = useUi()
+
+  const stats = useMemo(() => {
+    const open = data.tasks.filter((t) => t.status !== 'done')
+    const weekEnd = addDays(today, 7)
+    const overdue = open.filter((t) => t.due_date !== null && t.due_date < today)
+    const dueToday = open.filter((t) => t.due_date === today)
+    const upcoming = open.filter((t) => t.due_date !== null && t.due_date > today && t.due_date <= weekEnd)
+    return {
+      open,
+      overdue,
+      dueToday,
+      upcoming: upcoming.sort(compareTasks),
+      attention: [...overdue, ...dueToday].sort(compareTasks),
+    }
+  }, [data.tasks, today])
+
+  const activeProjects = useMemo(
+    () =>
+      data.projects
+        .filter((p) => p.status === 'active')
+        .sort((a, b) => (a.due_date ?? '9999').localeCompare(b.due_date ?? '9999')),
+    [data.projects],
+  )
+
+  if (data.companies.length === 0) {
+    return (
+      <>
+        <PageHeader title="Prehľad" subtitle={formatLongDate(today)} />
+        <EmptyState
+          title="Zatiaľ tu nič nie je"
+          text="Začnite firmou, pridajte k nej projekt a potom úlohy. Ak si chcete aplikáciu najprv len vyskúšať, načítajte si ukážkové dáta."
+          action={
+            <div className="flex flex-wrap justify-center gap-2">
+              <Link to="/firmy" className="btn btn-primary">
+                Pridať firmu
+              </Link>
+              <button type="button" className="btn" onClick={() => void store.loadSampleData()}>
+                Načítať ukážkové dáta
+              </button>
+            </div>
+          }
+        />
+      </>
+    )
+  }
+
+  const { overdue, dueToday, upcoming, attention, open } = stats
+  const parts: string[] = []
+  if (overdue.length > 0) parts.push(`${overdue.length} ${plural(overdue.length, 'úlohu', 'úlohy', 'úloh')} po termíne`)
+  if (dueToday.length > 0) parts.push(`${dueToday.length} ${plural(dueToday.length, 'úlohu', 'úlohy', 'úloh')} na dnes`)
+  const summary = parts.length > 0 ? `Máte ${parts.join(' a ')}.` : 'Na dnes nemáte žiadny termín a nič nie je po termíne.'
+
+  return (
+    <>
+      <PageHeader title="Prehľad" subtitle={`${formatLongDate(today)} · ${summary}`} />
+
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatTile label="Po termíne" value={overdue.length} hint="treba riešiť hneď" to="/ulohy?termin=overdue" tone="danger" />
+        <StatTile label="Dnes" value={dueToday.length} hint="s dnešným termínom" to="/ulohy?termin=today" tone="warn" />
+        <StatTile
+          label="Najbližších 7 dní"
+          value={dueToday.length + upcoming.length}
+          hint="vrátane dneška"
+          to="/ulohy?termin=week"
+        />
+        <StatTile label="Otvorené úlohy" value={open.length} hint="vo všetkých projektoch" to="/ulohy" />
+      </div>
+
+      <div className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="space-y-7">
+          <section aria-labelledby="attention-title">
+            <h2 id="attention-title" className="section-title mb-2">
+              Vyžaduje pozornosť
+            </h2>
+            {attention.length > 0 ? (
+              <TaskList tasks={attention} />
+            ) : (
+              <div className="card px-4 py-5 text-sm text-muted">Žiadna úloha nie je po termíne ani na dnes.</div>
+            )}
+          </section>
+
+          <section aria-labelledby="upcoming-title">
+            <h2 id="upcoming-title" className="section-title mb-2">
+              Najbližšie termíny
+            </h2>
+            {upcoming.length > 0 ? (
+              <TaskList tasks={upcoming} />
+            ) : (
+              <div className="card px-4 py-5 text-sm text-muted">
+                V nasledujúcich 7 dňoch nemáte žiadny termín.{' '}
+                <button type="button" className="font-semibold text-accent" onClick={() => newTask()}>
+                  Pridať úlohu
+                </button>
+              </div>
+            )}
+          </section>
+        </div>
+
+        <div className="space-y-7">
+          <section aria-labelledby="projects-title">
+            <div className="mb-2 flex items-baseline justify-between">
+              <h2 id="projects-title" className="section-title">
+                Aktívne projekty
+              </h2>
+              <Link to="/projekty" className="text-xs font-semibold text-accent">
+                Všetky projekty
+              </Link>
+            </div>
+            {activeProjects.length > 0 ? (
+              <ul className="card divide-y divide-line overflow-hidden">
+                {activeProjects.map((project) => {
+                  const progress = index.projectProgress.get(project.id)!
+                  const company = index.companyById.get(project.company_id)
+                  return (
+                    <li key={project.id}>
+                      <Link to={`/projekty/${project.id}`} className="block px-4 py-3 transition-colors hover:bg-sunken/60">
+                        <span className="flex items-baseline justify-between gap-3">
+                          <span className="flex min-w-0 items-center gap-2 font-semibold">
+                            {company && <Dot color={company.color} />}
+                            <span className="truncate">{project.name}</span>
+                          </span>
+                          <Percent value={progress.percent} className="text-sm font-bold" />
+                        </span>
+                        <ProgressBar percent={progress.percent} className="mt-2" />
+                        <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                          <span className="tabular-nums">
+                            hotové úlohy: {progress.doneTasks}/{progress.totalTasks}
+                          </span>
+                          <DueBadge due={project.due_date} today={today} />
+                        </span>
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            ) : (
+              <div className="card px-4 py-5 text-sm text-muted">Nemáte žiadny aktívny projekt.</div>
+            )}
+          </section>
+
+          <section aria-labelledby="companies-title">
+            <h2 id="companies-title" className="section-title mb-2">
+              Firmy
+            </h2>
+            <ul className="card divide-y divide-line overflow-hidden">
+              {data.companies.map((company) => {
+                const projects = index.projectsByCompany.get(company.id) ?? []
+                const tasks = projects.flatMap((p) => index.tasksByProject.get(p.id) ?? [])
+                const openCount = tasks.filter((t) => t.status !== 'done').length
+                const overdueCount = tasks.filter(
+                  (t) => t.status !== 'done' && t.due_date !== null && t.due_date < today,
+                ).length
+                const percent = averagePercent(
+                  projects.filter((p) => p.status !== 'paused').map((p) => index.projectProgress.get(p.id)!.percent),
+                )
+                return (
+                  <li key={company.id}>
+                    <Link
+                      to={`/ulohy?firma=${company.id}`}
+                      className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-sunken/60"
+                    >
+                      <Dot color={company.color} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-semibold">{company.name}</span>
+                        <span className="block text-xs text-muted">
+                          {openCount} {plural(openCount, 'otvorená úloha', 'otvorené úlohy', 'otvorených úloh')}
+                          {overdueCount > 0 && <span className="font-semibold text-danger"> · {overdueCount} po termíne</span>}
+                        </span>
+                      </span>
+                      <Percent value={percent} className="text-sm font-bold text-muted" />
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </>
+  )
+}

@@ -1,0 +1,197 @@
+# Agenda – súkromná aplikácia na úlohy a projekty
+
+Responzívna PWA pre počítač aj telefón: **firmy → projekty → úlohy → podúlohy**, termíny, priority,
+poznámky a prílohy. Percento dokončenia sa počíta samo z podúloh a zobrazuje sa pri úlohe aj projekte.
+Dá sa nainštalovať z prehliadača a po prvom načítaní sa spustí aj bez pripojenia.
+
+Aplikácia má dva režimy:
+
+| Režim | Kedy | Kde sú údaje |
+| --- | --- | --- |
+| **Ukážkový** | bez nastavených premenných prostredia | iba v prehliadači (localStorage + IndexedDB), s ukážkovými dátami |
+| **Cloudový** | po prepojení so Supabase | PostgreSQL + súkromné úložisko súborov, prihlásenie e-mailom a heslom, synchronizácia medzi zariadeniami |
+
+## Čo aplikácia vie
+
+- **Prehľad** – úlohy po termíne, na dnes a na najbližších 7 dní, aktívne projekty s percentami, súhrn po firmách.
+- **Úlohy** – zoznam zoskupený podľa naliehavosti, odškrtnutie jedným ťuknutím, filtre podľa firmy, stavu,
+  termínu a priority. Filtre sú v adrese, takže fungujú záložky aj tlačidlo späť.
+- **Vyhľadávanie** – odkiaľkoľvek, bez ohľadu na diakritiku; hľadá v názve, poznámkach, podúlohách,
+  názve projektu aj firmy.
+- **Detail úlohy** – stav, priorita, termín, projekt, podúlohy, poznámky, prílohy (do 25 MB na súbor).
+- **Projekty a firmy** – vytváranie, úpravy, mazanie; percento projektu a firmy.
+- **Nastavenia** – odhlásenie, zmena hesla, inštalácia, export zálohy (JSON), ukážkové dáta, vymazanie údajov.
+- Svetlý aj tmavý režim podľa systému.
+
+### Ako sa počíta percento
+
+- **Úloha**: podiel hotových podúloh. Dokončená úloha má vždy 100 %, úloha bez podúloh 0 %, kým ju neodškrtnete.
+- Odškrtnutie poslednej podúlohy úlohu samo dokončí; prvá hotová podúloha ju prepne na „Rozpracovaná“;
+  nová alebo znovu otvorená podúloha dokončenú úlohu vráti medzi rozpracované.
+- **Projekt**: priemer percent všetkých jeho úloh (každá úloha má rovnakú váhu).
+- **Firma**: priemer percent jej projektov okrem pozastavených.
+
+Logika je na jednom mieste v [`src/lib/progress.ts`](src/lib/progress.ts) a je pokrytá testami.
+
+## Stack
+
+| Vrstva | Voľba | Prečo |
+| --- | --- | --- |
+| Frontend | Vite + React + TypeScript + Tailwind CSS | rovnaký základ ako ostatné projekty v tomto repozitári |
+| PWA | `vite-plugin-pwa` (Workbox) | manifest, ikony, service worker s automatickou aktualizáciou |
+| Prihlásenie | Supabase Auth (e-mail + heslo) | hotové, bezpečné, bez vlastného servera |
+| Databáza | Supabase PostgreSQL + Row Level Security | pravidlá prístupu sú priamo v databáze, nie v kóde aplikácie |
+| Prílohy | Supabase Storage, súkromný bucket | súbory dostupné iba prihlásenému vlastníkovi |
+| Synchronizácia | Supabase Realtime | zmena na počítači sa do pár sekúnd ukáže na telefóne |
+| Hosting | Vercel (alebo Cloudflare Pages, Netlify) | statický build, HTTPS, zadarmo |
+
+Aplikácia nemá vlastný server – prehliadač komunikuje priamo so Supabase.
+
+## Databázový model
+
+```
+auth.users (Supabase)
+    │ user_id (na každom riadku)
+    ▼
+companies ──< projects ──< tasks ──< subtasks
+ firmy         projekty     úlohy  └─< attachments ──▶ storage: attachments/<user_id>/<task_id>/<id>.<prípona>
+```
+
+| Tabuľka | Dôležité stĺpce |
+| --- | --- |
+| `companies` | `name`, `color`, `note` |
+| `projects` | `company_id`, `name`, `description`, `status` (`active` / `paused` / `done`), `due_date` |
+| `tasks` | `project_id`, `title`, `notes`, `status` (`todo` / `in_progress` / `done`), `priority` (`low` / `medium` / `high`), `due_date`, `completed_at` |
+| `subtasks` | `task_id`, `title`, `is_done`, `position` |
+| `attachments` | `task_id`, `file_name`, `storage_path`, `mime_type`, `size_bytes` |
+
+Všetky tabuľky majú `id` (UUID), `user_id` (dopĺňa databáza z prihláseného účtu), `created_at` a okrem príloh aj `updated_at`.
+Mazanie je kaskádové: zmazaním firmy zmiznú jej projekty, úlohy, podúlohy aj záznamy príloh.
+Percentá sa neukladajú – počítajú sa z podúloh pri zobrazení, takže sa nemôžu rozísť so skutočnosťou.
+
+Schéma je v [`supabase/migrations/`](supabase/migrations):
+
+- `…01_schema.sql` – tabuľky, indexy, pravidlá prístupu, bucket na prílohy, realtime,
+- `…02_single_user_lock.sql` – zámok na jediný účet.
+
+## Bezpečnosť: prístup iba pre váš účet
+
+1. **Prihlásenie** – bez platnej relácie aplikácia zobrazí iba prihlasovaciu obrazovku.
+2. **Row Level Security** – každá tabuľka povoľuje čítanie aj zápis iba riadkov, kde `user_id` je prihlásený
+   používateľ. Neprihlásený klient nemá na tabuľky žiadne práva.
+3. **Súkromné prílohy** – bucket nie je verejný a pravidlá púšťajú každého iba do priečinka s jeho `user_id`.
+4. **Vypnuté registrácie** – v Supabase vypnete vytváranie nových účtov (krok 4 nižšie).
+5. **Zámok na jediný účet** – trigger v databáze odmietne každý ďalší účet, aj keby niekto registrácie omylom zapol.
+
+Čo je dobré vedieť:
+
+- Kľúč v `VITE_SUPABASE_ANON_KEY` je **verejný** (je súčasťou stránky). To je v poriadku – nič nesprístupňuje,
+  ochranu robia body 1 – 5. **Nikdy** do aplikácie ani do repozitára nedávajte `service_role` / `secret` kľúč.
+- Tento repozitár je verejný, takže zdrojový kód aplikácie vidí každý. Vaše údaje v ňom nie sú – tie sú iba v Supabase.
+- V cloudovom režime si aplikácia drží kópiu údajov v prehliadači (rýchly štart, čítanie offline). Pri odhlásení ju zmaže.
+  Na cudzom alebo spoločnom zariadení sa preto vždy odhláste.
+- Použite dlhé, jedinečné heslo. Aplikácia ho umožní zmeniť v Nastaveniach.
+
+## Spustenie na počítači
+
+Treba Node.js 22 alebo novší.
+
+```bash
+cd agenda
+```
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Otvorte http://localhost:5173 – aplikácia beží v ukážkovom režime s vymyslenými firmami a úlohami.
+
+Ďalšie príkazy: `npm run build` (produkčný build do `dist/`), `npm run preview` (náhľad buildu vrátane
+service workera), `npm test` (testy), `npm run lint`.
+
+## Prepojenie so Supabase
+
+Názvy položiek v Supabase sa občas mierne menia; hľadajte ich v uvedených sekciách.
+
+1. **Vytvorte projekt** na https://supabase.com (bezplatný plán stačí). Región zvoľte v EÚ, napr. Frankfurt.
+2. **Spustite migrácie.** V Supabase otvorte *SQL Editor*, vložte celý obsah súboru
+   `supabase/migrations/20261225000001_schema.sql` a spustite ho. Potom rovnako
+   `20261225000002_single_user_lock.sql`. (Alternatíva cez príkazový riadok: `npx supabase link` a `npx supabase db push`.)
+3. **Vytvorte si účet.** *Authentication → Users → Add user*: zadajte svoj e-mail a heslo a zaškrtnite automatické
+   potvrdenie e-mailu. Urobte to hneď – zámok pustí iba prvý účet.
+4. **Vypnite registrácie.** *Authentication → Sign In / Providers*: vypnite „Allow new users to sign up“.
+5. **Skopírujte údaje pre aplikáciu.** V nastaveniach projektu nájdete *Project URL* a verejný kľúč
+   („publishable“, prípadne starší „anon“). Vytvorte súbor `agenda/.env.local`:
+
+   ```
+   VITE_SUPABASE_URL=https://vas-projekt.supabase.co
+   VITE_SUPABASE_ANON_KEY=sb_publishable_…
+   ```
+
+6. Spustite `npm run dev`, prihláste sa a v *Nastaveniach* si prípadne načítajte ukážkové dáta.
+
+Súbor `.env.local` sa do repozitára neukladá (je v `.gitignore`).
+
+## Nasadenie (Vercel)
+
+1. Na https://vercel.com zvoľte *Add New → Project* a importujte tento repozitár.
+2. **Root Directory** nastavte na `agenda`. Framework (Vite), príkaz `npm run build` a výstup `dist` sa rozpoznajú sami.
+3. V *Environment Variables* pridajte `VITE_SUPABASE_URL` a `VITE_SUPABASE_ANON_KEY` (rovnaké hodnoty ako v `.env.local`).
+4. *Deploy*. Dostanete adresu `https://….vercel.app`; vlastnú doménu alebo subdoménu pridáte v *Settings → Domains*.
+5. V Supabase v *Authentication → URL Configuration* nastavte *Site URL* na adresu aplikácie.
+
+Po každom pushnutí do nasadenej vetvy Vercel aplikáciu sám znova zostaví. Otvorené aplikácie si novú verziu
+stiahnu pri ďalšom spustení.
+
+Aplikácia je čisto statická a používa adresy s `#`, takže funguje na ľubovoľnom statickom hostingu bez ďalších
+pravidiel – na Cloudflare Pages alebo Netlify stačí nastaviť priečinok `agenda`, príkaz `npm run build`, výstup
+`dist` a tie isté dve premenné. Súbor [`vercel.json`](vercel.json) pridáva iba bezpečnostné hlavičky.
+
+### Inštalácia do zariadení
+
+- **Počítač (Chrome, Edge):** ikona inštalácie na konci riadka s adresou, alebo tlačidlo v *Nastaveniach*.
+- **Android (Chrome):** ponuka prehliadača → *Pridať na plochu* / *Inštalovať aplikáciu*.
+- **iPhone, iPad (Safari):** *Zdieľať* → *Pridať na plochu*.
+
+Inštalácia vyžaduje HTTPS, teda nasadenú verziu (alebo `localhost` pri vývoji).
+
+## Čo je overené
+
+- `npm test` – 26 testov výpočtu percent, filtrov, vyhľadávania, dátumov a skloňovania.
+- Proti lokálnemu Supabase (`npx supabase start`, vyžaduje Docker) prešlo v prehliadači: prihlásenie a zlé heslo,
+  uloženie údajov, synchronizácia medzi dvoma zariadeniami v reálnom čase, podúlohy a percentá, nahratie a stiahnutie
+  prílohy s diakritikou v názve, mazanie vrátane súborov, odhlásenie.
+- Pravidlá prístupu: neprihlásený klient nič neprečíta ani nezapíše; druhý účet nevidí, nezmení ani nezmaže cudzie
+  riadky a nestiahne cudziu prílohu; druhá registrácia je odmietnutá.
+- PWA: manifest, ikony, service worker a spustenie bez pripojenia.
+
+Proti ostrému projektu na supabase.com a na Verceli to overené nie je – to prebehne až s vaším účtom.
+
+## Obmedzenia prototypu
+
+- **Zápis bez pripojenia** – offline sa aplikácia otvorí a údaje sa dajú čítať, ale zmeny sa v cloudovom režime
+  uložia iba online (pri výpadku zobrazí hlásenie a vráti sa k stavu zo servera). Front zmien na neskoršie odoslanie zatiaľ chýba.
+- **Obnova zabudnutého hesla e-mailom** nie je v aplikácii; heslo sa dá zmeniť po prihlásení alebo v Supabase.
+- **Pripomienky a notifikácie**, opakované úlohy a zdieľanie s ďalšími ľuďmi nie sú súčasťou prototypu.
+- **Prílohy** sa pripájajú k úlohám, nie k projektom či firmám. Export zálohy neobsahuje súbory príloh.
+- **Bezplatný plán Supabase** projekt po dlhšej nečinnosti (rádovo týždeň) pozastaví; obnoví sa jedným kliknutím v Supabase.
+  Limity plánu (veľkosť databázy a úložiska) si overte v aktuálnom cenníku.
+
+## Štruktúra
+
+```
+agenda/
+├─ src/
+│  ├─ lib/         výpočet percent, dátumy, filtre, ukážkové dáta (+ testy)
+│  ├─ data/        úložisko údajov: Supabase a ukážkový režim za spoločným rozhraním
+│  ├─ state/       stav aplikácie, optimistické zmeny, synchronizácia
+│  ├─ components/  rozloženie, riadok úlohy, detail úlohy, formuláre
+│  └─ pages/       Prehľad, Úlohy, Projekty, Firmy, Nastavenia, Prihlásenie
+├─ supabase/       migrácie a konfigurácia lokálneho Supabase
+├─ public/         ikony
+└─ scripts/        generovanie ikon z favicon.svg
+```
