@@ -25,12 +25,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      # Agenda (súkromná PWA) sa zostaví zvlášť a pribalí sa do podpriečinka /agenda/.
-      - run: npm ci
-        working-directory: agenda
-      - run: npm run build
-        working-directory: agenda
-      - run: cp -r agenda/dist dist/agenda
       - uses: actions/configure-pages@v5
         with:
           enablement: true
