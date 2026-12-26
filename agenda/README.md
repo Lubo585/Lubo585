@@ -136,11 +136,16 @@ Názvy položiek v Supabase sa občas mierne menia; hľadajte ich v uvedených s
 
 Súbor `.env.local` sa do repozitára neukladá (je v `.gitignore`).
 
+V tomto repozitári je navyše súbor [`.env.production`](.env.production) s adresou a verejným kľúčom projektu
+„agenda“. Použije sa iba pri produkčnom builde (`npm run build`, Vercel); `npm run dev` bez `.env.local` ostáva
+v ukážkovom režime. Ak aplikáciu pripájate na iný Supabase projekt, prepíšte hodnoty v ňom.
+
 ## Nasadenie (Vercel)
 
 1. Na https://vercel.com zvoľte *Add New → Project* a importujte tento repozitár.
 2. **Root Directory** nastavte na `agenda`. Framework (Vite), príkaz `npm run build` a výstup `dist` sa rozpoznajú sami.
-3. V *Environment Variables* pridajte `VITE_SUPABASE_URL` a `VITE_SUPABASE_ANON_KEY` (rovnaké hodnoty ako v `.env.local`).
+3. Premenné prostredia netreba nastavovať – build si ich vezme z `.env.production`. (Hodnoty zadané vo Verceli
+   v *Environment Variables* majú prednosť, ak by ste chceli iný projekt.)
 4. *Deploy*. Dostanete adresu `https://….vercel.app`; vlastnú doménu alebo subdoménu pridáte v *Settings → Domains*.
 5. V Supabase v *Authentication → URL Configuration* nastavte *Site URL* na adresu aplikácie.
 
@@ -149,7 +154,7 @@ stiahnu pri ďalšom spustení.
 
 Aplikácia je čisto statická a používa adresy s `#`, takže funguje na ľubovoľnom statickom hostingu bez ďalších
 pravidiel – na Cloudflare Pages alebo Netlify stačí nastaviť priečinok `agenda`, príkaz `npm run build`, výstup
-`dist` a tie isté dve premenné. Súbor [`vercel.json`](vercel.json) pridáva iba bezpečnostné hlavičky.
+`dist`. Súbor [`vercel.json`](vercel.json) pridáva iba bezpečnostné hlavičky.
 
 ### Inštalácia do zariadení
 
