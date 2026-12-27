@@ -1,4 +1,4 @@
-import type { Attachment, Snapshot, TableName } from '../lib/types'
+import type { Snapshot, TableName } from '../lib/types'
 
 /**
  * Úložisko údajov. Aplikácia má dve implementácie:
@@ -21,11 +21,12 @@ export interface Backend {
   /** Zmaže riadky; podriadené záznamy zmaže databáza kaskádou. */
   remove(table: TableName, ids: string[]): Promise<void>
 
-  storagePath(taskId: string, attachmentId: string, fileName: string): string
+  /** Kľúč súboru v úložisku; `ownerId` je úloha alebo cieľ, ku ktorému súbor patrí. */
+  storagePath(ownerId: string, fileId: string, fileName: string): string
   uploadFile(path: string, file: Blob, mimeType: string): Promise<void>
   removeFiles(paths: string[]): Promise<void>
-  /** Obsah prílohy. Sťahuje sa ako prihlásený používateľ, žiadny verejný odkaz nevzniká. */
-  fileBlob(attachment: Attachment): Promise<Blob>
+  /** Obsah súboru. Sťahuje sa ako prihlásený používateľ, žiadny verejný odkaz nevzniká. */
+  fileBlob(path: string): Promise<Blob>
 
   /** Upozorní na zmeny z iného zariadenia alebo okna. Vracia funkciu na odhlásenie. */
   subscribe(onChange: () => void): () => void

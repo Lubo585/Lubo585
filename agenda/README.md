@@ -13,15 +13,20 @@ Aplikácia má dva režimy:
 
 ## Čo aplikácia vie
 
-- **Prehľad** – úlohy po termíne, na dnes a na najbližších 7 dní, aktívne projekty s percentami, súhrn po firmách.
+- **Prehľad** – osobné privítanie menom, vaše ciele na najbližší rok, úlohy po termíne, na dnes a na najbližších
+  7 dní, aktívne projekty s percentami, súhrn po firmách.
+- **Ciele (plán roka)** – osobné ciele na konkrétny rok: kroky s termínmi rozdelené do štvrťrokov, percento
+  splnenia, odpočet dní do cieľového dátumu a **fotky ako vizualizácia cieľa** (titulná fotka, galéria,
+  prezeranie na celú obrazovku). Fotky sa pred nahratím zmenšia, takže sa načítajú rýchlo aj na mobilných dátach.
 - **Úlohy** – zoznam zoskupený podľa naliehavosti, odškrtnutie jedným ťuknutím, filtre podľa firmy, stavu,
   termínu a priority. Filtre sú v adrese, takže fungujú záložky aj tlačidlo späť.
 - **Vyhľadávanie** – odkiaľkoľvek, bez ohľadu na diakritiku; hľadá v názve, poznámkach, podúlohách,
   názve projektu aj firmy.
 - **Detail úlohy** – stav, priorita, termín, projekt, podúlohy, poznámky, prílohy (do 25 MB na súbor).
 - **Projekty a firmy** – vytváranie, úpravy, mazanie; percento projektu a firmy.
-- **Nastavenia** – odhlásenie, zmena hesla, inštalácia, export zálohy (JSON), ukážkové dáta, vymazanie údajov.
-- Svetlý aj tmavý režim podľa systému.
+- **Nastavenia** – oslovenie, odhlásenie, zmena hesla, inštalácia, export zálohy (JSON), ukážkové dáta, vymazanie údajov.
+- Svetlý aj tmavý režim podľa systému. Plynulé animácie (postupné vynorenie, kruhové ukazovatele, prechod fotky
+  z karty do detailu) sa vypnú, ak máte v systéme zapnuté obmedzenie pohybu.
 
 ### Ako sa počíta percento
 
@@ -30,8 +35,9 @@ Aplikácia má dva režimy:
   nová alebo znovu otvorená podúloha dokončenú úlohu vráti medzi rozpracované.
 - **Projekt**: priemer percent všetkých jeho úloh (každá úloha má rovnakú váhu).
 - **Firma**: priemer percent jej projektov okrem pozastavených.
+- **Cieľ**: podiel hotových krokov. Odškrtnutie posledného kroku cieľ samo označí ako splnený.
 
-Logika je na jednom mieste v [`src/lib/progress.ts`](src/lib/progress.ts) a je pokrytá testami.
+Logika je v [`src/lib/progress.ts`](src/lib/progress.ts) a [`src/lib/goals.ts`](src/lib/goals.ts) a je pokrytá testami.
 
 ## Stack
 
@@ -55,6 +61,9 @@ auth.users (Supabase)
     ▼
 companies ──< projects ──< tasks ──< subtasks
  firmy         projekty     úlohy  └─< attachments ──▶ storage: attachments/<user_id>/<task_id>/<id>.<prípona>
+
+goals ──< goal_steps
+ ciele  └─< goal_images ──▶ storage: attachments/<user_id>/<goal_id>/<id>.jpg
 ```
 
 | Tabuľka | Dôležité stĺpce |
@@ -64,15 +73,20 @@ companies ──< projects ──< tasks ──< subtasks
 | `tasks` | `project_id`, `title`, `notes`, `status` (`todo` / `in_progress` / `done`), `priority` (`low` / `medium` / `high`), `due_date`, `completed_at` |
 | `subtasks` | `task_id`, `title`, `is_done`, `position` |
 | `attachments` | `task_id`, `file_name`, `storage_path`, `mime_type`, `size_bytes` |
+| `goals` | `title`, `why`, `category`, `year`, `target_date`, `status` (`active` / `done`), `cover_image_id`, `position` |
+| `goal_steps` | `goal_id`, `title`, `is_done`, `due_date`, `position` |
+| `goal_images` | `goal_id`, `storage_path`, `file_name`, `mime_type`, `size_bytes`, `width`, `height` |
 
-Všetky tabuľky majú `id` (UUID), `user_id` (dopĺňa databáza z prihláseného účtu), `created_at` a okrem príloh aj `updated_at`.
-Mazanie je kaskádové: zmazaním firmy zmiznú jej projekty, úlohy, podúlohy aj záznamy príloh.
+Všetky tabuľky majú `id` (UUID), `user_id` (dopĺňa databáza z prihláseného účtu), `created_at` a okrem príloh a fotiek aj `updated_at`.
+Mazanie je kaskádové: zmazaním firmy zmiznú jej projekty, úlohy, podúlohy aj záznamy príloh; zmazaním cieľa jeho kroky a fotky.
+Oslovenie (meno v pozdrave) je uložené pri účte v Supabase Auth, nie v tabuľke.
 Percentá sa neukladajú – počítajú sa z podúloh pri zobrazení, takže sa nemôžu rozísť so skutočnosťou.
 
 Schéma je v [`supabase/migrations/`](supabase/migrations):
 
 - `…01_schema.sql` – tabuľky, indexy, pravidlá prístupu, bucket na prílohy, realtime,
-- `…02_single_user_lock.sql` – zámok na jediný účet.
+- `…02_single_user_lock.sql` – zámok na jediný účet,
+- `20261226000001_goals.sql` – ciele, kroky a fotky cieľov.
 
 ## Bezpečnosť: prístup iba pre váš účet
 
@@ -120,7 +134,7 @@ Názvy položiek v Supabase sa občas mierne menia; hľadajte ich v uvedených s
 1. **Vytvorte projekt** na https://supabase.com (bezplatný plán stačí). Región zvoľte v EÚ, napr. Frankfurt.
 2. **Spustite migrácie.** V Supabase otvorte *SQL Editor*, vložte celý obsah súboru
    `supabase/migrations/20261225000001_schema.sql` a spustite ho. Potom rovnako
-   `20261225000002_single_user_lock.sql`. (Alternatíva cez príkazový riadok: `npx supabase link` a `npx supabase db push`.)
+   `20261225000002_single_user_lock.sql` a `20261226000001_goals.sql`. (Alternatíva cez príkazový riadok: `npx supabase link` a `npx supabase db push`.)
 3. **Vytvorte si účet.** *Authentication → Users → Add user*: zadajte svoj e-mail a heslo a zaškrtnite automatické
    potvrdenie e-mailu. Urobte to hneď – zámok pustí iba prvý účet.
 4. **Vypnite registrácie.** *Authentication → Sign In / Providers*: vypnite „Allow new users to sign up“.
@@ -166,7 +180,9 @@ Inštalácia vyžaduje HTTPS, teda nasadenú verziu (alebo `localhost` pri vývo
 
 ## Čo je overené
 
-- `npm test` – 26 testov výpočtu percent, filtrov, vyhľadávania, dátumov a skloňovania.
+- `npm test` – 39 testov výpočtu percent (úlohy, projekty, ciele), filtrov, vyhľadávania, dátumov a skloňovania.
+- Ciele proti ostrému projektu na supabase.com: prihlásenie, načítanie cieľov, nahratie fotky, jej zobrazenie na
+  druhom zariadení, zmazanie (zmizla aj z druhého zariadenia a z úložiska); neprihlásený klient nové tabuľky neprečíta.
 - Proti lokálnemu Supabase (`npx supabase start`, vyžaduje Docker) prešlo v prehliadači: prihlásenie a zlé heslo,
   uloženie údajov, synchronizácia medzi dvoma zariadeniami v reálnom čase, podúlohy a percentá, nahratie a stiahnutie
   prílohy s diakritikou v názve, mazanie vrátane súborov, odhlásenie.
@@ -174,7 +190,8 @@ Inštalácia vyžaduje HTTPS, teda nasadenú verziu (alebo `localhost` pri vývo
   riadky a nestiahne cudziu prílohu; druhá registrácia je odmietnutá.
 - PWA: manifest, ikony, service worker a spustenie bez pripojenia.
 
-Proti ostrému projektu na supabase.com a na Verceli to overené nie je – to prebehne až s vaším účtom.
+Ostatné body vyššie boli overené proti lokálnemu Supabase; na ostrom projekte prešlo prihlásenie, zápis a čítanie
+vlastných údajov, odmietnutie neprihláseného klienta a odmietnutie druhej registrácie.
 
 ## Obmedzenia prototypu
 
@@ -182,7 +199,9 @@ Proti ostrému projektu na supabase.com a na Verceli to overené nie je – to p
   uložia iba online (pri výpadku zobrazí hlásenie a vráti sa k stavu zo servera). Front zmien na neskoršie odoslanie zatiaľ chýba.
 - **Obnova zabudnutého hesla e-mailom** nie je v aplikácii; heslo sa dá zmeniť po prihlásení alebo v Supabase.
 - **Pripomienky a notifikácie**, opakované úlohy a zdieľanie s ďalšími ľuďmi nie sú súčasťou prototypu.
-- **Prílohy** sa pripájajú k úlohám, nie k projektom či firmám. Export zálohy neobsahuje súbory príloh.
+- **Prílohy** sa pripájajú k úlohám, nie k projektom či firmám. Export zálohy neobsahuje súbory príloh ani fotky cieľov.
+- **Fotky cieľov** sa ukladajú zmenšené (dlhšia strana najviac 2000 px, JPEG); originál v plnom rozlíšení sa neuchováva.
+  Formát HEIC z iPhonu sa načíta iba v prehliadačoch, ktoré ho vedia zobraziť (Safari áno).
 - **Bezplatný plán Supabase** projekt po dlhšej nečinnosti (rádovo týždeň) pozastaví; obnoví sa jedným kliknutím v Supabase.
   Limity plánu (veľkosť databázy a úložiska) si overte v aktuálnom cenníku.
 
@@ -191,11 +210,11 @@ Proti ostrému projektu na supabase.com a na Verceli to overené nie je – to p
 ```
 agenda/
 ├─ src/
-│  ├─ lib/         výpočet percent, dátumy, filtre, ukážkové dáta (+ testy)
+│  ├─ lib/         výpočet percent, ciele, dátumy, filtre, zmenšenie fotiek, ukážkové dáta (+ testy)
 │  ├─ data/        úložisko údajov: Supabase a ukážkový režim za spoločným rozhraním
 │  ├─ state/       stav aplikácie, optimistické zmeny, synchronizácia
-│  ├─ components/  rozloženie, riadok úlohy, detail úlohy, formuláre
-│  └─ pages/       Prehľad, Úlohy, Projekty, Firmy, Nastavenia, Prihlásenie
+│  ├─ components/  rozloženie, riadok úlohy, detail úlohy, formuláre, karta cieľa, animácie
+│  └─ pages/       Prehľad, Úlohy, Ciele, Projekty, Firmy, Nastavenia, Prihlásenie
 ├─ supabase/       migrácie a konfigurácia lokálneho Supabase
 ├─ public/         ikony
 └─ scripts/        generovanie ikon z favicon.svg

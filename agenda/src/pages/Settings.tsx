@@ -5,6 +5,7 @@ import { PageHeader } from '../components/ui'
 import { todayStr } from '../lib/dates'
 import { isStandalone, useInstallPrompt } from '../lib/install'
 import { useAccount } from '../state/account'
+import { useProfile } from '../state/profile'
 import { useStore } from '../state/StoreContext'
 import { useToast } from '../state/toast'
 
@@ -65,6 +66,45 @@ function PasswordForm() {
   )
 }
 
+function NameForm() {
+  const profile = useProfile()
+  const toast = useToast()
+  const [name, setName] = useState(profile.name)
+  const [busy, setBusy] = useState(false)
+  const changed = name.trim() !== profile.name
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    setBusy(true)
+    const message = await profile.setName(name.trim())
+    setBusy(false)
+    toast(message ?? 'Oslovenie bolo uložené.', message ? 'error' : undefined)
+  }
+
+  return (
+    <form onSubmit={submit}>
+      <label className="label" htmlFor="display-name">
+        Ako vás má aplikácia oslovovať
+      </label>
+      <div className="flex flex-wrap gap-2">
+        <input
+          id="display-name"
+          className="field max-w-xs"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="napr. Ľubo"
+          maxLength={40}
+          autoComplete="given-name"
+        />
+        <button type="submit" className="btn" disabled={busy || !changed}>
+          Uložiť
+        </button>
+      </div>
+      <p className="mt-1.5 text-xs text-muted">Zobrazí sa v pozdrave na prehľade, napríklad „Dobré ráno, Ľubo“.</p>
+    </form>
+  )
+}
+
 export function Settings() {
   const { store, data } = useStore()
   const account = useAccount()
@@ -72,7 +112,7 @@ export function Settings() {
   const toast = useToast()
   const { available, install } = useInstallPrompt()
   const cloud = store.backend.mode === 'cloud'
-  const hasData = data.companies.length > 0
+  const hasData = data.companies.length > 0 || data.goals.length > 0
 
   const exportData = () => {
     const blob = new Blob([store.exportJson()], { type: 'application/json' })
@@ -88,7 +128,8 @@ export function Settings() {
     if (hasData) {
       const ok = await confirm({
         title: 'Načítať ukážkové dáta?',
-        message: 'K vašim údajom pribudnú tri ukážkové firmy s projektmi a úlohami. Vaše existujúce údaje zostanú.',
+        message:
+          'K vašim údajom pribudnú tri ukážkové firmy s projektmi a úlohami a tri ukážkové ciele. Vaše existujúce údaje zostanú.',
         confirmLabel: 'Načítať',
       })
       if (!ok) return
@@ -100,7 +141,8 @@ export function Settings() {
   const clearAll = async () => {
     const ok = await confirm({
       title: 'Vymazať všetky údaje?',
-      message: 'Natrvalo sa zmažú všetky firmy, projekty, úlohy, podúlohy aj prílohy. Tento krok sa nedá vrátiť.',
+      message:
+        'Natrvalo sa zmažú všetky firmy, projekty, úlohy, podúlohy a prílohy aj všetky ciele s krokmi a fotkami. Tento krok sa nedá vrátiť.',
       confirmLabel: 'Vymazať všetko',
       danger: true,
     })
@@ -113,6 +155,10 @@ export function Settings() {
     <>
       <PageHeader title="Nastavenia" />
       <div className="max-w-2xl space-y-4">
+        <Section title="Osobné">
+          <NameForm />
+        </Section>
+
         <Section title={cloud ? 'Účet' : 'Ukážkový režim'}>
           {account ? (
             <>
@@ -179,7 +225,9 @@ export function Settings() {
               Vymazať všetky údaje
             </button>
           </div>
-          <p className="mt-3 text-xs text-muted">Záloha obsahuje firmy, projekty, úlohy a podúlohy; súbory príloh nie.</p>
+          <p className="mt-3 text-xs text-muted">
+            Záloha obsahuje firmy, projekty, úlohy, podúlohy a ciele s krokmi; súbory príloh a fotky nie.
+          </p>
         </Section>
 
         <Section title="Ako sa počíta percento dokončenia">
@@ -188,6 +236,7 @@ export function Settings() {
             <li>Úloha bez podúloh má 0 %, kým ju neoznačíte ako dokončenú.</li>
             <li>Keď odškrtnete poslednú podúlohu, úloha sa sama označí ako dokončená.</li>
             <li>Projekt: priemer percent všetkých jeho úloh.</li>
+            <li>Cieľ: podiel hotových krokov. Po odškrtnutí posledného kroku sa cieľ označí ako splnený.</li>
           </ul>
         </Section>
       </div>

@@ -1,17 +1,26 @@
 import { MAX_FILE_BYTES, type Backend } from '../data/backend'
+import { statusFromSteps } from '../lib/goals'
+import { prepareImage } from '../lib/image'
 import { statusFromSubtasks } from '../lib/progress'
 import { createSampleData } from '../lib/seed'
 import { formatBytes, newId } from '../lib/text'
 import {
   EMPTY_SNAPSHOT,
+  normalizeSnapshot,
   type Attachment,
   type Company,
+  type Goal,
+  type GoalImage,
+  type GoalStep,
   type Priority,
   type Project,
   type Snapshot,
   type Subtask,
   type Task,
 } from '../lib/types'
+
+/** Kópie fotiek v zariadení – cieľ sa zobrazí hneď a aj bez pripojenia. */
+export const IMAGE_CACHE = 'agenda-images-v1'
 
 export interface StoreView {
   data: Snapshot
@@ -37,6 +46,8 @@ export class DataStore {
   private reloadTimer: ReturnType<typeof setTimeout> | undefined
   private unsubscribe: (() => void) | undefined
   private queue: Promise<void> = Promise.resolve()
+  private imageUrls = new Map<string, string>()
+  private imageLoads = new Map<string, Promise<string>>()
 
   constructor(
     readonly backend: Backend,
@@ -70,7 +81,7 @@ export class DataStore {
 
   start() {
     const cached = this.backend.readCache()
-    if (cached) this.emit({ data: cached, status: 'ready' })
+    if (cached) this.emit({ data: normalizeSnapshot(cached), status: 'ready' })
     void this.reload()
 
     this.unsubscribe = this.backend.subscribe(() => this.scheduleReload())
@@ -102,7 +113,7 @@ export class DataStore {
       return
     }
     try {
-      const data = await this.backend.load()
+      const data = normalizeSnapshot(await this.backend.load())
       if (this.pending > 0) {
         this.reloadQueued = true
         return
@@ -369,7 +380,7 @@ export class DataStore {
 
   async openAttachment(attachment: Attachment) {
     try {
-      const blob = await this.backend.fileBlob(attachment)
+      const blob = await this.backend.fileBlob(attachment.storage_path)
       // Lokálna adresa súboru – prehliadač ho uloží pod pôvodným názvom vrátane diakritiky.
       const url = URL.createObjectURL(new Blob([blob], { type: attachment.mime_type }))
       const link = document.createElement('a')
@@ -385,34 +396,296 @@ export class DataStore {
     }
   }
 
+  // --- ciele ---------------------------------------------------------------
+
+  addGoal(input: Pick<Goal, 'title' | 'category' | 'year' | 'target_date' | 'why'>): Goal {
+    const at = now()
+    const goal: Goal = {
+      id: newId(),
+      ...input,
+      status: 'active',
+      cover_image_id: null,
+      position: this.data.goals.reduce((max, g) => Math.max(max, g.position), -1) + 1,
+      created_at: at,
+      updated_at: at,
+    }
+    this.setData({ ...this.data, goals: [...this.data.goals, goal] })
+    void this.persist(() => this.backend.insert('goals', [goal]))
+    return goal
+  }
+
+  updateGoal(
+    id: string,
+    patch: Partial<Pick<Goal, 'title' | 'category' | 'year' | 'target_date' | 'why' | 'status' | 'cover_image_id'>>,
+  ) {
+    this.setData({
+      ...this.data,
+      goals: this.data.goals.map((g) => (g.id === id ? { ...g, ...patch, updated_at: now() } : g)),
+    })
+    void this.persist(() => this.backend.update('goals', id, patch))
+  }
+
+  toggleGoalDone(id: string) {
+    const goal = this.data.goals.find((g) => g.id === id)
+    if (goal) this.updateGoal(id, { status: goal.status === 'done' ? 'active' : 'done' })
+  }
+
+  deleteGoal(id: string) {
+    const files = this.data.goal_images.filter((i) => i.goal_id === id).map((i) => i.storage_path)
+    this.setData({
+      ...this.data,
+      goals: this.data.goals.filter((g) => g.id !== id),
+      goal_steps: this.data.goal_steps.filter((s) => s.goal_id !== id),
+      goal_images: this.data.goal_images.filter((i) => i.goal_id !== id),
+    })
+    for (const path of files) this.forgetImage(path)
+    void this.persist(async () => {
+      await this.backend.removeFiles(files)
+      await this.backend.remove('goals', [id])
+    })
+  }
+
+  addGoalStep(goalId: string, title: string, due_date: string | null = null) {
+    const siblings = this.data.goal_steps.filter((s) => s.goal_id === goalId)
+    const at = now()
+    const step: GoalStep = {
+      id: newId(),
+      goal_id: goalId,
+      title,
+      is_done: false,
+      due_date,
+      position: siblings.reduce((max, s) => Math.max(max, s.position), -1) + 1,
+      created_at: at,
+      updated_at: at,
+    }
+    this.setData({ ...this.data, goal_steps: [...this.data.goal_steps, step] })
+    void this.persist(() => this.backend.insert('goal_steps', [step]))
+    this.syncGoalStatus(goalId)
+  }
+
+  updateGoalStep(id: string, patch: Partial<Pick<GoalStep, 'title' | 'due_date'>>) {
+    this.setData({
+      ...this.data,
+      goal_steps: this.data.goal_steps.map((s) => (s.id === id ? { ...s, ...patch, updated_at: now() } : s)),
+    })
+    void this.persist(() => this.backend.update('goal_steps', id, patch))
+  }
+
+  toggleGoalStep(id: string) {
+    const step = this.data.goal_steps.find((s) => s.id === id)
+    if (!step) return
+    const is_done = !step.is_done
+    this.setData({
+      ...this.data,
+      goal_steps: this.data.goal_steps.map((s) => (s.id === id ? { ...s, is_done, updated_at: now() } : s)),
+    })
+    void this.persist(() => this.backend.update('goal_steps', id, { is_done }))
+    this.syncGoalStatus(step.goal_id)
+  }
+
+  deleteGoalStep(id: string) {
+    this.setData({ ...this.data, goal_steps: this.data.goal_steps.filter((s) => s.id !== id) })
+    void this.persist(() => this.backend.remove('goal_steps', [id]))
+  }
+
+  /** Po zmene krokov upraví stav cieľa (všetko hotové → splnený a naopak). */
+  private syncGoalStatus(goalId: string) {
+    const goal = this.data.goals.find((g) => g.id === goalId)
+    if (!goal) return
+    const next = statusFromSteps(
+      goal,
+      this.data.goal_steps.filter((s) => s.goal_id === goalId),
+    )
+    if (next) this.updateGoal(goalId, { status: next })
+  }
+
+  // --- fotky cieľov --------------------------------------------------------
+
+  /** Zmenší fotku, nahrá ju a pri prvej fotke ju nastaví ako titulnú. */
+  async addGoalImage(goalId: string, file: File) {
+    if (file.size > MAX_FILE_BYTES) {
+      this.notify(`Fotka „${file.name}“ je príliš veľká (najviac ${formatBytes(MAX_FILE_BYTES)}).`, 'error')
+      return
+    }
+    let prepared
+    try {
+      prepared = await prepareImage(file)
+    } catch (err) {
+      console.error(err)
+      this.notify(`Súbor „${file.name}“ sa nedá načítať ako obrázok. Skúste JPG alebo PNG.`, 'error')
+      return
+    }
+    const id = newId()
+    const image: GoalImage = {
+      id,
+      goal_id: goalId,
+      storage_path: this.backend.storagePath(goalId, id, 'foto.jpg'),
+      file_name: file.name,
+      mime_type: 'image/jpeg',
+      size_bytes: prepared.blob.size,
+      width: prepared.width,
+      height: prepared.height,
+      created_at: now(),
+    }
+    await this.persist(async () => {
+      await this.backend.uploadFile(image.storage_path, prepared.blob, image.mime_type)
+      try {
+        await this.backend.insert('goal_images', [image])
+      } catch (err) {
+        await this.backend.removeFiles([image.storage_path]).catch(() => {})
+        throw err
+      }
+      // Fotku už máme v pamäti, netreba ju sťahovať späť.
+      this.imageUrls.set(image.storage_path, URL.createObjectURL(prepared.blob))
+      void this.cachePut(image.storage_path, prepared.blob)
+      const goal = this.data.goals.find((g) => g.id === goalId)
+      if (!goal) return
+      const needsCover = goal.cover_image_id === null
+      this.setData({
+        ...this.data,
+        goal_images: [...this.data.goal_images, image],
+        goals: needsCover
+          ? this.data.goals.map((g) => (g.id === goalId ? { ...g, cover_image_id: id, updated_at: now() } : g))
+          : this.data.goals,
+      })
+      if (needsCover) await this.backend.update('goals', goalId, { cover_image_id: id })
+    }, `Fotku „${file.name}“ sa nepodarilo nahrať.`)
+  }
+
+  deleteGoalImage(id: string) {
+    const image = this.data.goal_images.find((i) => i.id === id)
+    if (!image) return
+    const goal = this.data.goals.find((g) => g.id === image.goal_id)
+    const wasCover = goal?.cover_image_id === id
+    const nextCover = wasCover
+      ? (this.data.goal_images.find((i) => i.goal_id === image.goal_id && i.id !== id)?.id ?? null)
+      : undefined
+    this.setData({
+      ...this.data,
+      goal_images: this.data.goal_images.filter((i) => i.id !== id),
+      goals:
+        nextCover === undefined
+          ? this.data.goals
+          : this.data.goals.map((g) => (g.id === image.goal_id ? { ...g, cover_image_id: nextCover, updated_at: now() } : g)),
+    })
+    this.forgetImage(image.storage_path)
+    void this.persist(async () => {
+      if (nextCover !== undefined) await this.backend.update('goals', image.goal_id, { cover_image_id: nextCover })
+      await this.backend.remove('goal_images', [id])
+      await this.backend.removeFiles([image.storage_path])
+    })
+  }
+
+  /** Adresa fotky, ak ju už máme v pamäti – obrázok sa potom zobrazí bez bliknutia. */
+  imageUrlSync(path: string): string | undefined {
+    return this.imageUrls.get(path)
+  }
+
+  /** Načíta fotku (najprv z kópie v zariadení, potom zo servera) a vráti jej lokálnu adresu. */
+  imageUrl(path: string): Promise<string> {
+    const ready = this.imageUrls.get(path)
+    if (ready) return Promise.resolve(ready)
+    let load = this.imageLoads.get(path)
+    if (!load) {
+      load = (async () => {
+        const blob = (await this.cacheGet(path)) ?? (await this.fetchAndCache(path))
+        const url = URL.createObjectURL(blob)
+        this.imageUrls.set(path, url)
+        return url
+      })()
+      this.imageLoads.set(path, load)
+      void load.catch(() => {}).finally(() => this.imageLoads.delete(path))
+    }
+    return load
+  }
+
+  private async fetchAndCache(path: string): Promise<Blob> {
+    const blob = await this.backend.fileBlob(path)
+    void this.cachePut(path, blob)
+    return blob
+  }
+
+  // V ukážkovom režime sú súbory už v prehliadači (IndexedDB), ďalšiu kópiu netreba.
+  private get imageCacheOn() {
+    return this.backend.mode === 'cloud' && typeof caches !== 'undefined'
+  }
+
+  private cacheKey(path: string) {
+    return new Request(`${location.origin}/__agenda-image/${path}`)
+  }
+
+  private async cacheGet(path: string): Promise<Blob | undefined> {
+    if (!this.imageCacheOn) return undefined
+    try {
+      const cache = await caches.open(IMAGE_CACHE)
+      const hit = await cache.match(this.cacheKey(path))
+      return hit ? await hit.blob() : undefined
+    } catch {
+      return undefined
+    }
+  }
+
+  private async cachePut(path: string, blob: Blob) {
+    if (!this.imageCacheOn) return
+    try {
+      const cache = await caches.open(IMAGE_CACHE)
+      await cache.put(this.cacheKey(path), new Response(blob, { headers: { 'Content-Type': blob.type || 'image/jpeg' } }))
+    } catch {
+      // Plné úložisko nesmie prekážať – fotka sa nabudúce stiahne zo servera.
+    }
+  }
+
+  private forgetImage(path: string) {
+    const url = this.imageUrls.get(path)
+    if (url) {
+      // Obrázok môže byť ešte chvíľu na obrazovke (animácia zmiznutia), adresu uvoľníme neskôr.
+      setTimeout(() => URL.revokeObjectURL(url), 10_000)
+      this.imageUrls.delete(path)
+    }
+    if (this.imageCacheOn) {
+      void caches
+        .open(IMAGE_CACHE)
+        .then((cache) => cache.delete(this.cacheKey(path)))
+        .catch(() => {})
+    }
+  }
+
   // --- hromadné operácie ---------------------------------------------------
 
-  /** Pridá ukážkové firmy, projekty a úlohy k existujúcim údajom. */
+  /** Pridá ukážkové firmy, projekty, úlohy a ciele k existujúcim údajom. */
   loadSampleData() {
     const sample = createSampleData()
     this.setData({
+      ...this.data,
       companies: [...this.data.companies, ...sample.companies],
       projects: [...this.data.projects, ...sample.projects],
       tasks: [...this.data.tasks, ...sample.tasks],
       subtasks: [...this.data.subtasks, ...sample.subtasks],
-      attachments: this.data.attachments,
+      goals: [...this.data.goals, ...sample.goals],
+      goal_steps: [...this.data.goal_steps, ...sample.goal_steps],
     })
     return this.persist(async () => {
       await this.backend.insert('companies', sample.companies)
       await this.backend.insert('projects', sample.projects)
       await this.backend.insert('tasks', sample.tasks)
       await this.backend.insert('subtasks', sample.subtasks)
+      await this.backend.insert('goals', sample.goals)
+      await this.backend.insert('goal_steps', sample.goal_steps)
     }, 'Ukážkové dáta sa nepodarilo uložiť.')
   }
 
-  /** Zmaže všetky firmy vrátane projektov, úloh a príloh. */
+  /** Zmaže všetky firmy a ciele vrátane projektov, úloh, príloh a fotiek. */
   clearAll() {
-    const files = this.data.attachments.map((a) => a.storage_path)
+    const images = this.data.goal_images.map((i) => i.storage_path)
+    const files = [...this.data.attachments.map((a) => a.storage_path), ...images]
     const companyIds = this.data.companies.map((c) => c.id)
+    const goalIds = this.data.goals.map((g) => g.id)
     this.setData({ ...EMPTY_SNAPSHOT })
+    for (const path of images) this.forgetImage(path)
     return this.persist(async () => {
       await this.backend.removeFiles(files)
       await this.backend.remove('companies', companyIds)
+      await this.backend.remove('goals', goalIds)
     }, 'Údaje sa nepodarilo vymazať.')
   }
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buildIndex } from './derive'
 import { projectProgress, statusFromSubtasks, taskProgress } from './progress'
-import type { Snapshot, Subtask, Task } from './types'
+import { EMPTY_SNAPSHOT, type Snapshot, type Subtask, type Task } from './types'
 
 const at = '2026-01-01T00:00:00.000Z'
 
@@ -96,6 +96,7 @@ describe('statusFromSubtasks', () => {
 describe('buildIndex', () => {
   it('spočíta percentá úloh aj projektov z jedného stavu údajov', () => {
     const data: Snapshot = {
+      ...EMPTY_SNAPSHOT,
       companies: [{ id: 'c1', name: 'Firma', color: '#000000', note: '', created_at: at, updated_at: at }],
       projects: [
         { id: 'p1', company_id: 'c1', name: 'Projekt', description: '', status: 'active', due_date: null, created_at: at, updated_at: at },

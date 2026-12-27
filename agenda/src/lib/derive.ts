@@ -1,5 +1,6 @@
+import { goalProgress, type GoalProgress } from './goals'
 import { projectProgress, taskProgress, type ProjectProgress, type TaskProgress } from './progress'
-import type { Attachment, Company, Project, Snapshot, Subtask, Task } from './types'
+import type { Attachment, Company, Goal, GoalImage, GoalStep, Project, Snapshot, Subtask, Task } from './types'
 
 /** Vyhľadávacie mapy a vypočítané percentá nad aktuálnymi údajmi. */
 export interface DataIndex {
@@ -12,6 +13,11 @@ export interface DataIndex {
   attachmentsByTask: Map<string, Attachment[]>
   taskProgress: Map<string, TaskProgress>
   projectProgress: Map<string, ProjectProgress>
+  goalById: Map<string, Goal>
+  stepsByGoal: Map<string, GoalStep[]>
+  imagesByGoal: Map<string, GoalImage[]>
+  imageById: Map<string, GoalImage>
+  goalProgress: Map<string, GoalProgress>
 }
 
 function groupBy<T>(items: T[], key: (item: T) => string): Map<string, T[]> {
@@ -27,6 +33,7 @@ function groupBy<T>(items: T[], key: (item: T) => string): Map<string, T[]> {
 
 const NO_SUBTASKS: Subtask[] = []
 const NO_TASKS: Task[] = []
+const NO_STEPS: GoalStep[] = []
 
 export function buildIndex(data: Snapshot): DataIndex {
   const subtasksByTask = groupBy(data.subtasks, (s) => s.task_id)
@@ -47,6 +54,15 @@ export function buildIndex(data: Snapshot): DataIndex {
     )
   }
 
+  const stepsByGoal = groupBy(data.goal_steps, (s) => s.goal_id)
+  for (const list of stepsByGoal.values()) {
+    list.sort((a, b) => a.position - b.position || a.created_at.localeCompare(b.created_at))
+  }
+  const imagesByGoal = groupBy(data.goal_images, (i) => i.goal_id)
+  for (const list of imagesByGoal.values()) list.sort((a, b) => a.created_at.localeCompare(b.created_at))
+  const goalProgressMap = new Map<string, GoalProgress>()
+  for (const g of data.goals) goalProgressMap.set(g.id, goalProgress(g, stepsByGoal.get(g.id) ?? NO_STEPS))
+
   return {
     companyById: new Map(data.companies.map((c) => [c.id, c])),
     projectById: new Map(data.projects.map((p) => [p.id, p])),
@@ -57,6 +73,11 @@ export function buildIndex(data: Snapshot): DataIndex {
     attachmentsByTask: groupBy(data.attachments, (a) => a.task_id),
     taskProgress: taskProgressMap,
     projectProgress: projectProgressMap,
+    goalById: new Map(data.goals.map((g) => [g.id, g])),
+    stepsByGoal,
+    imagesByGoal,
+    imageById: new Map(data.goal_images.map((i) => [i.id, i])),
+    goalProgress: goalProgressMap,
   }
 }
 

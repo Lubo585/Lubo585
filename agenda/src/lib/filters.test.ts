@@ -3,7 +3,7 @@ import { addDays, dueBucket, formatDue } from './dates'
 import { buildIndex } from './derive'
 import { DEFAULT_FILTERS, filterTasks, filtersFromParams, filtersToParams, groupTasks } from './filters'
 import { plural } from './text'
-import type { Snapshot, Task } from './types'
+import { EMPTY_SNAPSHOT, type Snapshot, type Task } from './types'
 
 const at = '2026-01-01T00:00:00.000Z'
 const today = '2026-12-25'
@@ -25,6 +25,7 @@ function task(id: string, patch: Partial<Task> = {}): Task {
 }
 
 const data: Snapshot = {
+  ...EMPTY_SNAPSHOT,
   companies: [
     { id: 'c1', name: 'Alfa Stavby', color: '#000000', note: '', created_at: at, updated_at: at },
     { id: 'c2', name: 'Vinárstvo Gama', color: '#000000', note: '', created_at: at, updated_at: at },

@@ -1,13 +1,81 @@
-import { useMemo } from 'react'
+import { ArrowRight } from 'lucide-react'
+import { useMemo, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
+import { GoalCard } from '../components/goals'
 import { TaskList } from '../components/TaskRow'
-import { Dot, DueBadge, EmptyState, PageHeader, Percent, ProgressBar } from '../components/ui'
+import { Dot, DueBadge, EmptyState, Percent, ProgressBar } from '../components/ui'
 import { addDays, formatLongDate } from '../lib/dates'
 import { averagePercent } from '../lib/derive'
 import { compareTasks } from '../lib/filters'
+import { defaultGoalYear, greeting } from '../lib/goals'
 import { plural } from '../lib/text'
+import { useProfile } from '../state/profile'
 import { useStore } from '../state/StoreContext'
 import { useUi } from '../state/ui'
+
+/** Osobné privítanie: pozdrav podľa hodiny, dátum a krátke zhrnutie dňa. */
+function Welcome({ summary }: { summary?: string }) {
+  const { today } = useStore()
+  const { name } = useProfile()
+  const [hour] = useState(() => new Date().getHours())
+  return (
+    <div className="rise mb-6">
+      <p className="text-sm font-semibold text-muted">{formatLongDate(today)}</p>
+      <h1 className="mt-0.5 text-balance text-3xl font-extrabold tracking-tight lg:text-4xl">
+        {greeting(hour)}
+        {name && `, ${name}`}
+      </h1>
+      {summary && <p className="mt-1.5 text-muted">{summary}</p>}
+      {!name && (
+        <p className="mt-1.5 text-sm text-muted">
+          <Link to="/nastavenia" className="font-semibold text-accent">
+            Nastavte si oslovenie
+          </Link>
+          , aby vás aplikácia zdravila menom.
+        </p>
+      )}
+    </div>
+  )
+}
+
+/** Vodorovný pás s cieľmi najbližšieho roka – to, k čomu denné úlohy smerujú. */
+function GoalsStrip() {
+  const { data, today } = useStore()
+  const year = useMemo(() => defaultGoalYear(data.goals, today), [data.goals, today])
+  const goals = useMemo(
+    () =>
+      data.goals
+        .filter((g) => g.year === year)
+        .sort((a, b) => a.position - b.position || a.created_at.localeCompare(b.created_at)),
+    [data.goals, year],
+  )
+
+  return (
+    <section className="rise mb-8" style={{ '--i': 1 } as CSSProperties} aria-labelledby="goals-strip-title">
+      <div className="mb-2 flex items-baseline justify-between gap-3">
+        <h2 id="goals-strip-title" className="section-title">
+          Moje ciele {year}
+        </h2>
+        <Link to="/ciele" className="flex items-center gap-1 text-xs font-semibold text-accent">
+          Plán roka
+          <ArrowRight size={13} aria-hidden />
+        </Link>
+      </div>
+      {goals.length > 0 ? (
+        <div className="strip -mx-4 flex gap-3 overflow-x-auto px-4 pb-2 pt-1 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
+          {goals.map((goal, i) => (
+            <GoalCard key={goal.id} goal={goal} order={i + 2} className="w-[78%] flex-none snap-center sm:w-72 lg:w-auto" />
+          ))}
+        </div>
+      ) : (
+        <Link to="/ciele" className="card block px-4 py-5 text-sm text-muted transition-colors hover:border-accent/50">
+          Zatiaľ nemáte žiadny cieľ na rok {year}.{' '}
+          <span className="font-semibold text-accent">Pridať prvý cieľ</span>
+        </Link>
+      )}
+    </section>
+  )
+}
 
 function StatTile({ label, value, hint, to, tone = 'default' }: {
   label: string
@@ -56,9 +124,10 @@ export function Dashboard() {
   if (data.companies.length === 0) {
     return (
       <>
-        <PageHeader title="Prehľad" subtitle={formatLongDate(today)} />
+        <Welcome />
+        <GoalsStrip />
         <EmptyState
-          title="Zatiaľ tu nič nie je"
+          title="Zatiaľ tu nemáte žiadne úlohy"
           text="Začnite firmou, pridajte k nej projekt a potom úlohy. Ak si chcete aplikáciu najprv len vyskúšať, načítajte si ukážkové dáta."
           action={
             <div className="flex flex-wrap justify-center gap-2">
@@ -83,7 +152,8 @@ export function Dashboard() {
 
   return (
     <>
-      <PageHeader title="Prehľad" subtitle={`${formatLongDate(today)} · ${summary}`} />
+      <Welcome summary={summary} />
+      <GoalsStrip />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatTile label="Po termíne" value={overdue.length} hint="treba riešiť hneď" to="/ulohy?termin=overdue" tone="danger" />

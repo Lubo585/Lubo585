@@ -55,6 +55,49 @@ export interface Attachment {
   created_at: string
 }
 
+export type GoalStatus = 'active' | 'done'
+export type GoalCategory = 'home' | 'car' | 'finance' | 'health' | 'family' | 'work' | 'travel' | 'other'
+
+/** Osobný cieľ na konkrétny rok. Percento sa počíta z krokov. */
+export interface Goal {
+  id: string
+  title: string
+  /** Prečo je cieľ dôležitý – osobná poznámka. */
+  why: string
+  category: GoalCategory
+  year: number
+  target_date: string | null
+  status: GoalStatus
+  cover_image_id: string | null
+  position: number
+  created_at: string
+  updated_at: string
+}
+
+export interface GoalStep {
+  id: string
+  goal_id: string
+  title: string
+  is_done: boolean
+  due_date: string | null
+  position: number
+  created_at: string
+  updated_at: string
+}
+
+/** Fotka ako vizualizácia cieľa. */
+export interface GoalImage {
+  id: string
+  goal_id: string
+  storage_path: string
+  file_name: string
+  mime_type: string
+  size_bytes: number
+  width: number
+  height: number
+  created_at: string
+}
+
 /** Všetky údaje používateľa – malé množstvo, držíme ich celé v pamäti. */
 export interface Snapshot {
   companies: Company[]
@@ -62,6 +105,9 @@ export interface Snapshot {
   tasks: Task[]
   subtasks: Subtask[]
   attachments: Attachment[]
+  goals: Goal[]
+  goal_steps: GoalStep[]
+  goal_images: GoalImage[]
 }
 
 export type TableName = keyof Snapshot
@@ -72,6 +118,14 @@ export const EMPTY_SNAPSHOT: Snapshot = {
   tasks: [],
   subtasks: [],
   attachments: [],
+  goals: [],
+  goal_steps: [],
+  goal_images: [],
+}
+
+/** Údaje uložené staršou verziou aplikácie nemusia obsahovať novšie tabuľky. */
+export function normalizeSnapshot(data: Partial<Snapshot>): Snapshot {
+  return { ...EMPTY_SNAPSHOT, ...data }
 }
 
 export const TASK_STATUS_LABEL: Record<TaskStatus, string> = {
@@ -91,6 +145,19 @@ export const PROJECT_STATUS_LABEL: Record<ProjectStatus, string> = {
   paused: 'Pozastavený',
   done: 'Dokončený',
 }
+
+export const GOAL_CATEGORY_LABEL: Record<GoalCategory, string> = {
+  home: 'Bývanie',
+  car: 'Auto',
+  finance: 'Financie',
+  health: 'Zdravie',
+  family: 'Rodina',
+  work: 'Práca',
+  travel: 'Cestovanie',
+  other: 'Iné',
+}
+
+export const GOAL_CATEGORIES = Object.keys(GOAL_CATEGORY_LABEL) as GoalCategory[]
 
 export const COMPANY_COLORS = [
   '#1f5f5b',

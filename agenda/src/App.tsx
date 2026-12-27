@@ -10,12 +10,16 @@ import { createSupabaseBackend } from './data/supabaseBackend'
 import { supabase } from './data/supabaseClient'
 import { Companies } from './pages/Companies'
 import { Dashboard } from './pages/Dashboard'
+import { GoalDetail } from './pages/GoalDetail'
+import { Goals } from './pages/Goals'
 import { Login } from './pages/Login'
 import { ProjectDetail } from './pages/ProjectDetail'
 import { Projects } from './pages/Projects'
 import { Settings } from './pages/Settings'
 import { Tasks } from './pages/Tasks'
 import { AccountContext, type Account } from './state/account'
+import { ProfileContext, type Profile } from './state/profile'
+import { IMAGE_CACHE } from './state/store'
 import { StoreProvider } from './state/StoreProvider'
 import { ToastProvider } from './state/toast'
 
@@ -30,6 +34,8 @@ function Shell({ backend }: { backend: Backend }) {
               <Route path="ulohy" element={<Tasks />} />
               <Route path="projekty" element={<Projects />} />
               <Route path="projekty/:id" element={<ProjectDetail />} />
+              <Route path="ciele" element={<Goals />} />
+              <Route path="ciele/:id" element={<GoalDetail />} />
               <Route path="firmy" element={<Companies />} />
               <Route path="nastavenia" element={<Settings />} />
               <Route path="*" element={<Navigate to="/" replace />} />
@@ -71,6 +77,7 @@ function CloudApp({ client }: { client: SupabaseClient }) {
       async signOut() {
         // Uložená kópia údajov nemá po odhlásení v zariadení zostať.
         backend.clearCache()
+        if (typeof caches !== 'undefined') await caches.delete(IMAGE_CACHE).catch(() => false)
         await client.auth.signOut()
       },
       async changePassword(password) {
@@ -79,6 +86,19 @@ function CloudApp({ client }: { client: SupabaseClient }) {
       },
     }
   }, [backend, client, email])
+
+  const displayName = String((session?.user.user_metadata as { display_name?: unknown } | undefined)?.display_name ?? '')
+  const profile = useMemo<Profile>(
+    () => ({
+      name: displayName,
+      async setName(name) {
+        // Oslovenie je uložené pri účte, takže je rovnaké na všetkých zariadeniach.
+        const { error } = await client.auth.updateUser({ data: { display_name: name } })
+        return error ? 'Oslovenie sa nepodarilo uložiť. Skúste to znova.' : null
+      },
+    }),
+    [client, displayName],
+  )
 
   if (session === undefined) {
     return (
@@ -101,17 +121,40 @@ function CloudApp({ client }: { client: SupabaseClient }) {
 
   return (
     <AccountContext.Provider value={account}>
-      <Shell key={userId} backend={backend} />
+      <ProfileContext.Provider value={profile}>
+        <Shell key={userId} backend={backend} />
+      </ProfileContext.Provider>
     </AccountContext.Provider>
   )
 }
 
 const localBackend = supabase ? null : createLocalBackend()
+const DEMO_NAME_KEY = 'agenda.demo.name'
+
+function DemoApp({ backend }: { backend: Backend }) {
+  const [name, setNameState] = useState(() => localStorage.getItem(DEMO_NAME_KEY) ?? '')
+  const profile = useMemo<Profile>(
+    () => ({
+      name,
+      async setName(next) {
+        localStorage.setItem(DEMO_NAME_KEY, next)
+        setNameState(next)
+        return null
+      },
+    }),
+    [name],
+  )
+  return (
+    <ProfileContext.Provider value={profile}>
+      <Shell backend={backend} />
+    </ProfileContext.Provider>
+  )
+}
 
 export default function App() {
   return (
     <ToastProvider>
-      {supabase ? <CloudApp client={supabase} /> : <Shell backend={localBackend!} />}
+      {supabase ? <CloudApp client={supabase} /> : <DemoApp backend={localBackend!} />}
     </ToastProvider>
   )
 }

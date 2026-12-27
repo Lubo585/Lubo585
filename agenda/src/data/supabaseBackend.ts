@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { Snapshot, TableName } from '../lib/types'
+import { normalizeSnapshot, type Snapshot, type TableName } from '../lib/types'
 import type { Backend } from './backend'
 
 const BUCKET = 'attachments'
@@ -12,6 +12,9 @@ const COLUMNS: Record<TableName, string> = {
   tasks: 'id,project_id,title,notes,status,priority,due_date,completed_at,created_at,updated_at',
   subtasks: 'id,task_id,title,is_done,position,created_at,updated_at',
   attachments: 'id,task_id,file_name,storage_path,mime_type,size_bytes,created_at',
+  goals: 'id,title,why,category,year,target_date,status,cover_image_id,position,created_at,updated_at',
+  goal_steps: 'id,goal_id,title,is_done,due_date,position,created_at,updated_at',
+  goal_images: 'id,goal_id,storage_path,file_name,mime_type,size_bytes,width,height,created_at',
 }
 
 function extension(fileName: string): string {
@@ -44,7 +47,7 @@ export function createSupabaseBackend(client: SupabaseClient, userId: string): B
     readCache() {
       try {
         const raw = localStorage.getItem(cacheKey)
-        return raw ? (JSON.parse(raw) as Snapshot) : null
+        return raw ? normalizeSnapshot(JSON.parse(raw) as Partial<Snapshot>) : null
       } catch {
         return null
       }
@@ -61,14 +64,17 @@ export function createSupabaseBackend(client: SupabaseClient, userId: string): B
     },
 
     async load() {
-      const [companies, projects, tasks, subtasks, attachments] = await Promise.all([
+      const [companies, projects, tasks, subtasks, attachments, goals, goal_steps, goal_images] = await Promise.all([
         fetchAll('companies'),
         fetchAll('projects'),
         fetchAll('tasks'),
         fetchAll('subtasks'),
         fetchAll('attachments'),
+        fetchAll('goals'),
+        fetchAll('goal_steps'),
+        fetchAll('goal_images'),
       ])
-      return { companies, projects, tasks, subtasks, attachments }
+      return { companies, projects, tasks, subtasks, attachments, goals, goal_steps, goal_images }
     },
 
     async insert(table, rows) {
@@ -88,8 +94,8 @@ export function createSupabaseBackend(client: SupabaseClient, userId: string): B
     },
 
     // Kľúč v úložisku je čisto technický (bez diakritiky a medzier); pôvodný názov je v databáze.
-    storagePath(taskId, attachmentId, fileName) {
-      return `${userId}/${taskId}/${attachmentId}${extension(fileName)}`
+    storagePath(ownerId, fileId, fileName) {
+      return `${userId}/${ownerId}/${fileId}${extension(fileName)}`
     },
     async uploadFile(path, file, mimeType) {
       const { error } = await client.storage.from(BUCKET).upload(path, file, { contentType: mimeType, upsert: false })
@@ -100,8 +106,8 @@ export function createSupabaseBackend(client: SupabaseClient, userId: string): B
       const { error } = await client.storage.from(BUCKET).remove(paths)
       if (error) throw error
     },
-    async fileBlob(attachment) {
-      const { data, error } = await client.storage.from(BUCKET).download(attachment.storage_path)
+    async fileBlob(path) {
+      const { data, error } = await client.storage.from(BUCKET).download(path)
       if (error) throw error
       return data
     },

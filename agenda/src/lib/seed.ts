@@ -1,6 +1,7 @@
 import { addDays, todayStr } from './dates'
 import { newId } from './text'
-import type { Priority, ProjectStatus, Snapshot, TaskStatus } from './types'
+import { defaultGoalYear } from './goals'
+import { EMPTY_SNAPSHOT, type GoalCategory, type Priority, type ProjectStatus, type Snapshot, type TaskStatus } from './types'
 
 // Vymyslené ukážkové údaje. Termíny sa počítajú od dnešného dňa, aby bolo vždy
 // vidieť úlohy po termíne, na dnes aj na najbližšie dni.
@@ -160,9 +161,70 @@ const SEED: SeedCompany[] = [
   },
 ]
 
+interface SeedGoal {
+  title: string
+  category: GoalCategory
+  why: string
+  /** Cieľový deň v roku vo formáte MM-DD. */
+  target: string
+  /** Kroky ako „MM-DD|text“; hviezdička na začiatku znamená hotový. */
+  steps: string[]
+}
+
+export const SEED_GOALS: SeedGoal[] = [
+  {
+    title: 'Mercedes-AMG G 63',
+    category: 'car',
+    why: 'Auto, ktoré si chcem dopriať za odvedenú prácu.',
+    target: '12-15',
+    steps: [
+      '02-28|Vybrať konfiguráciu, farbu a výbavu',
+      '03-31|Stanoviť rozpočet a spôsob financovania',
+      '04-30|Skúšobná jazda u predajcu',
+      '06-30|Pripraviť akontáciu',
+      '09-30|Záväzná objednávka',
+      '12-15|Prevzatie auta',
+    ],
+  },
+  {
+    title: 'Dokončenie domu v Starej Ľubovni',
+    category: 'home',
+    why: 'Miesto, kde budeme doma.',
+    target: '12-15',
+    steps: [
+      '01-31|Finálny rozpočet a harmonogram dokončenia',
+      '03-31|Rozvody – elektrina, voda, kúrenie',
+      '05-31|Omietky a podlahy',
+      '07-31|Kúpeľne a obklady',
+      '09-30|Kuchyňa a interiérové dvere',
+      '10-31|Fasáda a okolie domu',
+      '12-15|Kolaudácia a sťahovanie',
+    ],
+  },
+]
+
+const DEMO_GOALS: SeedGoal[] = [
+  ...SEED_GOALS,
+  {
+    title: 'Rodinná dovolenka pri mori',
+    category: 'travel',
+    why: 'Dva týždne úplne bez práce.',
+    target: '08-15',
+    steps: ['*01-31|Vybrať termín a destináciu', '03-15|Rezervovať ubytovanie a letenky', '07-31|Naplánovať výlety'],
+  },
+]
+
 export function createSampleData(): Snapshot {
   const today = todayStr()
-  const data: Snapshot = { companies: [], projects: [], tasks: [], subtasks: [], attachments: [] }
+  const data: Snapshot = {
+    ...EMPTY_SNAPSHOT,
+    companies: [],
+    projects: [],
+    tasks: [],
+    subtasks: [],
+    goals: [],
+    goal_steps: [],
+  }
   // Každý záznam dostane o chvíľu neskorší čas vytvorenia, aby sa zachovalo poradie.
   let tick = Date.now() - 60_000
   const stamp = () => new Date(tick++).toISOString()
@@ -220,5 +282,39 @@ export function createSampleData(): Snapshot {
       }
     }
   }
+
+  const year = defaultGoalYear([], today)
+  DEMO_GOALS.forEach((g, position) => {
+    const goalId = newId()
+    const gAt = stamp()
+    data.goals.push({
+      id: goalId,
+      title: g.title,
+      why: g.why,
+      category: g.category,
+      year,
+      target_date: `${year}-${g.target}`,
+      status: 'active',
+      cover_image_id: null,
+      position,
+      created_at: gAt,
+      updated_at: gAt,
+    })
+    g.steps.forEach((raw, stepPosition) => {
+      const sAt = stamp()
+      const isDone = raw.startsWith('*')
+      const [due, title] = (isDone ? raw.slice(1) : raw).split('|')
+      data.goal_steps.push({
+        id: newId(),
+        goal_id: goalId,
+        title,
+        is_done: isDone,
+        due_date: `${year}-${due}`,
+        position: stepPosition,
+        created_at: sAt,
+        updated_at: sAt,
+      })
+    })
+  })
   return data
 }

@@ -8,14 +8,16 @@ import {
   Plus,
   Search,
   Settings,
+  Target,
   X,
   type LucideIcon,
 } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { useStore } from '../state/StoreContext'
 import { UiContext, type UiActions } from '../state/ui'
 import { NewTaskDialog } from './forms'
+import { notifyRouteCommitted } from './motion'
 import { TaskDrawer } from './TaskDrawer'
 
 interface NavItem {
@@ -27,10 +29,14 @@ interface NavItem {
 const NAV: NavItem[] = [
   { to: '/', label: 'Prehľad', icon: LayoutDashboard },
   { to: '/ulohy', label: 'Úlohy', icon: ListChecks },
+  { to: '/ciele', label: 'Ciele', icon: Target },
   { to: '/projekty', label: 'Projekty', icon: FolderKanban },
   { to: '/firmy', label: 'Firmy', icon: Building2 },
   { to: '/nastavenia', label: 'Nastavenia', icon: Settings },
 ]
+
+// Na telefóne je päť položiek dole; nastavenia sú pod ikonou v hornej lište.
+const MOBILE_NAV = NAV.filter((item) => item.to !== '/nastavenia')
 
 function Logo() {
   return (
@@ -89,6 +95,11 @@ export function Layout() {
   const location = useLocation()
   const navigate = useNavigate()
   const [newTask, setNewTask] = useState<{ projectId?: string } | null>(null)
+
+  // Dá vedieť plynulému prechodu medzi stránkami, že nová stránka je už vykreslená.
+  useLayoutEffect(() => {
+    notifyRouteCommitted()
+  }, [location])
 
   const taskId = params.get('uloha')
   const closing = useRef(false)
@@ -175,6 +186,9 @@ export function Layout() {
               <img src="./favicon.svg" alt="" className="size-8 rounded-[0.55rem]" />
             </Link>
             <SearchBox />
+            <Link to="/nastavenia" className="btn btn-ghost btn-icon -mr-2 flex-none text-muted lg:hidden" aria-label="Nastavenia">
+              <Settings size={20} aria-hidden />
+            </Link>
             <button type="button" className="btn btn-primary ml-auto hidden lg:inline-flex" onClick={() => setNewTask({})}>
               <Plus size={18} aria-hidden />
               Nová úloha
@@ -216,7 +230,11 @@ export function Layout() {
               </button>
             </div>
           )}
-          {status === 'ready' && <Outlet />}
+          {status === 'ready' && (
+            <div key={location.pathname} className="page-enter">
+              <Outlet />
+            </div>
+          )}
         </main>
 
         <button
@@ -232,7 +250,7 @@ export function Layout() {
           className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden"
           aria-label="Hlavná navigácia"
         >
-          {NAV.map((item) => (
+          {MOBILE_NAV.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}

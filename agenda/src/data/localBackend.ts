@@ -1,5 +1,5 @@
 import { createSampleData } from '../lib/seed'
-import type { Attachment, Snapshot } from '../lib/types'
+import { normalizeSnapshot, type Snapshot } from '../lib/types'
 import type { Backend } from './backend'
 
 const DATA_KEY = 'agenda.demo.v1'
@@ -33,7 +33,7 @@ async function withStore<T>(mode: IDBTransactionMode, run: (store: IDBObjectStor
 function read(): Snapshot | null {
   try {
     const raw = localStorage.getItem(DATA_KEY)
-    return raw ? (JSON.parse(raw) as Snapshot) : null
+    return raw ? normalizeSnapshot(JSON.parse(raw) as Partial<Snapshot>) : null
   } catch {
     return null
   }
@@ -65,8 +65,8 @@ export function createLocalBackend(): Backend {
     async update() {},
     async remove() {},
 
-    storagePath(taskId, attachmentId) {
-      return `local/${taskId}/${attachmentId}`
+    storagePath(ownerId, fileId) {
+      return `local/${ownerId}/${fileId}`
     },
     async uploadFile(path, file) {
       await withStore('readwrite', (s) => s.put(file, path))
@@ -74,8 +74,8 @@ export function createLocalBackend(): Backend {
     async removeFiles(paths) {
       for (const path of paths) await withStore('readwrite', (s) => s.delete(path))
     },
-    async fileBlob(attachment: Attachment) {
-      const blob = await withStore<Blob | undefined>('readonly', (s) => s.get(attachment.storage_path))
+    async fileBlob(path) {
+      const blob = await withStore<Blob | undefined>('readonly', (s) => s.get(path))
       if (!blob) throw new Error('Súbor sa v tomto prehliadači nenašiel.')
       return blob
     },
