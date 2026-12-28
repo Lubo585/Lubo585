@@ -1,13 +1,16 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, HeartHandshake, Landmark, Skull, type LucideIcon } from 'lucide-react'
 import { useMemo, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { GoalCard } from '../components/goals'
 import { TaskList } from '../components/TaskRow'
 import { Dot, DueBadge, EmptyState, Percent, ProgressBar } from '../components/ui'
-import { addDays, formatLongDate } from '../lib/dates'
+import { addDays, formatDue, formatLongDate } from '../lib/dates'
 import { averagePercent } from '../lib/derive'
 import { compareTasks } from '../lib/filters'
+import { debtSummary } from '../lib/debts'
 import { defaultGoalYear, greeting } from '../lib/goals'
+import { loanSummary } from '../lib/loans'
+import { formatMoneyWhole } from '../lib/money'
 import { plural } from '../lib/text'
 import { useProfile } from '../state/profile'
 import { useStore } from '../state/StoreContext'
@@ -77,6 +80,76 @@ function GoalsStrip() {
   )
 }
 
+function PersonalTile({ to, icon: Icon, tint, label, value, hint, order }: {
+  to: string
+  icon: LucideIcon
+  tint: string
+  label: string
+  value: string
+  hint: string
+  order: number
+}) {
+  return (
+    <Link to={to} className="card pressable rise block px-4 py-3.5" style={{ '--i': order } as CSSProperties}>
+      <span className="flex items-center gap-2 text-xs font-semibold text-muted">
+        <span className="flex size-6 items-center justify-center rounded-md text-white" style={{ background: tint }}>
+          <Icon size={14} aria-hidden />
+        </span>
+        {label}
+      </span>
+      <span className="mt-2 block truncate text-2xl font-extrabold leading-none tabular-nums">{value}</span>
+      <span className="mt-1.5 block truncate text-xs text-muted">{hint}</span>
+    </Link>
+  )
+}
+
+/** Osobné sekcie na jeden pohľad: komu poďakovať, kto dlhuje a koľko ešte splácam. */
+function PersonalTiles() {
+  const { data, today } = useStore()
+  const numbers = useMemo(() => {
+    const waiting = data.thanks.filter((t) => t.sent_on === null).length
+    const open = data.debts.filter((d) => d.paid_on === null)
+    const owed = open.reduce((sum, d) => sum + debtSummary(d, data.debt_costs.filter((c) => c.debt_id === d.id), today).total, 0)
+    const mine = new Set(data.loans.filter((l) => l.direction === 'owe').map((l) => l.id))
+    const schedule = loanSummary(data.loan_payments.filter((p) => mine.has(p.loan_id)), today)
+    return { waiting, debtors: open.length, owed, remaining: schedule.remaining, next: schedule.next }
+  }, [data.thanks, data.debts, data.debt_costs, data.loans, data.loan_payments, today])
+
+  return (
+    <div className="mb-7 grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <PersonalTile
+        to="/banditi"
+        icon={Skull}
+        tint="linear-gradient(145deg, #48484a, #0b0b0c)"
+        label="Banditi"
+        value={formatMoneyWhole(numbers.owed)}
+        hint={`${numbers.debtors} ${plural(numbers.debtors, 'dlžník', 'dlžníci', 'dlžníkov')} vrátane úrokov`}
+        order={2}
+      />
+      <PersonalTile
+        to="/uvery"
+        icon={Landmark}
+        tint="linear-gradient(145deg, #3478f6, #1b2a6b)"
+        label="Úvery"
+        value={formatMoneyWhole(numbers.remaining)}
+        hint={numbers.next ? `najbližšia splátka ${formatDue(numbers.next.due_date, today).toLowerCase()}` : 'žiadna splátka'}
+        order={3}
+      />
+      <div className="col-span-2 lg:col-span-1">
+        <PersonalTile
+          to="/podakovanie"
+          icon={HeartHandshake}
+          tint="linear-gradient(145deg, #ff8a5c, #d6336c)"
+          label="Poďakovanie"
+          value={String(numbers.waiting)}
+          hint={`${plural(numbers.waiting, 'človek čaká', 'ľudia čakajú', 'ľudí čaká')} na poďakovanie`}
+          order={4}
+        />
+      </div>
+    </div>
+  )
+}
+
 function StatTile({ label, value, hint, to, tone = 'default' }: {
   label: string
   value: number
@@ -126,6 +199,7 @@ export function Dashboard() {
       <>
         <Welcome />
         <GoalsStrip />
+        <PersonalTiles />
         <EmptyState
           title="Zatiaľ tu nemáte žiadne úlohy"
           text="Začnite firmou, pridajte k nej projekt a potom úlohy. Ak si chcete aplikáciu najprv len vyskúšať, načítajte si ukážkové dáta."
@@ -154,6 +228,7 @@ export function Dashboard() {
     <>
       <Welcome summary={summary} />
       <GoalsStrip />
+      <PersonalTiles />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatTile label="Po termíne" value={overdue.length} hint="treba riešiť hneď" to="/ulohy?termin=overdue" tone="danger" />

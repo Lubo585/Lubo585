@@ -15,6 +15,12 @@ const COLUMNS: Record<TableName, string> = {
   goals: 'id,title,why,category,year,target_date,status,cover_image_id,position,created_at,updated_at',
   goal_steps: 'id,goal_id,title,is_done,due_date,position,created_at,updated_at',
   goal_images: 'id,goal_id,storage_path,file_name,mime_type,size_bytes,width,height,created_at',
+  backdrop_images: 'id,storage_path,file_name,mime_type,size_bytes,width,height,position,created_at',
+  thanks: 'id,person,reason,happened_on,message,sent_on,created_at,updated_at',
+  debts: 'id,debtor,kind,reason,amount,due_date,interest_rate,note,paid_on,created_at,updated_at',
+  debt_costs: 'id,debt_id,title,amount,incurred_on,created_at',
+  loans: 'id,name,counterparty,direction,principal,interest_rate,note,created_at,updated_at',
+  loan_payments: 'id,loan_id,due_date,amount,paid_on,created_at',
 }
 
 function extension(fileName: string): string {
@@ -64,17 +70,15 @@ export function createSupabaseBackend(client: SupabaseClient, userId: string): B
     },
 
     async load() {
-      const [companies, projects, tasks, subtasks, attachments, goals, goal_steps, goal_images] = await Promise.all([
-        fetchAll('companies'),
-        fetchAll('projects'),
-        fetchAll('tasks'),
-        fetchAll('subtasks'),
-        fetchAll('attachments'),
-        fetchAll('goals'),
-        fetchAll('goal_steps'),
-        fetchAll('goal_images'),
-      ])
-      return { companies, projects, tasks, subtasks, attachments, goals, goal_steps, goal_images }
+      const tables = Object.keys(COLUMNS) as TableName[]
+      const rows = await Promise.all(tables.map((table) => fetchAll(table)))
+      const snapshot = Object.fromEntries(tables.map((table, i) => [table, rows[i]])) as unknown as Snapshot
+      // Postgres vracia peňažné stĺpce (numeric) niekedy ako text – v aplikácii s nimi počítame.
+      snapshot.debts = snapshot.debts.map((d) => ({ ...d, amount: Number(d.amount), interest_rate: Number(d.interest_rate) }))
+      snapshot.debt_costs = snapshot.debt_costs.map((c) => ({ ...c, amount: Number(c.amount) }))
+      snapshot.loans = snapshot.loans.map((l) => ({ ...l, principal: Number(l.principal), interest_rate: Number(l.interest_rate) }))
+      snapshot.loan_payments = snapshot.loan_payments.map((p) => ({ ...p, amount: Number(p.amount) }))
+      return snapshot
     },
 
     async insert(table, rows) {

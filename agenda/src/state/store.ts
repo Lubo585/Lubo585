@@ -8,15 +8,21 @@ import {
   EMPTY_SNAPSHOT,
   normalizeSnapshot,
   type Attachment,
+  type BackdropImage,
   type Company,
+  type Debt,
+  type DebtCost,
   type Goal,
   type GoalImage,
   type GoalStep,
+  type Loan,
+  type LoanPayment,
   type Priority,
   type Project,
   type Snapshot,
   type Subtask,
   type Task,
+  type Thanks,
 } from '../lib/types'
 
 /** Kópie fotiek v zariadení – cieľ sa zobrazí hneď a aj bez pripojenia. */
@@ -650,6 +656,191 @@ export class DataStore {
     }
   }
 
+  // --- koláž na pozadí ----------------------------------------------------
+
+  /** Zmenší fotku na veľkosť vhodnú do pozadia a pridá ju do koláže. */
+  async addBackdropImage(file: File) {
+    if (file.size > MAX_FILE_BYTES) {
+      this.notify(`Fotka „${file.name}“ je príliš veľká (najviac ${formatBytes(MAX_FILE_BYTES)}).`, 'error')
+      return
+    }
+    let prepared
+    try {
+      // Fotky v pozadí sú stlmené a malé, preto stačí menší rozmer – koláž sa načíta rýchlo aj na mobilných dátach.
+      prepared = await prepareImage(file, { maxEdge: 1100, quality: 0.8 })
+    } catch (err) {
+      console.error(err)
+      this.notify(`Súbor „${file.name}“ sa nedá načítať ako obrázok. Skúste JPG alebo PNG.`, 'error')
+      return
+    }
+    const id = newId()
+    const image: BackdropImage = {
+      id,
+      storage_path: this.backend.storagePath('pozadie', id, 'foto.jpg'),
+      file_name: file.name,
+      mime_type: 'image/jpeg',
+      size_bytes: prepared.blob.size,
+      width: prepared.width,
+      height: prepared.height,
+      position: this.data.backdrop_images.reduce((max, i) => Math.max(max, i.position), -1) + 1,
+      created_at: now(),
+    }
+    await this.persist(async () => {
+      await this.backend.uploadFile(image.storage_path, prepared.blob, image.mime_type)
+      try {
+        await this.backend.insert('backdrop_images', [image])
+      } catch (err) {
+        await this.backend.removeFiles([image.storage_path]).catch(() => {})
+        throw err
+      }
+      this.imageUrls.set(image.storage_path, URL.createObjectURL(prepared.blob))
+      void this.cachePut(image.storage_path, prepared.blob)
+      this.setData({ ...this.data, backdrop_images: [...this.data.backdrop_images, image] })
+    }, `Fotku „${file.name}“ sa nepodarilo nahrať.`)
+  }
+
+  deleteBackdropImages(ids: string[]) {
+    const gone = new Set(ids)
+    const images = this.data.backdrop_images.filter((i) => gone.has(i.id))
+    if (images.length === 0) return
+    const paths = images.map((i) => i.storage_path)
+    this.setData({ ...this.data, backdrop_images: this.data.backdrop_images.filter((i) => !gone.has(i.id)) })
+    for (const path of paths) this.forgetImage(path)
+    void this.persist(async () => {
+      await this.backend.remove('backdrop_images', images.map((i) => i.id))
+      await this.backend.removeFiles(paths)
+    })
+  }
+
+  // --- poďakovania ---------------------------------------------------------
+
+  addThanks(input: Pick<Thanks, 'person' | 'reason' | 'happened_on' | 'message' | 'sent_on'>): Thanks {
+    const at = now()
+    const thanks: Thanks = { id: newId(), ...input, created_at: at, updated_at: at }
+    this.setData({ ...this.data, thanks: [...this.data.thanks, thanks] })
+    void this.persist(() => this.backend.insert('thanks', [thanks]))
+    return thanks
+  }
+
+  updateThanks(id: string, patch: Partial<Pick<Thanks, 'person' | 'reason' | 'happened_on' | 'message' | 'sent_on'>>) {
+    this.setData({
+      ...this.data,
+      thanks: this.data.thanks.map((t) => (t.id === id ? { ...t, ...patch, updated_at: now() } : t)),
+    })
+    void this.persist(() => this.backend.update('thanks', id, patch))
+  }
+
+  deleteThanks(id: string) {
+    this.setData({ ...this.data, thanks: this.data.thanks.filter((t) => t.id !== id) })
+    void this.persist(() => this.backend.remove('thanks', [id]))
+  }
+
+  // --- dlžníci -------------------------------------------------------------
+
+  addDebt(input: Pick<Debt, 'debtor' | 'kind' | 'reason' | 'amount' | 'due_date' | 'interest_rate' | 'note'>): Debt {
+    const at = now()
+    const debt: Debt = { id: newId(), ...input, paid_on: null, created_at: at, updated_at: at }
+    this.setData({ ...this.data, debts: [...this.data.debts, debt] })
+    void this.persist(() => this.backend.insert('debts', [debt]))
+    return debt
+  }
+
+  updateDebt(
+    id: string,
+    patch: Partial<Pick<Debt, 'debtor' | 'kind' | 'reason' | 'amount' | 'due_date' | 'interest_rate' | 'note' | 'paid_on'>>,
+  ) {
+    this.setData({
+      ...this.data,
+      debts: this.data.debts.map((d) => (d.id === id ? { ...d, ...patch, updated_at: now() } : d)),
+    })
+    void this.persist(() => this.backend.update('debts', id, patch))
+  }
+
+  deleteDebt(id: string) {
+    this.setData({
+      ...this.data,
+      debts: this.data.debts.filter((d) => d.id !== id),
+      debt_costs: this.data.debt_costs.filter((c) => c.debt_id !== id),
+    })
+    void this.persist(() => this.backend.remove('debts', [id]))
+  }
+
+  addDebtCost(debtId: string, input: Pick<DebtCost, 'title' | 'amount' | 'incurred_on'>) {
+    const cost: DebtCost = { id: newId(), debt_id: debtId, ...input, created_at: now() }
+    this.setData({ ...this.data, debt_costs: [...this.data.debt_costs, cost] })
+    void this.persist(() => this.backend.insert('debt_costs', [cost]))
+  }
+
+  deleteDebtCost(id: string) {
+    this.setData({ ...this.data, debt_costs: this.data.debt_costs.filter((c) => c.id !== id) })
+    void this.persist(() => this.backend.remove('debt_costs', [id]))
+  }
+
+  // --- úvery ---------------------------------------------------------------
+
+  /** Založí úver a rovno k nemu uloží splátkový kalendár. */
+  addLoan(
+    input: Pick<Loan, 'name' | 'counterparty' | 'direction' | 'principal' | 'interest_rate' | 'note'>,
+    schedule: Pick<LoanPayment, 'due_date' | 'amount'>[] = [],
+  ): Loan {
+    const at = now()
+    const loan: Loan = { id: newId(), ...input, created_at: at, updated_at: at }
+    const payments = schedule.map((row) => this.newLoanPayment(loan.id, row))
+    this.setData({
+      ...this.data,
+      loans: [...this.data.loans, loan],
+      loan_payments: [...this.data.loan_payments, ...payments],
+    })
+    void this.persist(async () => {
+      await this.backend.insert('loans', [loan])
+      await this.backend.insert('loan_payments', payments)
+    })
+    return loan
+  }
+
+  updateLoan(id: string, patch: Partial<Pick<Loan, 'name' | 'counterparty' | 'direction' | 'principal' | 'interest_rate' | 'note'>>) {
+    this.setData({
+      ...this.data,
+      loans: this.data.loans.map((l) => (l.id === id ? { ...l, ...patch, updated_at: now() } : l)),
+    })
+    void this.persist(() => this.backend.update('loans', id, patch))
+  }
+
+  deleteLoan(id: string) {
+    this.setData({
+      ...this.data,
+      loans: this.data.loans.filter((l) => l.id !== id),
+      loan_payments: this.data.loan_payments.filter((p) => p.loan_id !== id),
+    })
+    void this.persist(() => this.backend.remove('loans', [id]))
+  }
+
+  private newLoanPayment(loanId: string, row: Pick<LoanPayment, 'due_date' | 'amount'>): LoanPayment {
+    return { id: newId(), loan_id: loanId, due_date: row.due_date, amount: row.amount, paid_on: null, created_at: now() }
+  }
+
+  addLoanPayments(loanId: string, rows: Pick<LoanPayment, 'due_date' | 'amount'>[]) {
+    if (rows.length === 0) return
+    const payments = rows.map((row) => this.newLoanPayment(loanId, row))
+    this.setData({ ...this.data, loan_payments: [...this.data.loan_payments, ...payments] })
+    void this.persist(() => this.backend.insert('loan_payments', payments))
+  }
+
+  updateLoanPayment(id: string, patch: Partial<Pick<LoanPayment, 'due_date' | 'amount' | 'paid_on'>>) {
+    this.setData({
+      ...this.data,
+      loan_payments: this.data.loan_payments.map((p) => (p.id === id ? { ...p, ...patch } : p)),
+    })
+    void this.persist(() => this.backend.update('loan_payments', id, patch))
+  }
+
+  deleteLoanPayments(ids: string[]) {
+    if (ids.length === 0) return
+    const gone = new Set(ids)
+    this.setData({ ...this.data, loan_payments: this.data.loan_payments.filter((p) => !gone.has(p.id)) })
+    void this.persist(() => this.backend.remove('loan_payments', ids))
+  }
+
   // --- hromadné operácie ---------------------------------------------------
 
   /** Pridá ukážkové firmy, projekty, úlohy a ciele k existujúcim údajom. */
@@ -663,6 +854,11 @@ export class DataStore {
       subtasks: [...this.data.subtasks, ...sample.subtasks],
       goals: [...this.data.goals, ...sample.goals],
       goal_steps: [...this.data.goal_steps, ...sample.goal_steps],
+      thanks: [...this.data.thanks, ...sample.thanks],
+      debts: [...this.data.debts, ...sample.debts],
+      debt_costs: [...this.data.debt_costs, ...sample.debt_costs],
+      loans: [...this.data.loans, ...sample.loans],
+      loan_payments: [...this.data.loan_payments, ...sample.loan_payments],
     })
     return this.persist(async () => {
       await this.backend.insert('companies', sample.companies)
@@ -671,21 +867,32 @@ export class DataStore {
       await this.backend.insert('subtasks', sample.subtasks)
       await this.backend.insert('goals', sample.goals)
       await this.backend.insert('goal_steps', sample.goal_steps)
+      await this.backend.insert('thanks', sample.thanks)
+      await this.backend.insert('debts', sample.debts)
+      await this.backend.insert('debt_costs', sample.debt_costs)
+      await this.backend.insert('loans', sample.loans)
+      await this.backend.insert('loan_payments', sample.loan_payments)
     }, 'Ukážkové dáta sa nepodarilo uložiť.')
   }
 
-  /** Zmaže všetky firmy a ciele vrátane projektov, úloh, príloh a fotiek. */
+  /** Zmaže všetky firmy, ciele, poďakovania, dlžníkov a úvery vrátane príloh a fotiek. Koláž na pozadí zostáva. */
   clearAll() {
     const images = this.data.goal_images.map((i) => i.storage_path)
     const files = [...this.data.attachments.map((a) => a.storage_path), ...images]
     const companyIds = this.data.companies.map((c) => c.id)
     const goalIds = this.data.goals.map((g) => g.id)
-    this.setData({ ...EMPTY_SNAPSHOT })
+    const thanksIds = this.data.thanks.map((t) => t.id)
+    const debtIds = this.data.debts.map((d) => d.id)
+    const loanIds = this.data.loans.map((l) => l.id)
+    this.setData({ ...EMPTY_SNAPSHOT, backdrop_images: this.data.backdrop_images })
     for (const path of images) this.forgetImage(path)
     return this.persist(async () => {
       await this.backend.removeFiles(files)
       await this.backend.remove('companies', companyIds)
       await this.backend.remove('goals', goalIds)
+      await this.backend.remove('thanks', thanksIds)
+      await this.backend.remove('debts', debtIds)
+      await this.backend.remove('loans', loanIds)
     }, 'Údaje sa nepodarilo vymazať.')
   }
 

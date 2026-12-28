@@ -41,10 +41,11 @@ export function Dialog({
       onClick={(e) => {
         if (e.target === e.currentTarget && pressedBackdrop.current) onClose()
       }}
-      className="m-auto max-h-[calc(100dvh-1.5rem)] w-[min(30rem,calc(100vw-1.5rem))] max-w-none flex-col overflow-hidden rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl open:flex"
+      className="sheet m-auto max-h-[calc(100dvh-1.5rem)] w-[min(30rem,calc(100vw-1.5rem))] max-w-none flex-col overflow-hidden rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl open:flex"
     >
       {open && (
         <>
+          <span className="sheet-grabber" aria-hidden />
           <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
             <h2 id={titleId} className="text-base font-bold">
               {title}

@@ -21,7 +21,7 @@ export interface Backend {
   /** Zmaže riadky; podriadené záznamy zmaže databáza kaskádou. */
   remove(table: TableName, ids: string[]): Promise<void>
 
-  /** Kľúč súboru v úložisku; `ownerId` je úloha alebo cieľ, ku ktorému súbor patrí. */
+  /** Kľúč súboru v úložisku; `ownerId` je úloha alebo cieľ, ku ktorému súbor patrí (pri koláži priečinok „pozadie“). */
   storagePath(ownerId: string, fileId: string, fileName: string): string
   uploadFile(path: string, file: Blob, mimeType: string): Promise<void>
   removeFiles(paths: string[]): Promise<void>

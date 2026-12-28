@@ -2,12 +2,16 @@ import {
   Building2,
   CloudOff,
   FolderKanban,
+  HeartHandshake,
+  Landmark,
   LayoutDashboard,
+  LayoutGrid,
   ListChecks,
   LoaderCircle,
   Plus,
   Search,
   Settings,
+  Skull,
   Target,
   X,
   type LucideIcon,
@@ -16,6 +20,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { useStore } from '../state/StoreContext'
 import { UiContext, type UiActions } from '../state/ui'
+import { Backdrop } from './Backdrop'
 import { NewTaskDialog } from './forms'
 import { notifyRouteCommitted } from './motion'
 import { TaskDrawer } from './TaskDrawer'
@@ -32,11 +37,23 @@ const NAV: NavItem[] = [
   { to: '/ciele', label: 'Ciele', icon: Target },
   { to: '/projekty', label: 'Projekty', icon: FolderKanban },
   { to: '/firmy', label: 'Firmy', icon: Building2 },
+  { to: '/podakovanie', label: 'Poďakovanie', icon: HeartHandshake },
+  { to: '/banditi', label: 'Banditi', icon: Skull },
+  { to: '/uvery', label: 'Úvery', icon: Landmark },
   { to: '/nastavenia', label: 'Nastavenia', icon: Settings },
 ]
 
-// Na telefóne je päť položiek dole; nastavenia sú pod ikonou v hornej lište.
-const MOBILE_NAV = NAV.filter((item) => item.to !== '/nastavenia')
+// Na telefóne je päť položiek dole; ostatné sekcie sú pod položkou „Viac“.
+const MOBILE_NAV: NavItem[] = [
+  NAV[0],
+  NAV[1],
+  NAV[2],
+  { to: '/banditi', label: 'Banditi', icon: Skull },
+  { to: '/viac', label: 'Viac', icon: LayoutGrid },
+]
+// V osobných sekciách má každá stránka vlastné „Pridať“; tlačidlo novej úlohy by tam len zavadzalo.
+const NO_TASK_BUTTON = ['/podakovanie', '/banditi', '/uvery', '/viac', '/nastavenia']
+const MORE_PATHS = ['/viac', '/podakovanie', '/uvery', '/projekty', '/firmy', '/nastavenia']
 
 function Logo() {
   return (
@@ -151,8 +168,9 @@ export function Layout() {
 
   return (
     <UiContext.Provider value={ui}>
+      {status === 'ready' && <Backdrop />}
       <div className="min-h-dvh lg:pl-60">
-        <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col border-r border-line bg-surface px-3 py-5 lg:flex">
+        <aside className="glass-bar fixed inset-y-0 left-0 hidden w-60 flex-col border-r border-line px-3 py-5 lg:flex">
           <Link to="/" className="mb-6 px-2">
             <Logo />
           </Link>
@@ -180,7 +198,7 @@ export function Layout() {
           </nav>
         </aside>
 
-        <header className="sticky top-0 z-30 border-b border-line bg-bg/90 px-4 pt-[env(safe-area-inset-top)] backdrop-blur lg:px-8">
+        <header className="glass-head sticky top-0 z-30 border-b border-line bg-bg/90 px-4 pt-[env(safe-area-inset-top)] backdrop-blur lg:px-8">
           <div className="mx-auto flex h-14 max-w-5xl items-center gap-3">
             <Link to="/" className="flex-none lg:hidden" aria-label="Agenda – prehľad">
               <img src="./favicon.svg" alt="" className="size-8 rounded-[0.55rem]" />
@@ -237,17 +255,19 @@ export function Layout() {
           )}
         </main>
 
-        <button
-          type="button"
-          onClick={() => setNewTask({})}
-          aria-label="Nová úloha"
-          className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-30 flex size-14 items-center justify-center rounded-2xl bg-accent text-accent-ink shadow-lg shadow-black/20 lg:hidden"
-        >
-          <Plus size={26} aria-hidden />
-        </button>
+        {!NO_TASK_BUTTON.some((path) => location.pathname.startsWith(path)) && (
+          <button
+            type="button"
+            onClick={() => setNewTask({})}
+            aria-label="Nová úloha"
+            className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-30 flex size-14 items-center justify-center rounded-2xl bg-accent text-accent-ink shadow-lg shadow-black/20 lg:hidden"
+          >
+            <Plus size={26} aria-hidden />
+          </button>
+        )}
 
         <nav
-          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden"
+          className="glass-bar fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line pb-[env(safe-area-inset-bottom)] lg:hidden"
           aria-label="Hlavná navigácia"
         >
           {MOBILE_NAV.map((item) => (
@@ -256,8 +276,10 @@ export function Layout() {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `relative flex h-16 flex-col items-center justify-center gap-1 text-[0.68rem] font-semibold ${
-                  isActive ? 'text-accent' : 'text-muted'
+                `relative flex h-16 flex-col items-center justify-center gap-1 text-[0.68rem] font-semibold transition-colors ${
+                  isActive || (item.to === '/viac' && MORE_PATHS.some((path) => location.pathname.startsWith(path)))
+                    ? 'text-accent'
+                    : 'text-muted'
                 }`
               }
             >

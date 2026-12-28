@@ -98,6 +98,90 @@ export interface GoalImage {
   created_at: string
 }
 
+/** Fotka v koláži na pozadí aplikácie. */
+export interface BackdropImage {
+  id: string
+  storage_path: string
+  file_name: string
+  mime_type: string
+  size_bytes: number
+  width: number
+  height: number
+  position: number
+  created_at: string
+}
+
+/** Človek, ktorému chcem poďakovať: za čo, kedy sa to stalo a kedy som poďakovanie poslal. */
+export interface Thanks {
+  id: string
+  person: string
+  reason: string
+  happened_on: string | null
+  message: string
+  /** Deň odoslania poďakovania; null = ešte čaká. */
+  sent_on: string | null
+  created_at: string
+  updated_at: string
+}
+
+export type DebtorKind = 'person' | 'company'
+
+/** Pohľadávka voči dlžníkovi. */
+export interface Debt {
+  id: string
+  debtor: string
+  kind: DebtorKind
+  reason: string
+  /** Istina v eurách. */
+  amount: number
+  due_date: string | null
+  /** Úrok z omeškania – ročná sadzba v percentách. */
+  interest_rate: number
+  note: string
+  /** Deň úhrady; null = stále dlhuje. */
+  paid_on: string | null
+  created_at: string
+  updated_at: string
+}
+
+/** Vedľajší náklad spojený s vymáhaním dlhu. */
+export interface DebtCost {
+  id: string
+  debt_id: string
+  title: string
+  amount: number
+  incurred_on: string | null
+  created_at: string
+}
+
+export type LoanDirection = 'owe' | 'owed'
+
+/** Úver alebo pôžička so splátkovým kalendárom. */
+export interface Loan {
+  id: string
+  name: string
+  /** Banka alebo človek na druhej strane. */
+  counterparty: string
+  /** owe = splácam ja, owed = splácajú mne. */
+  direction: LoanDirection
+  principal: number
+  interest_rate: number
+  note: string
+  created_at: string
+  updated_at: string
+}
+
+/** Jedna splátka kalendára. */
+export interface LoanPayment {
+  id: string
+  loan_id: string
+  due_date: string
+  amount: number
+  /** Deň zaplatenia; null = ešte nezaplatená. */
+  paid_on: string | null
+  created_at: string
+}
+
 /** Všetky údaje používateľa – malé množstvo, držíme ich celé v pamäti. */
 export interface Snapshot {
   companies: Company[]
@@ -108,6 +192,12 @@ export interface Snapshot {
   goals: Goal[]
   goal_steps: GoalStep[]
   goal_images: GoalImage[]
+  backdrop_images: BackdropImage[]
+  thanks: Thanks[]
+  debts: Debt[]
+  debt_costs: DebtCost[]
+  loans: Loan[]
+  loan_payments: LoanPayment[]
 }
 
 export type TableName = keyof Snapshot
@@ -121,6 +211,12 @@ export const EMPTY_SNAPSHOT: Snapshot = {
   goals: [],
   goal_steps: [],
   goal_images: [],
+  backdrop_images: [],
+  thanks: [],
+  debts: [],
+  debt_costs: [],
+  loans: [],
+  loan_payments: [],
 }
 
 /** Údaje uložené staršou verziou aplikácie nemusia obsahovať novšie tabuľky. */

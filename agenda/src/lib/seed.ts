@@ -1,6 +1,7 @@
 import { addDays, todayStr } from './dates'
 import { newId } from './text'
 import { defaultGoalYear } from './goals'
+import { addMonths, annuity } from './loans'
 import { EMPTY_SNAPSHOT, type GoalCategory, type Priority, type ProjectStatus, type Snapshot, type TaskStatus } from './types'
 
 // Vymyslené ukážkové údaje. Termíny sa počítajú od dnešného dňa, aby bolo vždy
@@ -224,6 +225,11 @@ export function createSampleData(): Snapshot {
     subtasks: [],
     goals: [],
     goal_steps: [],
+    thanks: [],
+    debts: [],
+    debt_costs: [],
+    loans: [],
+    loan_payments: [],
   }
   // Každý záznam dostane o chvíľu neskorší čas vytvorenia, aby sa zachovalo poradie.
   let tick = Date.now() - 60_000
@@ -316,5 +322,89 @@ export function createSampleData(): Snapshot {
       })
     })
   })
+
+  // Vymyslení ľudia a firmy – len aby bolo vidieť, ako sekcie vyzerajú.
+  const thanks: [string, string, number, number | null][] = [
+    ['Peter Horák', 'Pomohol mi so sťahovaním kancelárie, hoci mal vlastnej práce dosť.', -6, null],
+    ['Zuzana Malá', 'Odporučila ma klientovi, z ktorého je dnes dlhodobá spolupráca.', -20, null],
+    ['Martin Kováč', 'Požičal mi auto, keď bolo moje v servise.', -41, -38],
+  ]
+  for (const [person, reason, happened, sent] of thanks) {
+    const at = stamp()
+    data.thanks.push({
+      id: newId(),
+      person,
+      reason,
+      happened_on: addDays(today, happened),
+      message: '',
+      sent_on: sent === null ? null : addDays(today, sent),
+      created_at: at,
+      updated_at: at,
+    })
+  }
+
+  const debts: { debtor: string; kind: 'person' | 'company'; reason: string; amount: number; due: number; rate: number; paid?: number; costs?: [string, number, number][] }[] = [
+    {
+      debtor: 'Stavmont Delta, s.r.o.',
+      kind: 'company',
+      reason: 'Neuhradená faktúra za právne služby',
+      amount: 4800,
+      due: -152,
+      rate: 12.15,
+      costs: [
+        ['Paušálna náhrada nákladov', 40, -150],
+        ['Súdny poplatok za návrh', 288, -60],
+      ],
+    },
+    { debtor: 'Roman Bielik', kind: 'person', reason: 'Pôžička na auto', amount: 2500, due: -47, rate: 9.15 },
+    { debtor: 'Kvetinárstvo Lúka', kind: 'company', reason: 'Záloha za zrušené podujatie', amount: 650, due: 12, rate: 0 },
+    { debtor: 'Ivan Hruška', kind: 'person', reason: 'Vrátenie kaucie', amount: 900, due: -90, rate: 5, paid: -30 },
+  ]
+  for (const d of debts) {
+    const id = newId()
+    const at = stamp()
+    data.debts.push({
+      id,
+      debtor: d.debtor,
+      kind: d.kind,
+      reason: d.reason,
+      amount: d.amount,
+      due_date: addDays(today, d.due),
+      interest_rate: d.rate,
+      note: '',
+      paid_on: d.paid === undefined ? null : addDays(today, d.paid),
+      created_at: at,
+      updated_at: at,
+    })
+    for (const [title, amount, when] of d.costs ?? []) {
+      data.debt_costs.push({ id: newId(), debt_id: id, title, amount, incurred_on: addDays(today, when), created_at: stamp() })
+    }
+  }
+
+  const loans: { name: string; who: string; direction: 'owe' | 'owed'; principal: number; rate: number; count: number; paid: number; first: number }[] = [
+    { name: 'Úver na auto', who: 'Ukážková banka', direction: 'owe', principal: 18_000, rate: 5.9, count: 36, paid: 7, first: -200 },
+    { name: 'Pôžička bratovi', who: 'Tomáš', direction: 'owed', principal: 3000, rate: 0, count: 10, paid: 3, first: -100 },
+  ]
+  for (const l of loans) {
+    const id = newId()
+    const at = stamp()
+    data.loans.push({
+      id,
+      name: l.name,
+      counterparty: l.who,
+      direction: l.direction,
+      principal: l.principal,
+      interest_rate: l.rate,
+      note: '',
+      created_at: at,
+      updated_at: at,
+    })
+    const amount = annuity(l.principal, l.rate, l.count)
+    const first = addDays(today, l.first)
+    for (let i = 0; i < l.count; i++) {
+      const due = addMonths(first, i)
+      data.loan_payments.push({ id: newId(), loan_id: id, due_date: due, amount, paid_on: i < l.paid ? due : null, created_at: stamp() })
+    }
+  }
   return data
 }

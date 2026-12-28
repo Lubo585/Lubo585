@@ -8,17 +8,22 @@ import type { Backend } from './data/backend'
 import { createLocalBackend } from './data/localBackend'
 import { createSupabaseBackend } from './data/supabaseBackend'
 import { supabase } from './data/supabaseClient'
+import { Bandits } from './pages/Bandits'
 import { Companies } from './pages/Companies'
 import { Dashboard } from './pages/Dashboard'
 import { GoalDetail } from './pages/GoalDetail'
 import { Goals } from './pages/Goals'
+import { LoanDetail } from './pages/LoanDetail'
+import { Loans } from './pages/Loans'
 import { Login } from './pages/Login'
+import { More } from './pages/More'
 import { ProjectDetail } from './pages/ProjectDetail'
 import { Projects } from './pages/Projects'
 import { Settings } from './pages/Settings'
 import { Tasks } from './pages/Tasks'
+import { ThanksPage } from './pages/Thanks'
 import { AccountContext, type Account } from './state/account'
-import { ProfileContext, type Profile } from './state/profile'
+import { ProfileContext, readBackdrop, type BackdropSettings, type Profile } from './state/profile'
 import { IMAGE_CACHE } from './state/store'
 import { StoreProvider } from './state/StoreProvider'
 import { ToastProvider } from './state/toast'
@@ -37,6 +42,11 @@ function Shell({ backend }: { backend: Backend }) {
               <Route path="ciele" element={<Goals />} />
               <Route path="ciele/:id" element={<GoalDetail />} />
               <Route path="firmy" element={<Companies />} />
+              <Route path="podakovanie" element={<ThanksPage />} />
+              <Route path="banditi" element={<Bandits />} />
+              <Route path="uvery" element={<Loans />} />
+              <Route path="uvery/:id" element={<LoanDetail />} />
+              <Route path="viac" element={<More />} />
               <Route path="nastavenia" element={<Settings />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
@@ -87,9 +97,21 @@ function CloudApp({ client }: { client: SupabaseClient }) {
     }
   }, [backend, client, email])
 
-  const displayName = String((session?.user.user_metadata as { display_name?: unknown } | undefined)?.display_name ?? '')
+  const metadata = session?.user.user_metadata as { display_name?: unknown; backdrop?: unknown } | undefined
+  const displayName = String(metadata?.display_name ?? '')
+  const backdropKey = JSON.stringify(readBackdrop(metadata?.backdrop))
+  // Prepínač má reagovať hneď; odpoveď servera ho potom len potvrdí.
+  const [backdropDraft, setBackdropDraft] = useState<BackdropSettings | null>(null)
   const profile = useMemo<Profile>(
     () => ({
+      backdrop: backdropDraft ?? (JSON.parse(backdropKey) as BackdropSettings),
+      async setBackdrop(next) {
+        setBackdropDraft(next)
+        const { error } = await client.auth.updateUser({ data: { backdrop: next } })
+        // Po odpovedi už platí hodnota z účtu (pri chybe pôvodná, pri úspechu nová).
+        setBackdropDraft(null)
+        return error ? 'Nastavenie pozadia sa nepodarilo uložiť. Skúste to znova.' : null
+      },
       name: displayName,
       async setName(name) {
         // Oslovenie je uložené pri účte, takže je rovnaké na všetkých zariadeniach.
@@ -97,7 +119,7 @@ function CloudApp({ client }: { client: SupabaseClient }) {
         return error ? 'Oslovenie sa nepodarilo uložiť. Skúste to znova.' : null
       },
     }),
-    [client, displayName],
+    [client, displayName, backdropKey, backdropDraft],
   )
 
   if (session === undefined) {
@@ -130,9 +152,19 @@ function CloudApp({ client }: { client: SupabaseClient }) {
 
 const localBackend = supabase ? null : createLocalBackend()
 const DEMO_NAME_KEY = 'agenda.demo.name'
+const DEMO_BACKDROP_KEY = 'agenda.demo.backdrop'
+
+function demoBackdrop(): BackdropSettings {
+  try {
+    return readBackdrop(JSON.parse(localStorage.getItem(DEMO_BACKDROP_KEY) ?? '{}'))
+  } catch {
+    return readBackdrop(null)
+  }
+}
 
 function DemoApp({ backend }: { backend: Backend }) {
   const [name, setNameState] = useState(() => localStorage.getItem(DEMO_NAME_KEY) ?? '')
+  const [backdrop, setBackdropState] = useState(demoBackdrop)
   const profile = useMemo<Profile>(
     () => ({
       name,
@@ -141,8 +173,14 @@ function DemoApp({ backend }: { backend: Backend }) {
         setNameState(next)
         return null
       },
+      backdrop,
+      async setBackdrop(next) {
+        localStorage.setItem(DEMO_BACKDROP_KEY, JSON.stringify(next))
+        setBackdropState(next)
+        return null
+      },
     }),
-    [name],
+    [name, backdrop],
   )
   return (
     <ProfileContext.Provider value={profile}>

@@ -24,9 +24,22 @@ Aplikácia má dva režimy:
   názve projektu aj firmy.
 - **Detail úlohy** – stav, priorita, termín, projekt, podúlohy, poznámky, prílohy (do 25 MB na súbor).
 - **Projekty a firmy** – vytváranie, úpravy, mazanie; percento projektu a firmy.
-- **Nastavenia** – oslovenie, odhlásenie, zmena hesla, inštalácia, export zálohy (JSON), ukážkové dáta, vymazanie údajov.
-- Svetlý aj tmavý režim podľa systému. Plynulé animácie (postupné vynorenie, kruhové ukazovatele, prechod fotky
-  z karty do detailu) sa vypnú, ak máte v systéme zapnuté obmedzenie pohybu.
+- **Poďakovanie** – ľudia, ktorým chcete poďakovať: komu, za čo a kedy sa to stalo. Text poďakovania si
+  napíšete alebo necháte navrhnúť, pošlete ho cez ponuku telefónu (WhatsApp, SMS, e-mail) alebo skopírujete
+  a jedným ťuknutím označíte ako poslané (uloží sa dátum odoslania).
+- **Banditi** – ľudia a firmy, ktorí vám dlhujú: suma, za čo, splatnosť, **úrok z omeškania** (ročná sadzba,
+  dopočítava sa každý deň) a **vedľajšie náklady** (poplatky, právne služby…). Hore je súčet všetkého, čo vám dlhujú.
+- **Úvery** – zostatky úverov a **splátkové kalendáre**: pri založení zadáte počet splátok, prvý termín a sumu
+  (alebo sa mesačná splátka vypočíta z výšky úveru a úroku) a kalendár sa vytvorí sám. Zaplatené splátky
+  odškrtávate, zostatok a najbližšia splátka sa prepočítajú. Funguje pre úvery, ktoré splácate, aj pre
+  pôžičky, ktoré splácajú vám.
+- **Koláž na pozadí** – vlastné fotky za celou aplikáciou v mozaike, v ktorej sa pomaly striedajú; obsah je nad
+  nimi na plochách z „matného skla“. V Nastaveniach sa dá vypnúť, zvoliť výraznosť a pridávať či odoberať fotky.
+- **Nastavenia** – oslovenie, koláž na pozadí, odhlásenie, zmena hesla, inštalácia, export zálohy (JSON), ukážkové dáta, vymazanie údajov.
+- Svetlý aj tmavý režim podľa systému. Vzhľad v štýle Apple: veľké nadpisy, zoskupené zoznamy, prepínače
+  s posuvným palcom, na telefóne okná vychádzajúce zdola ako hárky a na zariadeniach Apple systémové písmo.
+  Plynulé animácie (postupné vynorenie, dopočítavanie súm, kruhové ukazovatele, prechod fotky z karty do detailu,
+  prelínanie fotiek v koláži) sa vypnú, ak máte v systéme zapnuté obmedzenie pohybu.
 
 ### Ako sa počíta percento
 
@@ -36,8 +49,18 @@ Aplikácia má dva režimy:
 - **Projekt**: priemer percent všetkých jeho úloh (každá úloha má rovnakú váhu).
 - **Firma**: priemer percent jej projektov okrem pozastavených.
 - **Cieľ**: podiel hotových krokov. Odškrtnutie posledného kroku cieľ samo označí ako splnený.
+- **Úver**: podiel zaplatených splátok zo súčtu celého kalendára; zostatok je súčet nezaplatených splátok.
+  Navrhovaná mesačná splátka je anuitná: `istina × r / (1 − (1 + r)^−n)`, kde `r` je ročný úrok / 12.
 
-Logika je v [`src/lib/progress.ts`](src/lib/progress.ts) a [`src/lib/goals.ts`](src/lib/goals.ts) a je pokrytá testami.
+### Ako sa počíta dlh
+
+`spolu = istina + úrok z omeškania + vedľajšie náklady`, kde úrok z omeškania je **jednoduchý** (bez úročenia
+úrokov): `istina × ročná sadzba × dni omeškania / 365`. Omeškanie sa počíta odo dňa nasledujúceho po splatnosti
+do dňa úhrady, inak do dneška. Sadzbu (zákonnú alebo zmluvnú) zadávate sami a výpočet je orientačný – nezohľadňuje
+čiastočné úhrady ani zmenu sadzby v čase.
+
+Logika je v [`src/lib/progress.ts`](src/lib/progress.ts), [`src/lib/goals.ts`](src/lib/goals.ts),
+[`src/lib/debts.ts`](src/lib/debts.ts) a [`src/lib/loans.ts`](src/lib/loans.ts) a je pokrytá testami.
 
 ## Stack
 
@@ -64,6 +87,11 @@ companies ──< projects ──< tasks ──< subtasks
 
 goals ──< goal_steps
  ciele  └─< goal_images ──▶ storage: attachments/<user_id>/<goal_id>/<id>.jpg
+
+thanks                      poďakovania
+debts ──< debt_costs        dlžníci a vedľajšie náklady
+loans ──< loan_payments     úvery a splátky kalendára
+backdrop_images ──▶ storage: attachments/<user_id>/pozadie/<id>.jpg
 ```
 
 | Tabuľka | Dôležité stĺpce |
@@ -76,17 +104,25 @@ goals ──< goal_steps
 | `goals` | `title`, `why`, `category`, `year`, `target_date`, `status` (`active` / `done`), `cover_image_id`, `position` |
 | `goal_steps` | `goal_id`, `title`, `is_done`, `due_date`, `position` |
 | `goal_images` | `goal_id`, `storage_path`, `file_name`, `mime_type`, `size_bytes`, `width`, `height` |
+| `thanks` | `person`, `reason`, `happened_on`, `message`, `sent_on` (deň odoslania; prázdne = čaká) |
+| `debts` | `debtor`, `kind` (`person` / `company`), `reason`, `amount`, `due_date`, `interest_rate` (% ročne), `note`, `paid_on` |
+| `debt_costs` | `debt_id`, `title`, `amount`, `incurred_on` |
+| `loans` | `name`, `counterparty`, `direction` (`owe` = splácam ja / `owed` = splácajú mne), `principal`, `interest_rate`, `note` |
+| `loan_payments` | `loan_id`, `due_date`, `amount`, `paid_on` (deň zaplatenia; prázdne = čaká) |
+| `backdrop_images` | `storage_path`, `file_name`, `mime_type`, `size_bytes`, `width`, `height`, `position` |
 
 Všetky tabuľky majú `id` (UUID), `user_id` (dopĺňa databáza z prihláseného účtu), `created_at` a okrem príloh a fotiek aj `updated_at`.
 Mazanie je kaskádové: zmazaním firmy zmiznú jej projekty, úlohy, podúlohy aj záznamy príloh; zmazaním cieľa jeho kroky a fotky.
-Oslovenie (meno v pozdrave) je uložené pri účte v Supabase Auth, nie v tabuľke.
+Oslovenie (meno v pozdrave) a nastavenie koláže (zapnutá, výraznosť) sú uložené pri účte v Supabase Auth, nie v tabuľke.
 Percentá sa neukladajú – počítajú sa z podúloh pri zobrazení, takže sa nemôžu rozísť so skutočnosťou.
 
 Schéma je v [`supabase/migrations/`](supabase/migrations):
 
 - `…01_schema.sql` – tabuľky, indexy, pravidlá prístupu, bucket na prílohy, realtime,
 - `…02_single_user_lock.sql` – zámok na jediný účet,
-- `20261226000001_goals.sql` – ciele, kroky a fotky cieľov.
+- `20261226000001_goals.sql` – ciele, kroky a fotky cieľov,
+- `20261228000001_backdrop_thanks_debts.sql` – koláž na pozadí, poďakovania, dlžníci a ich náklady,
+- `20261228000002_loans.sql` – úvery a splátkové kalendáre.
 
 ## Bezpečnosť: prístup iba pre váš účet
 
@@ -134,7 +170,8 @@ Názvy položiek v Supabase sa občas mierne menia; hľadajte ich v uvedených s
 1. **Vytvorte projekt** na https://supabase.com (bezplatný plán stačí). Región zvoľte v EÚ, napr. Frankfurt.
 2. **Spustite migrácie.** V Supabase otvorte *SQL Editor*, vložte celý obsah súboru
    `supabase/migrations/20261225000001_schema.sql` a spustite ho. Potom rovnako
-   `20261225000002_single_user_lock.sql` a `20261226000001_goals.sql`. (Alternatíva cez príkazový riadok: `npx supabase link` a `npx supabase db push`.)
+   `20261225000002_single_user_lock.sql`, `20261226000001_goals.sql`, `20261228000001_backdrop_thanks_debts.sql`
+   a `20261228000002_loans.sql`. (Alternatíva cez príkazový riadok: `npx supabase link` a `npx supabase db push`.)
 3. **Vytvorte si účet.** *Authentication → Users → Add user*: zadajte svoj e-mail a heslo a zaškrtnite automatické
    potvrdenie e-mailu. Urobte to hneď – zámok pustí iba prvý účet.
 4. **Vypnite registrácie.** *Authentication → Sign In / Providers*: vypnite „Allow new users to sign up“.
@@ -187,7 +224,11 @@ Inštalácia vyžaduje HTTPS, teda nasadenú verziu (alebo `localhost` pri vývo
 
 ## Čo je overené
 
-- `npm test` – 39 testov výpočtu percent (úlohy, projekty, ciele), filtrov, vyhľadávania, dátumov a skloňovania.
+- `npm test` – 56 testov: výpočet percent (úlohy, projekty, ciele), úroky z omeškania a súčty dlhov, anuitná splátka,
+  splátkový kalendár a zostatok úveru, čítanie súm, filtre, vyhľadávanie, dátumy a skloňovanie.
+- Poďakovanie, Banditi, Úvery a koláž na pozadí prešli v prehliadači v ukážkovom režime (počítač aj telefón, svetlý
+  aj tmavý režim): pridanie záznamu, odškrtnutie, výpočty, nahratie 46 fotiek do koláže. Proti ostrému projektu sú
+  overené iba tabuľky a pravidlá prístupu (neprihlásený klient ich neprečíta), nie samotné obrazovky.
 - Ciele proti ostrému projektu na supabase.com: prihlásenie, načítanie cieľov, nahratie fotky, jej zobrazenie na
   druhom zariadení, zmazanie (zmizla aj z druhého zariadenia a z úložiska); neprihlásený klient nové tabuľky neprečíta.
 - Proti lokálnemu Supabase (`npx supabase start`, vyžaduje Docker) prešlo v prehliadači: prihlásenie a zlé heslo,
@@ -207,6 +248,10 @@ vlastných údajov, odmietnutie neprihláseného klienta a odmietnutie druhej re
 - **Obnova zabudnutého hesla e-mailom** nie je v aplikácii; heslo sa dá zmeniť po prihlásení alebo v Supabase.
 - **Pripomienky a notifikácie**, opakované úlohy a zdieľanie s ďalšími ľuďmi nie sú súčasťou prototypu.
 - **Prílohy** sa pripájajú k úlohám, nie k projektom či firmám. Export zálohy neobsahuje súbory príloh ani fotky cieľov.
+- **Dlžníci** – úrok z omeškania je jednoduchý s jednou sadzbou; čiastočné úhrady sa neevidujú.
+- **Úvery** – kalendár je zoznam splátok so sumou a termínom; splátka sa nerozdeľuje na istinu a úrok a zostatok
+  je súčet nezaplatených splátok (nie zostatok istiny podľa banky).
+- **Fotky koláže** sa ukladajú zmenšené (dlhšia strana najviac 1100 px), aby sa pozadie načítalo rýchlo.
 - **Fotky cieľov** sa ukladajú zmenšené (dlhšia strana najviac 2000 px, JPEG); originál v plnom rozlíšení sa neuchováva.
   Formát HEIC z iPhonu sa načíta iba v prehliadačoch, ktoré ho vedia zobraziť (Safari áno).
 - **Bezplatný plán Supabase** projekt po dlhšej nečinnosti (rádovo týždeň) pozastaví; obnoví sa jedným kliknutím v Supabase.
@@ -221,7 +266,7 @@ agenda/
 │  ├─ data/        úložisko údajov: Supabase a ukážkový režim za spoločným rozhraním
 │  ├─ state/       stav aplikácie, optimistické zmeny, synchronizácia
 │  ├─ components/  rozloženie, riadok úlohy, detail úlohy, formuláre, karta cieľa, animácie
-│  └─ pages/       Prehľad, Úlohy, Ciele, Projekty, Firmy, Nastavenia, Prihlásenie
+│  └─ pages/       Prehľad, Úlohy, Ciele, Projekty, Firmy, Poďakovanie, Banditi, Úvery, Nastavenia, Prihlásenie
 ├─ supabase/       migrácie a konfigurácia lokálneho Supabase
 ├─ public/         ikony
 └─ scripts/        generovanie ikon z favicon.svg
