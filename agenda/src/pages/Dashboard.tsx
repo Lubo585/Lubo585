@@ -1,4 +1,4 @@
-import { ArrowRight, HeartHandshake, Landmark, Skull, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Gem, HeartHandshake, Landmark, Skull, type LucideIcon } from 'lucide-react'
 import { useMemo, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { GoalCard } from '../components/goals'
@@ -7,6 +7,7 @@ import { Dot, DueBadge, EmptyState, Percent, ProgressBar } from '../components/u
 import { addDays, formatDue, formatLongDate } from '../lib/dates'
 import { averagePercent } from '../lib/derive'
 import { compareTasks } from '../lib/filters'
+import { sumAssets } from '../lib/assets'
 import { debtSummary } from '../lib/debts'
 import { defaultGoalYear, greeting } from '../lib/goals'
 import { loanSummary } from '../lib/loans'
@@ -116,11 +117,12 @@ function PersonalTiles() {
     // Úvery bez kalendára (kontokorent, jednorazový doplatok) sa počítajú celou výškou.
     const scheduled = new Set(data.loan_payments.map((p) => p.loan_id))
     const unscheduled = mine.filter((l) => !scheduled.has(l.id)).reduce((sum, l) => sum + l.principal, 0)
-    return { waiting, debtors: open.length, owed, remaining: schedule.remaining + unscheduled, next: schedule.next }
-  }, [data.thanks, data.debts, data.debt_costs, data.loans, data.loan_payments, today])
+    const assets = sumAssets(data.assets)
+    return { waiting, debtors: open.length, owed, remaining: schedule.remaining + unscheduled, next: schedule.next, assets }
+  }, [data.thanks, data.debts, data.debt_costs, data.loans, data.loan_payments, data.assets, today])
 
   return (
-    <div className="mb-7 grid grid-cols-2 gap-3 lg:grid-cols-3">
+    <div className="mb-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
       <PersonalTile
         to="/banditi"
         icon={Skull}
@@ -139,17 +141,24 @@ function PersonalTiles() {
         hint={numbers.next ? `najbližšia splátka ${formatDue(numbers.next.due_date, today).toLowerCase()}` : 'žiadna splátka'}
         order={3}
       />
-      <div className="col-span-2 lg:col-span-1">
-        <PersonalTile
-          to="/podakovanie"
-          icon={HeartHandshake}
-          tint="linear-gradient(145deg, #ff8a5c, #d6336c)"
-          label="Poďakovanie"
-          value={String(numbers.waiting)}
-          hint={`${plural(numbers.waiting, 'človek čaká', 'ľudia čakajú', 'ľudí čaká')} na poďakovanie`}
-          order={4}
-        />
-      </div>
+      <PersonalTile
+        to="/majetok"
+        icon={Gem}
+        tint="linear-gradient(145deg, #c79a3a, #7a5412)"
+        label="Majetok"
+        value={formatMoneyWhole(numbers.assets.total)}
+        hint={`${numbers.assets.count} ${plural(numbers.assets.count, 'položka', 'položky', 'položiek')}`}
+        order={4}
+      />
+      <PersonalTile
+        to="/podakovanie"
+        icon={HeartHandshake}
+        tint="linear-gradient(145deg, #ff8a5c, #d6336c)"
+        label="Poďakovanie"
+        value={String(numbers.waiting)}
+        hint={`${plural(numbers.waiting, 'človek čaká', 'ľudia čakajú', 'ľudí čaká')} na poďakovanie`}
+        order={5}
+      />
     </div>
   )
 }

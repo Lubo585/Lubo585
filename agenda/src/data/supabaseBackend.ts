@@ -21,6 +21,7 @@ const COLUMNS: Record<TableName, string> = {
   debt_costs: 'id,debt_id,title,amount,incurred_on,created_at',
   loans: 'id,name,counterparty,direction,category,principal,interest_rate,note,created_at,updated_at',
   loan_payments: 'id,loan_id,due_date,amount,paid_on,created_at',
+  assets: 'id,name,category,owner,quantity,value,note,created_at,updated_at',
 }
 
 function extension(fileName: string): string {
@@ -78,6 +79,7 @@ export function createSupabaseBackend(client: SupabaseClient, userId: string): B
       snapshot.debt_costs = snapshot.debt_costs.map((c) => ({ ...c, amount: Number(c.amount) }))
       snapshot.loans = snapshot.loans.map((l) => ({ ...l, principal: Number(l.principal), interest_rate: Number(l.interest_rate) }))
       snapshot.loan_payments = snapshot.loan_payments.map((p) => ({ ...p, amount: Number(p.amount) }))
+      snapshot.assets = snapshot.assets.map((a) => ({ ...a, value: Number(a.value) }))
       return snapshot
     },
 

@@ -236,7 +236,7 @@ export function Settings() {
   const { available, install } = useInstallPrompt()
   const cloud = store.backend.mode === 'cloud'
   const hasData =
-    data.companies.length > 0 || data.goals.length > 0 || data.thanks.length > 0 || data.debts.length > 0 || data.loans.length > 0
+    data.companies.length > 0 || data.goals.length > 0 || data.thanks.length > 0 || data.debts.length > 0 || data.loans.length > 0 || data.assets.length > 0
 
   const exportData = () => {
     const blob = new Blob([store.exportJson()], { type: 'application/json' })
@@ -253,7 +253,7 @@ export function Settings() {
       const ok = await confirm({
         title: 'Načítať ukážkové dáta?',
         message:
-          'K vašim údajom pribudnú ukážkové firmy s projektmi a úlohami, ciele, poďakovania, dlžníci a úvery (všetko vymyslené). Vaše existujúce údaje zostanú.',
+          'K vašim údajom pribudnú ukážkové firmy s projektmi a úlohami, ciele, poďakovania, dlžníci, úvery a majetok (všetko vymyslené). Vaše existujúce údaje zostanú.',
         confirmLabel: 'Načítať',
       })
       if (!ok) return
@@ -266,7 +266,7 @@ export function Settings() {
     const ok = await confirm({
       title: 'Vymazať všetky údaje?',
       message:
-        'Natrvalo sa zmažú všetky firmy, projekty, úlohy, podúlohy a prílohy, všetky ciele s krokmi a fotkami aj poďakovania, dlžníci a úvery. Koláž na pozadí zostane. Tento krok sa nedá vrátiť.',
+        'Natrvalo sa zmažú všetky firmy, projekty, úlohy, podúlohy a prílohy, všetky ciele s krokmi a fotkami aj poďakovania, dlžníci, úvery a majetok. Koláž na pozadí zostane. Tento krok sa nedá vrátiť.',
       confirmLabel: 'Vymazať všetko',
       danger: true,
     })
@@ -354,7 +354,7 @@ export function Settings() {
             </button>
           </div>
           <p className="mt-3 text-xs text-muted">
-            Záloha obsahuje firmy, projekty, úlohy, podúlohy, ciele s krokmi, poďakovania, dlžníkov a úvery; súbory príloh a fotky nie.
+            Záloha obsahuje firmy, projekty, úlohy, podúlohy, ciele s krokmi, poďakovania, dlžníkov, úvery a majetok; súbory príloh a fotky nie.
           </p>
         </Section>
 

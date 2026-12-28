@@ -184,6 +184,22 @@ export interface LoanPayment {
   created_at: string
 }
 
+/** Položka majetku: budova, auto, stroj, náradie… */
+export interface Asset {
+  id: string
+  name: string
+  /** Skupina v zozname (napr. „Majetok firemný – budovy“); prázdna = bez skupiny. */
+  category: string
+  /** Komu majetok patrí – napríklad názov firmy; prázdne = neuvedené. */
+  owner: string
+  quantity: number
+  /** Hodnota celého riadku v eurách (pri viacerých kusoch spolu); 0 = nezadaná. */
+  value: number
+  note: string
+  created_at: string
+  updated_at: string
+}
+
 /** Všetky údaje používateľa – malé množstvo, držíme ich celé v pamäti. */
 export interface Snapshot {
   companies: Company[]
@@ -200,6 +216,7 @@ export interface Snapshot {
   debt_costs: DebtCost[]
   loans: Loan[]
   loan_payments: LoanPayment[]
+  assets: Asset[]
 }
 
 export type TableName = keyof Snapshot
@@ -219,6 +236,7 @@ export const EMPTY_SNAPSHOT: Snapshot = {
   debt_costs: [],
   loans: [],
   loan_payments: [],
+  assets: [],
 }
 
 /** Údaje uložené staršou verziou aplikácie nemusia obsahovať novšie tabuľky. */

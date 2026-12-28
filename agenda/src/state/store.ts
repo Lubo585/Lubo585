@@ -5,6 +5,7 @@ import { statusFromSubtasks } from '../lib/progress'
 import { createSampleData } from '../lib/seed'
 import { formatBytes, newId } from '../lib/text'
 import {
+  type Asset,
   EMPTY_SNAPSHOT,
   normalizeSnapshot,
   type Attachment,
@@ -843,6 +844,29 @@ export class DataStore {
 
   // --- hromadné operácie ---------------------------------------------------
 
+  // --- majetok -------------------------------------------------------------
+
+  addAsset(input: Pick<Asset, 'name' | 'category' | 'owner' | 'quantity' | 'value' | 'note'>): Asset {
+    const at = now()
+    const asset: Asset = { id: newId(), ...input, created_at: at, updated_at: at }
+    this.setData({ ...this.data, assets: [...this.data.assets, asset] })
+    void this.persist(() => this.backend.insert('assets', [asset]))
+    return asset
+  }
+
+  updateAsset(id: string, patch: Partial<Pick<Asset, 'name' | 'category' | 'owner' | 'quantity' | 'value' | 'note'>>) {
+    this.setData({
+      ...this.data,
+      assets: this.data.assets.map((a) => (a.id === id ? { ...a, ...patch, updated_at: now() } : a)),
+    })
+    void this.persist(() => this.backend.update('assets', id, patch))
+  }
+
+  deleteAsset(id: string) {
+    this.setData({ ...this.data, assets: this.data.assets.filter((a) => a.id !== id) })
+    void this.persist(() => this.backend.remove('assets', [id]))
+  }
+
   /** Pridá ukážkové firmy, projekty, úlohy a ciele k existujúcim údajom. */
   loadSampleData() {
     const sample = createSampleData()
@@ -859,6 +883,7 @@ export class DataStore {
       debt_costs: [...this.data.debt_costs, ...sample.debt_costs],
       loans: [...this.data.loans, ...sample.loans],
       loan_payments: [...this.data.loan_payments, ...sample.loan_payments],
+      assets: [...this.data.assets, ...sample.assets],
     })
     return this.persist(async () => {
       await this.backend.insert('companies', sample.companies)
@@ -872,10 +897,11 @@ export class DataStore {
       await this.backend.insert('debt_costs', sample.debt_costs)
       await this.backend.insert('loans', sample.loans)
       await this.backend.insert('loan_payments', sample.loan_payments)
+      await this.backend.insert('assets', sample.assets)
     }, 'Ukážkové dáta sa nepodarilo uložiť.')
   }
 
-  /** Zmaže všetky firmy, ciele, poďakovania, dlžníkov a úvery vrátane príloh a fotiek. Koláž na pozadí zostáva. */
+  /** Zmaže všetky firmy, ciele, poďakovania, dlžníkov, úvery a majetok vrátane príloh a fotiek. Koláž na pozadí zostáva. */
   clearAll() {
     const images = this.data.goal_images.map((i) => i.storage_path)
     const files = [...this.data.attachments.map((a) => a.storage_path), ...images]
@@ -884,6 +910,7 @@ export class DataStore {
     const thanksIds = this.data.thanks.map((t) => t.id)
     const debtIds = this.data.debts.map((d) => d.id)
     const loanIds = this.data.loans.map((l) => l.id)
+    const assetIds = this.data.assets.map((a) => a.id)
     this.setData({ ...EMPTY_SNAPSHOT, backdrop_images: this.data.backdrop_images })
     for (const path of images) this.forgetImage(path)
     return this.persist(async () => {
@@ -893,6 +920,7 @@ export class DataStore {
       await this.backend.remove('thanks', thanksIds)
       await this.backend.remove('debts', debtIds)
       await this.backend.remove('loans', loanIds)
+      await this.backend.remove('assets', assetIds)
     }, 'Údaje sa nepodarilo vymazať.')
   }
 

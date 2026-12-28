@@ -2,6 +2,7 @@ import {
   Building2,
   CloudOff,
   FolderKanban,
+  Gem,
   HeartHandshake,
   Landmark,
   LayoutDashboard,
@@ -40,6 +41,7 @@ const NAV: NavItem[] = [
   { to: '/podakovanie', label: 'Poďakovanie', icon: HeartHandshake },
   { to: '/banditi', label: 'Banditi', icon: Skull },
   { to: '/uvery', label: 'Úvery', icon: Landmark },
+  { to: '/majetok', label: 'Majetok', icon: Gem },
   { to: '/nastavenia', label: 'Nastavenia', icon: Settings },
 ]
 
@@ -52,8 +54,8 @@ const MOBILE_NAV: NavItem[] = [
   { to: '/viac', label: 'Viac', icon: LayoutGrid },
 ]
 // V osobných sekciách má každá stránka vlastné „Pridať“; tlačidlo novej úlohy by tam len zavadzalo.
-const NO_TASK_BUTTON = ['/podakovanie', '/banditi', '/uvery', '/viac', '/nastavenia']
-const MORE_PATHS = ['/viac', '/podakovanie', '/uvery', '/projekty', '/firmy', '/nastavenia']
+const NO_TASK_BUTTON = ['/podakovanie', '/banditi', '/uvery', '/majetok', '/viac', '/nastavenia']
+const MORE_PATHS = ['/viac', '/podakovanie', '/uvery', '/majetok', '/projekty', '/firmy', '/nastavenia']
 
 function Logo() {
   return (

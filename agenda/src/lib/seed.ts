@@ -230,6 +230,7 @@ export function createSampleData(): Snapshot {
     debt_costs: [],
     loans: [],
     loan_payments: [],
+    assets: [],
   }
   // Každý záznam dostane o chvíľu neskorší čas vytvorenia, aby sa zachovalo poradie.
   let tick = Date.now() - 60_000
@@ -406,6 +407,16 @@ export function createSampleData(): Snapshot {
       const due = addMonths(first, i)
       data.loan_payments.push({ id: newId(), loan_id: id, due_date: due, amount, paid_on: i < l.paid ? due : null, created_at: stamp() })
     }
+  }
+  const assets: [string, string, string, number, number, string][] = [
+    ['Byt v meste', 'Majetok súkromný', '', 1, 185_000, ''],
+    ['Sklad s kanceláriami', 'Majetok firemný – budovy', 'Ukážková firma, s.r.o.', 1, 420_000, 'Znalecký posudok'],
+    ['Dodávka', 'Majetok firemný – autá', 'Ukážková firma, s.r.o.', 2, 38_000, ''],
+    ['Vysokozdvižný vozík', 'Majetok firemný – autá', 'Ukážková firma, s.r.o.', 1, 0, ''],
+  ]
+  for (const [name, category, owner, quantity, value, note] of assets) {
+    const at = stamp()
+    data.assets.push({ id: newId(), name, category, owner, quantity, value, note, created_at: at, updated_at: at })
   }
   return data
 }

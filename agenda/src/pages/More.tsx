@@ -1,4 +1,6 @@
-import { Building2, FolderKanban, HeartHandshake, Landmark, Settings } from 'lucide-react'
+import { Building2, FolderKanban, Gem, HeartHandshake, Landmark, Settings } from 'lucide-react'
+import { sumAssets } from '../lib/assets'
+import { formatMoneyWhole } from '../lib/money'
 import { LargeTitle, LinkRow } from '../components/apple'
 import { countLabel } from '../lib/text'
 import { useStore } from '../state/StoreContext'
@@ -25,6 +27,17 @@ export function More() {
             tint="linear-gradient(145deg, #3478f6, #1b2a6b)"
             title="Úvery"
             detail={countLabel(data.loans.length, 'úver', 'úvery', 'úverov')}
+          />
+          <LinkRow
+            to="/majetok"
+            icon={Gem}
+            tint="linear-gradient(145deg, #c79a3a, #7a5412)"
+            title="Majetok"
+            detail={
+              data.assets.length > 0
+                ? `${countLabel(data.assets.length, 'položka', 'položky', 'položiek')} · ${formatMoneyWhole(sumAssets(data.assets).total)}`
+                : 'Budovy, autá, stroje'
+            }
           />
         </div>
         <div className="card inset-group row-in" style={{ animationDelay: '60ms' }}>

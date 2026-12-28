@@ -8,6 +8,7 @@ import type { Backend } from './data/backend'
 import { createLocalBackend } from './data/localBackend'
 import { createSupabaseBackend } from './data/supabaseBackend'
 import { supabase } from './data/supabaseClient'
+import { Assets } from './pages/Assets'
 import { Bandits } from './pages/Bandits'
 import { Companies } from './pages/Companies'
 import { Dashboard } from './pages/Dashboard'
@@ -46,6 +47,7 @@ function Shell({ backend }: { backend: Backend }) {
               <Route path="banditi" element={<Bandits />} />
               <Route path="uvery" element={<Loans />} />
               <Route path="uvery/:id" element={<LoanDetail />} />
+              <Route path="majetok" element={<Assets />} />
               <Route path="viac" element={<More />} />
               <Route path="nastavenia" element={<Settings />} />
               <Route path="*" element={<Navigate to="/" replace />} />
