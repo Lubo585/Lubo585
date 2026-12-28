@@ -393,6 +393,7 @@ export function createSampleData(): Snapshot {
       name: l.name,
       counterparty: l.who,
       direction: l.direction,
+      category: '',
       principal: l.principal,
       interest_rate: l.rate,
       note: '',

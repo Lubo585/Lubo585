@@ -32,7 +32,8 @@ Aplikácia má dva režimy:
 - **Úvery** – zostatky úverov a **splátkové kalendáre**: pri založení zadáte počet splátok, prvý termín a sumu
   (alebo sa mesačná splátka vypočíta z výšky úveru a úroku) a kalendár sa vytvorí sám. Zaplatené splátky
   odškrtávate, zostatok a najbližšia splátka sa prepočítajú. Funguje pre úvery, ktoré splácate, aj pre
-  pôžičky, ktoré splácajú vám.
+  pôžičky, ktoré splácajú vám. Úvery sa dajú deliť do **skupín** (napr. firemné, súkromné) so súčtom za skupinu;
+  úver bez kalendára (kontokorent, jednorazový doplatok) sa počíta celou výškou úveru.
 - **Koláž na pozadí** – vlastné fotky za celou aplikáciou v mozaike, v ktorej sa pomaly striedajú; obsah je nad
   nimi na plochách z „matného skla“. V Nastaveniach sa dá vypnúť, zvoliť výraznosť a pridávať či odoberať fotky.
 - **Nastavenia** – oslovenie, koláž na pozadí, odhlásenie, zmena hesla, inštalácia, export zálohy (JSON), ukážkové dáta, vymazanie údajov.
@@ -107,7 +108,7 @@ backdrop_images ──▶ storage: attachments/<user_id>/pozadie/<id>.jpg
 | `thanks` | `person`, `reason`, `happened_on`, `message`, `sent_on` (deň odoslania; prázdne = čaká) |
 | `debts` | `debtor`, `kind` (`person` / `company`), `reason`, `amount`, `due_date`, `interest_rate` (% ročne), `note`, `paid_on` |
 | `debt_costs` | `debt_id`, `title`, `amount`, `incurred_on` |
-| `loans` | `name`, `counterparty`, `direction` (`owe` = splácam ja / `owed` = splácajú mne), `principal`, `interest_rate`, `note` |
+| `loans` | `name`, `counterparty`, `direction` (`owe` = splácam ja / `owed` = splácajú mne), `category` (skupina), `principal`, `interest_rate`, `note` |
 | `loan_payments` | `loan_id`, `due_date`, `amount`, `paid_on` (deň zaplatenia; prázdne = čaká) |
 | `backdrop_images` | `storage_path`, `file_name`, `mime_type`, `size_bytes`, `width`, `height`, `position` |
 
@@ -122,7 +123,8 @@ Schéma je v [`supabase/migrations/`](supabase/migrations):
 - `…02_single_user_lock.sql` – zámok na jediný účet,
 - `20261226000001_goals.sql` – ciele, kroky a fotky cieľov,
 - `20261228000001_backdrop_thanks_debts.sql` – koláž na pozadí, poďakovania, dlžníci a ich náklady,
-- `20261228000002_loans.sql` – úvery a splátkové kalendáre.
+- `20261228000002_loans.sql` – úvery a splátkové kalendáre,
+- `20261228000003_loan_category.sql` – skupina úveru.
 
 ## Bezpečnosť: prístup iba pre váš účet
 
@@ -170,8 +172,8 @@ Názvy položiek v Supabase sa občas mierne menia; hľadajte ich v uvedených s
 1. **Vytvorte projekt** na https://supabase.com (bezplatný plán stačí). Región zvoľte v EÚ, napr. Frankfurt.
 2. **Spustite migrácie.** V Supabase otvorte *SQL Editor*, vložte celý obsah súboru
    `supabase/migrations/20261225000001_schema.sql` a spustite ho. Potom rovnako
-   `20261225000002_single_user_lock.sql`, `20261226000001_goals.sql`, `20261228000001_backdrop_thanks_debts.sql`
-   a `20261228000002_loans.sql`. (Alternatíva cez príkazový riadok: `npx supabase link` a `npx supabase db push`.)
+   `20261225000002_single_user_lock.sql`, `20261226000001_goals.sql`, `20261228000001_backdrop_thanks_debts.sql`,
+   `20261228000002_loans.sql` a `20261228000003_loan_category.sql`. (Alternatíva cez príkazový riadok: `npx supabase link` a `npx supabase db push`.)
 3. **Vytvorte si účet.** *Authentication → Users → Add user*: zadajte svoj e-mail a heslo a zaškrtnite automatické
    potvrdenie e-mailu. Urobte to hneď – zámok pustí iba prvý účet.
 4. **Vypnite registrácie.** *Authentication → Sign In / Providers*: vypnite „Allow new users to sign up“.
@@ -224,7 +226,7 @@ Inštalácia vyžaduje HTTPS, teda nasadenú verziu (alebo `localhost` pri vývo
 
 ## Čo je overené
 
-- `npm test` – 56 testov: výpočet percent (úlohy, projekty, ciele), úroky z omeškania a súčty dlhov, anuitná splátka,
+- `npm test` – 60 testov: výpočet percent (úlohy, projekty, ciele), úroky z omeškania a súčty dlhov, anuitná splátka,
   splátkový kalendár a zostatok úveru, čítanie súm, filtre, vyhľadávanie, dátumy a skloňovanie.
 - Poďakovanie, Banditi, Úvery a koláž na pozadí prešli v prehliadači v ukážkovom režime (počítač aj telefón, svetlý
   aj tmavý režim): pridanie záznamu, odškrtnutie, výpočty, nahratie 46 fotiek do koláže. Proti ostrému projektu sú
@@ -250,7 +252,7 @@ vlastných údajov, odmietnutie neprihláseného klienta a odmietnutie druhej re
 - **Prílohy** sa pripájajú k úlohám, nie k projektom či firmám. Export zálohy neobsahuje súbory príloh ani fotky cieľov.
 - **Dlžníci** – úrok z omeškania je jednoduchý s jednou sadzbou; čiastočné úhrady sa neevidujú.
 - **Úvery** – kalendár je zoznam splátok so sumou a termínom; splátka sa nerozdeľuje na istinu a úrok a zostatok
-  je súčet nezaplatených splátok (nie zostatok istiny podľa banky).
+  je súčet nezaplatených splátok (nie zostatok istiny podľa banky); úver bez kalendára má zostatok rovný výške úveru.
 - **Fotky koláže** sa ukladajú zmenšené (dlhšia strana najviac 1100 px), aby sa pozadie načítalo rýchlo.
 - **Fotky cieľov** sa ukladajú zmenšené (dlhšia strana najviac 2000 px, JPEG); originál v plnom rozlíšení sa neuchováva.
   Formát HEIC z iPhonu sa načíta iba v prehliadačoch, ktoré ho vedia zobraziť (Safari áno).

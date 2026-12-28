@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { formatDate } from '../lib/dates'
-import { addMonths, annuity, buildSchedule } from '../lib/loans'
+import { addMonths, annuity, buildSchedule, loanCategories } from '../lib/loans'
 import { amountInput, formatMoney, parseAmount } from '../lib/money'
 import type { Loan, LoanDirection } from '../lib/types'
 import { useStore } from '../state/StoreContext'
@@ -85,9 +85,11 @@ function useSchedule(principal: number, rate: number, today: string) {
 }
 
 export function LoanDialog({ loan, onClose, onDeleted }: { loan?: Loan; onClose: () => void; onDeleted?: () => void }) {
-  const { store, today } = useStore()
+  const { store, data, today } = useStore()
   const confirm = useConfirm()
   const [name, setName] = useState(loan?.name ?? '')
+  const [category, setCategory] = useState(loan?.category ?? '')
+  const categories = loanCategories(data.loans)
   const [counterparty, setCounterparty] = useState(loan?.counterparty ?? '')
   const [direction, setDirection] = useState<LoanDirection>(loan?.direction ?? 'owe')
   const [principal, setPrincipal] = useState(loan ? amountInput(loan.principal) : '')
@@ -106,6 +108,7 @@ export function LoanDialog({ loan, onClose, onDeleted }: { loan?: Loan; onClose:
       name: name.trim(),
       counterparty: counterparty.trim(),
       direction,
+      category: category.trim(),
       principal: principalValue,
       interest_rate: rateValue,
       note: note.trim(),
@@ -175,6 +178,25 @@ export function LoanDialog({ loan, onClose, onDeleted }: { loan?: Loan; onClose:
             autoFocus={!loan}
             required
           />
+        </div>
+        <div>
+          <label className="label" htmlFor="loan-category">
+            Skupina (nepovinné)
+          </label>
+          <input
+            id="loan-category"
+            className="field"
+            list="loan-categories"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            maxLength={100}
+            placeholder="napr. Firemné, Súkromné"
+          />
+          <datalist id="loan-categories">
+            {categories.map((c) => (
+              <option key={c} value={c} />
+            ))}
+          </datalist>
         </div>
         <div>
           <label className="label" htmlFor="loan-counterparty">

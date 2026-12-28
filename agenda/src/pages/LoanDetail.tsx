@@ -23,7 +23,7 @@ export function LoanDetail() {
 
   const loan = data.loans.find((l) => l.id === id)
   const payments = useMemo(() => sortPayments(data.loan_payments.filter((p) => p.loan_id === id)), [data.loan_payments, id])
-  const summary = useMemo(() => loanSummary(payments, today), [payments, today])
+  const summary = useMemo(() => loanSummary(payments, today, loan?.principal ?? 0), [payments, today, loan?.principal])
   if (!loan) return <Navigate to="/uvery" replace />
 
   const open = payments.filter((p) => p.paid_on === null)
@@ -52,6 +52,7 @@ export function LoanDetail() {
         <div className="min-w-0">
           <h1 className="large-title">{loan.name}</h1>
           <p className="mt-1 text-[0.95rem] text-muted">
+            {loan.category ? `${loan.category} · ` : ''}
             {mine ? 'Splácam' : 'Splácajú mne'}
             {loan.counterparty && ` · ${loan.counterparty}`}
             {loan.interest_rate > 0 && ` · úrok ${String(loan.interest_rate).replace('.', ',')} % ročne`}

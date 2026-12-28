@@ -164,6 +164,8 @@ export interface Loan {
   counterparty: string
   /** owe = splácam ja, owed = splácajú mne. */
   direction: LoanDirection
+  /** Skupina, podľa ktorej sa zoznam delí na sekcie; prázdna = bez skupiny. */
+  category: string
   principal: number
   interest_rate: number
   note: string

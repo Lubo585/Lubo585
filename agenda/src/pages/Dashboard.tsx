@@ -110,9 +110,13 @@ function PersonalTiles() {
     const waiting = data.thanks.filter((t) => t.sent_on === null).length
     const open = data.debts.filter((d) => d.paid_on === null)
     const owed = open.reduce((sum, d) => sum + debtSummary(d, data.debt_costs.filter((c) => c.debt_id === d.id), today).total, 0)
-    const mine = new Set(data.loans.filter((l) => l.direction === 'owe').map((l) => l.id))
-    const schedule = loanSummary(data.loan_payments.filter((p) => mine.has(p.loan_id)), today)
-    return { waiting, debtors: open.length, owed, remaining: schedule.remaining, next: schedule.next }
+    const mine = data.loans.filter((l) => l.direction === 'owe')
+    const mineIds = new Set(mine.map((l) => l.id))
+    const schedule = loanSummary(data.loan_payments.filter((p) => mineIds.has(p.loan_id)), today)
+    // Úvery bez kalendára (kontokorent, jednorazový doplatok) sa počítajú celou výškou.
+    const scheduled = new Set(data.loan_payments.map((p) => p.loan_id))
+    const unscheduled = mine.filter((l) => !scheduled.has(l.id)).reduce((sum, l) => sum + l.principal, 0)
+    return { waiting, debtors: open.length, owed, remaining: schedule.remaining + unscheduled, next: schedule.next }
   }, [data.thanks, data.debts, data.debt_costs, data.loans, data.loan_payments, today])
 
   return (

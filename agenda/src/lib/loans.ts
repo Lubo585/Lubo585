@@ -28,7 +28,7 @@ export function buildSchedule(first: string, count: number, amount: number): { d
 export interface LoanSummary {
   total: number
   paid: number
-  /** Zostatok = súčet nezaplatených splátok. */
+  /** Zostatok = súčet nezaplatených splátok; úver bez kalendára má zostatok rovný výške úveru. */
   remaining: number
   count: number
   paidCount: number
@@ -45,7 +45,7 @@ export function sortPayments(payments: LoanPayment[]): LoanPayment[] {
   return [...payments].sort((a, b) => a.due_date.localeCompare(b.due_date) || a.created_at.localeCompare(b.created_at))
 }
 
-export function loanSummary(payments: LoanPayment[], today: string): LoanSummary {
+export function loanSummary(payments: LoanPayment[], today: string, principal = 0): LoanSummary {
   const sorted = sortPayments(payments)
   let total = 0
   let paid = 0
@@ -66,7 +66,8 @@ export function loanSummary(payments: LoanPayment[], today: string): LoanSummary
       overdueAmount += p.amount
     }
   }
-  total = roundCents(total)
+  // Bez kalendára (kontokorent, jednorazový doplatok) je dlžná celá výška úveru.
+  total = roundCents(sorted.length === 0 ? Math.max(0, principal) : total)
   paid = roundCents(paid)
   return {
     total,
@@ -85,4 +86,37 @@ export function loanSummary(payments: LoanPayment[], today: string): LoanSummary
 export const LOAN_DIRECTION_LABEL: Record<Loan['direction'], string> = {
   owe: 'Splácam ja',
   owed: 'Splácajú mne',
+}
+
+export const NO_CATEGORY = 'Ostatné'
+
+export interface LoanGroup<T> {
+  /** Prázdny názov = úvery bez skupiny. */
+  category: string
+  items: T[]
+  iOwe: number
+  owedToMe: number
+}
+
+/** Rozdelí úvery na skupiny v poradí, v akom skupiny vznikli; vnútri skupiny v poradí pridania. */
+export function groupLoans<T extends { loan: Loan; summary: LoanSummary }>(rows: T[]): LoanGroup<T>[] {
+  const groups = new Map<string, LoanGroup<T>>()
+  const ordered = [...rows].sort((a, b) => a.loan.created_at.localeCompare(b.loan.created_at))
+  for (const row of ordered) {
+    const category = (row.loan.category ?? '').trim()
+    let group = groups.get(category)
+    if (!group) {
+      group = { category, items: [], iOwe: 0, owedToMe: 0 }
+      groups.set(category, group)
+    }
+    group.items.push(row)
+    if (row.loan.direction === 'owe') group.iOwe = roundCents(group.iOwe + row.summary.remaining)
+    else group.owedToMe = roundCents(group.owedToMe + row.summary.remaining)
+  }
+  return [...groups.values()]
+}
+
+/** Názvy skupín, ktoré už niektorý úver používa (na našepkávanie vo formulári). */
+export function loanCategories(loans: Loan[]): string[] {
+  return [...new Set(loans.map((l) => (l.category ?? '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'sk'))
 }

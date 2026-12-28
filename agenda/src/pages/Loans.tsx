@@ -6,7 +6,7 @@ import { LoanDialog } from '../components/loans'
 import { ProgressRing } from '../components/motion'
 import { CheckCircle } from '../components/ui'
 import { formatDate, formatDue } from '../lib/dates'
-import { loanSummary, type LoanSummary } from '../lib/loans'
+import { groupLoans, loanSummary, NO_CATEGORY, type LoanSummary } from '../lib/loans'
 import { formatMoney } from '../lib/money'
 import type { Loan, LoanPayment } from '../lib/types'
 import { useStore } from '../state/StoreContext'
@@ -29,9 +29,16 @@ export function Loans() {
       else byLoan.set(p.loan_id, [p])
     }
     return data.loans
-      .map((loan) => ({ loan, summary: loanSummary(byLoan.get(loan.id) ?? [], today) }))
+      .map((loan) => ({ loan, summary: loanSummary(byLoan.get(loan.id) ?? [], today, loan.principal) }))
       .sort((a, b) => Number(a.summary.remaining === 0) - Number(b.summary.remaining === 0) || b.summary.remaining - a.summary.remaining)
   }, [data.loans, data.loan_payments, today])
+
+  // Kým žiadny úver nemá skupinu, ostáva jeden zoznam zoradený podľa zostatku.
+  const groups = useMemo(() => {
+    const grouped = groupLoans(rows)
+    return grouped.some((g) => g.category !== '') ? grouped : [{ category: '', items: rows, iOwe: 0, owedToMe: 0 }]
+  }, [rows])
+  const hasGroups = groups.length > 1 || groups[0]?.category !== ''
 
   const loanById = useMemo(() => new Map(data.loans.map((l) => [l.id, l])), [data.loans])
   const upcoming = useMemo(
@@ -104,48 +111,60 @@ export function Loans() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <section aria-labelledby="loans-list-title">
-            <h2 id="loans-list-title" className="section-title mb-2">
-              Zostatky
-            </h2>
-            <ul className="card inset-group">
-              {rows.map(({ loan, summary }, i) => (
-                <li key={loan.id} className="row-in" style={{ '--i': i } as CSSProperties}>
-                  <Link to={`/uvery/${loan.id}`} className="inset-row" style={{ '--sep': '5.1rem' } as CSSProperties}>
-                    <ProgressRing
-                      percent={summary.percent}
-                      size={52}
-                      stroke={5}
-                      label={`Splatené ${summary.percent} %`}
-                      className={loan.direction === 'owe' ? 'text-[#3478f6]' : 'text-ok'}
-                    >
-                      <span className="text-[0.7rem] font-bold tabular-nums text-ink">{summary.percent}%</span>
-                    </ProgressRing>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold">{loan.name}</span>
-                      <span className="block truncate text-sm text-muted">
-                        {loan.direction === 'owe' ? 'Splácam' : 'Splácajú mne'}
-                        {loan.counterparty && ` · ${loan.counterparty}`}
-                      </span>
-                      <span className="mt-0.5 block text-xs text-muted">
-                        {summary.count === 0
-                          ? 'Bez splátkového kalendára'
-                          : `Zaplatené ${summary.paidCount} z ${summary.count} splátok`}
-                        {summary.overdueCount > 0 && (
-                          <span className="font-semibold text-danger"> · {summary.overdueCount} po termíne</span>
-                        )}
-                      </span>
+          <div className="space-y-6">
+            {groups.map((group, g) => (
+              <section key={group.category} aria-labelledby={`loans-group-${g}`}>
+                <div className="mb-2 flex items-baseline justify-between gap-3">
+                  <h2 id={`loans-group-${g}`} className="section-title">
+                    {hasGroups ? group.category || NO_CATEGORY : 'Zostatky'}
+                  </h2>
+                  {hasGroups && (
+                    <span className="text-sm font-bold tabular-nums text-muted">
+                      {formatMoney(group.iOwe)}
+                      {group.owedToMe > 0 && ` · mne ${formatMoney(group.owedToMe)}`}
                     </span>
-                    <span className="flex-none text-right">
-                      <span className="block font-extrabold tabular-nums">{formatMoney(summary.remaining)}</span>
-                      <span className="block text-xs text-muted">zostatok</span>
-                    </span>
-                    <ChevronRight size={18} className="-mr-1 hidden flex-none text-muted/70 sm:block" aria-hidden />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+                  )}
+                </div>
+                <ul className="card inset-group">
+                  {group.items.map(({ loan, summary }, i) => (
+                    <li key={loan.id} className="row-in" style={{ '--i': i } as CSSProperties}>
+                      <Link to={`/uvery/${loan.id}`} className="inset-row" style={{ '--sep': '5.1rem' } as CSSProperties}>
+                        <ProgressRing
+                          percent={summary.percent}
+                          size={52}
+                          stroke={5}
+                          label={`Splatené ${summary.percent} %`}
+                          className={loan.direction === 'owe' ? 'text-[#3478f6]' : 'text-ok'}
+                        >
+                          <span className="text-[0.7rem] font-bold tabular-nums text-ink">{summary.percent}%</span>
+                        </ProgressRing>
+                        <span className="min-w-0 flex-1">
+                          <span className="line-clamp-2 font-semibold leading-snug">{loan.name}</span>
+                          <span className="block truncate text-sm text-muted">
+                            {loan.direction === 'owe' ? 'Splácam' : 'Splácajú mne'}
+                            {loan.counterparty && ` · ${loan.counterparty}`}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-muted">
+                            {summary.count === 0
+                              ? 'Bez splátkového kalendára'
+                              : `Zaplatené ${summary.paidCount} z ${summary.count} splátok`}
+                            {summary.overdueCount > 0 && (
+                              <span className="font-semibold text-danger"> · {summary.overdueCount} po termíne</span>
+                            )}
+                          </span>
+                        </span>
+                        <span className="flex-none text-right">
+                          <span className="block font-extrabold tabular-nums">{formatMoney(summary.remaining)}</span>
+                          <span className="block text-xs text-muted">zostatok</span>
+                        </span>
+                        <ChevronRight size={18} className="-mr-1 hidden flex-none text-muted/70 sm:block" aria-hidden />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
 
           <section aria-labelledby="loans-upcoming-title">
             <h2 id="loans-upcoming-title" className="section-title mb-2">

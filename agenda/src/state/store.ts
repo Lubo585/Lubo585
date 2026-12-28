@@ -780,7 +780,7 @@ export class DataStore {
 
   /** Založí úver a rovno k nemu uloží splátkový kalendár. */
   addLoan(
-    input: Pick<Loan, 'name' | 'counterparty' | 'direction' | 'principal' | 'interest_rate' | 'note'>,
+    input: Pick<Loan, 'name' | 'counterparty' | 'direction' | 'category' | 'principal' | 'interest_rate' | 'note'>,
     schedule: Pick<LoanPayment, 'due_date' | 'amount'>[] = [],
   ): Loan {
     const at = now()
@@ -798,7 +798,7 @@ export class DataStore {
     return loan
   }
 
-  updateLoan(id: string, patch: Partial<Pick<Loan, 'name' | 'counterparty' | 'direction' | 'principal' | 'interest_rate' | 'note'>>) {
+  updateLoan(id: string, patch: Partial<Pick<Loan, 'name' | 'counterparty' | 'direction' | 'category' | 'principal' | 'interest_rate' | 'note'>>) {
     this.setData({
       ...this.data,
       loans: this.data.loans.map((l) => (l.id === id ? { ...l, ...patch, updated_at: now() } : l)),

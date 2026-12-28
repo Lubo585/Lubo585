@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { addMonths, annuity, buildSchedule, loanSummary } from './loans'
-import type { LoanPayment } from './types'
+import { addMonths, annuity, buildSchedule, groupLoans, loanCategories, loanSummary } from './loans'
+import type { Loan, LoanPayment } from './types'
 
 const pay = (due: string, amount: number, paid: string | null = null): LoanPayment => ({
   id: due,
@@ -65,5 +65,49 @@ describe('loanSummary', () => {
   it('prázdny kalendár', () => {
     const s = loanSummary([], '2027-01-01')
     expect(s).toMatchObject({ total: 0, remaining: 0, percent: 0, next: null, lastDue: null })
+  })
+
+  it('úver bez kalendára má zostatok rovný výške úveru', () => {
+    const s = loanSummary([], '2027-01-01', 600_000)
+    expect(s).toMatchObject({ total: 600_000, remaining: 600_000, paid: 0, percent: 0, count: 0 })
+  })
+
+  it('s kalendárom sa výška úveru do zostatku nepočíta', () => {
+    expect(loanSummary([pay('2027-01-10', 500)], '2027-01-01', 600_000).remaining).toBe(500)
+  })
+})
+
+describe('groupLoans', () => {
+  const loan = (name: string, category: string, created: string, direction: Loan['direction'] = 'owe'): Loan => ({
+    id: name,
+    name,
+    counterparty: '',
+    direction,
+    category,
+    principal: 100,
+    interest_rate: 0,
+    note: '',
+    created_at: created,
+    updated_at: created,
+  })
+  const row = (l: Loan) => ({ loan: l, summary: loanSummary([], '2027-01-01', l.principal) })
+
+  it('skupiny idú v poradí vzniku a sčítavajú zostatky podľa smeru', () => {
+    const groups = groupLoans([
+      row(loan('B', 'Súkromné', '2027-01-03')),
+      row(loan('A', '', '2027-01-01')),
+      row(loan('C', 'Firemné', '2027-01-02')),
+      row(loan('D', 'Firemné', '2027-01-04', 'owed')),
+    ])
+    expect(groups.map((g) => g.category)).toEqual(['', 'Firemné', 'Súkromné'])
+    expect(groups[1].items.map((r) => r.loan.name)).toEqual(['C', 'D'])
+    expect(groups[1]).toMatchObject({ iOwe: 100, owedToMe: 100 })
+  })
+
+  it('zoznam skupín je bez prázdnych a bez opakovania', () => {
+    expect(loanCategories([loan('A', '', '1'), loan('B', 'Súkromné', '2'), loan('C', ' Súkromné ', '3'), loan('D', 'Firemné', '4')])).toEqual([
+      'Firemné',
+      'Súkromné',
+    ])
   })
 })

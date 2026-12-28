@@ -19,7 +19,7 @@ const COLUMNS: Record<TableName, string> = {
   thanks: 'id,person,reason,happened_on,message,sent_on,created_at,updated_at',
   debts: 'id,debtor,kind,reason,amount,due_date,interest_rate,note,paid_on,created_at,updated_at',
   debt_costs: 'id,debt_id,title,amount,incurred_on,created_at',
-  loans: 'id,name,counterparty,direction,principal,interest_rate,note,created_at,updated_at',
+  loans: 'id,name,counterparty,direction,category,principal,interest_rate,note,created_at,updated_at',
   loan_payments: 'id,loan_id,due_date,amount,paid_on,created_at',
 }
 
