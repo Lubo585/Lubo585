@@ -156,6 +156,13 @@ v ukážkovom režime. Ak aplikáciu pripájate na iný Supabase projekt, prepí
 
 ## Nasadenie (Vercel)
 
+**Aktuálny stav:** aplikácia beží na https://snappy-saffron-ptqccxu-lubo11.vercel.app. Projekt vo Verceli je
+prepojený s týmto repozitárom (Root Directory `agenda`) a do produkcie nasadzuje vetvu
+`claude/nifty-hypatia-ojxj3b` – každý push do nej sa nasadí sám. Ak sa Agenda neskôr zlúči do `main`, zmeňte
+produkčnú vetvu vo Verceli v *Settings → Environments → Production*.
+
+Postup pre nové nasadenie od nuly:
+
 1. Na https://vercel.com zvoľte *Add New → Project* a importujte tento repozitár.
 2. **Root Directory** nastavte na `agenda`. Framework (Vite), príkaz `npm run build` a výstup `dist` sa rozpoznajú sami.
 3. Premenné prostredia netreba nastavovať – build si ich vezme z `.env.production`. (Hodnoty zadané vo Verceli
